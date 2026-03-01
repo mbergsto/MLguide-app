@@ -119,10 +119,10 @@ def build_recommendation_query(req: RecommendationRequest) -> str:
     }}
     GROUP BY ?method ?methodLabel ?approach ?approachLabel
     ORDER BY
-      DESC(?supportingArticles)
       DESC(?taskMatch)
-      DESC(?possibleIfMatches)
       DESC(?performanceMatches)
+      DESC(?supportingArticles)
+      DESC(?possibleIfMatches)
     LIMIT {req.max_results}
     """
 
