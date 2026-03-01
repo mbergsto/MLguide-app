@@ -11,15 +11,6 @@ class TemplateSpec:
     template_path: str
 
 
-_REGRESSION_HINTS = {
-    "linear_regression",
-    "ridge",
-    "lasso",
-    "elastic_net",
-    "random_forest_regressor",
-    "xgboost_regressor",
-}
-
 _FAMILY_FALLBACK_TEMPLATE: dict[str, str] = {
     "classification": "methods/classification/default.py.jinja",
     "regression": "methods/regression/default.py.jinja",
@@ -27,8 +18,6 @@ _FAMILY_FALLBACK_TEMPLATE: dict[str, str] = {
 
 
 def infer_method_family(method_key: str) -> str:
-    if method_key in _REGRESSION_HINTS:
-        return "regression"
     if "regression" in method_key or "regressor" in method_key:
         return "regression"
     return "classification"
