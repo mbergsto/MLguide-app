@@ -1,0 +1,20 @@
+{% extends "base/detection_localization/base.py.jinja" %}
+
+{% block model_import %}
+from sklearn.neural_network import MLPClassifier
+{% endblock %}
+
+{% block model_init %}
+model = MLPClassifier(
+    hidden_layer_sizes=(256, 128),
+    activation="relu",
+    random_state=42,
+    max_iter=400,
+)
+{% endblock %}
+
+{% block method_notes %}
+- This is a tabular placeholder for CNN-based detection/localization workflows.
+- For production, replace with a true CNN detector and image/video loaders.
+{% endblock %}
+

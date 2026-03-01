@@ -1,0 +1,18 @@
+{% extends "base/regression/base.py.jinja" %}
+
+{% block model_import %}
+from sklearn.linear_model import PoissonRegressor
+{% endblock %}
+
+{% block model_init %}
+model = PoissonRegressor(
+    alpha=1.0,
+    max_iter=500,
+)
+{% endblock %}
+
+{% block method_notes %}
+- Poisson regression is useful for count targets with non-negative values.
+- Check distribution assumptions and potential overdispersion.
+{% endblock %}
+

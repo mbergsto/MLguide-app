@@ -1,0 +1,347 @@
+approach,approachLabel,task,taskLabel
+http://h-da.de/ml-ontology/adaboost,adaboost,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/adaboost,adaboost,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/affinity_propagation,affinity propagation,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/agglomerative_clustering,agglomerative clustering,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/hierarchical_clustering,hierarchical clustering,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/arsenal_ensemble,Arsenal ensemble,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/ensemble,ensemble,http://h-da.de/ml-ontology/tabular_classification,tabular classification
+http://h-da.de/ml-ontology/ensemble,ensemble,http://h-da.de/ml-ontology/tabular_regression,tabular regression
+http://h-da.de/ml-ontology/artificial_neural_network,artificial neural network,http://h-da.de/ml-ontology/anomaly_detection,anomaly detection
+http://h-da.de/ml-ontology/artificial_neural_network,artificial neural network,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/artificial_neural_network,artificial neural network,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/artificial_neural_network,artificial neural network,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/autoencoder,autoencoder,http://h-da.de/ml-ontology/anomaly_detection,anomaly detection
+http://h-da.de/ml-ontology/autoregressive_integrated_moving_average,autoregressive integrated moving average,http://h-da.de/ml-ontology/time_series_analysis,time series analysis
+http://h-da.de/ml-ontology/bag_of_sfa_symbols,Bag-of-SFA-Symbols,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/bayesian_linear_regression,Bayesian linear regression,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/linear_regression,linear regression,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/bernoulli_naive_bayes,Bernoulli naive bayes,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/balanced_iterative_reducing_and_clustering_using_hierarchies,balanced iterative reducing and clustering using hierarchies,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/decision_tree,decision tree,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/decision_tree,decision tree,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/c_means,c-means,http://h-da.de/ml-ontology/anomaly_detection,anomaly detection
+http://h-da.de/ml-ontology/c_means,c-means,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/canonical_correlation_analysis,canonical correlation analysis,http://h-da.de/ml-ontology/feature_reduction,feature reduction
+http://h-da.de/ml-ontology/canonical_interval_forest,Canonical Interval Forest,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/canonical_time_series_characteristics,Canonical Time-series Characteristics,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/catboost,catboost,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/catboost,catboost,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/gradient_boosting_tree,gradient boosting tree,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/gradient_boosting_tree,gradient boosting tree,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/gradient_boosting_tree,gradient boosting tree,http://h-da.de/ml-ontology/ranking,ranking
+http://h-da.de/ml-ontology/collaborative_filtering,collaborative filtering,http://h-da.de/ml-ontology/recommendation,recommendation
+http://h-da.de/ml-ontology/conceptual_clustering,conceptual clustering,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/conditional_random_field,conditional random field,http://h-da.de/ml-ontology/time_series_analysis,time series analysis
+http://h-da.de/ml-ontology/contractable_boss,Contractable BOSS,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/convolutional_neural_network,convolutional neural network,http://h-da.de/ml-ontology/image_classification,image classification
+http://h-da.de/ml-ontology/convolutional_neural_network,convolutional neural network,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/deep_convolutional_lstm,Deep Convolutional LSTM,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/density_based_clustering,density-based clustering,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/density_based_spatial_clustering_of_applications_with_noise,density-based spatial clustering of applications with noise,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/diverse_representation_canonical_interval_forest,Diverse Representation Canonical Interval Forest,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/elastic_ensemble,Elastic Ensemble,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/expectation_maximization_clustering,expectation maximization clustering,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/extra_tree,extra tree,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/extra_tree,extra tree,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/fresh_prince,Fresh PRINCE,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/gaussian_mixture_model,Gaussian mixture model,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/gaussian_process,Gaussian process,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/gaussian_process,Gaussian process,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/generalized_linear_model,generalized linear model,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/hidden_markov_model,hidden markov model,http://h-da.de/ml-ontology/anomaly_detection,anomaly detection
+http://h-da.de/ml-ontology/hidden_markov_model,hidden markov model,http://h-da.de/ml-ontology/time_series_analysis,time series analysis
+http://h-da.de/ml-ontology/hierachical_dbscan,hierachical dbscan,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/hierarchical_vote_collective_of_transformation_based_ensembles_v1,Hierarchical Vote Collective of Transformation-based Ensembles V1,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/hierarchical_vote_collective_of_transformation_based_ensembles_v2,Hierarchical Vote Collective of Transformation-based Ensembles V2,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/inception_fully_convolutional_network,Inception Fully Convolutional Network,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/inception_time,Inception Time,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/independent_component_analysis,independent component analysis,http://h-da.de/ml-ontology/feature_reduction,feature reduction
+http://h-da.de/ml-ontology/individual_boss,Individual BOSS,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/individual_temporal_dictionary_ensemble,Individual Temporal Dictionary Ensemble,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/k_means,k-means,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/k_modes,k-modes,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/k_nearest_neighbor,k-nearest neighbor,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/k_nearest_neighbor,k-nearest neighbor,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/kernel_ridge_regression,Kernel ridge regression,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/ridge_regression,ridge regression,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/ridge_regression,ridge regression,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/support_vector_machine,support vector machine,http://h-da.de/ml-ontology/anomaly_detection,anomaly detection
+http://h-da.de/ml-ontology/support_vector_machine,support vector machine,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/support_vector_machine,support vector machine,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/lasso_regression,Lasso regression,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/lasso_regression,Lasso regression,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/latent_dirichlet_allocation,latent dirichlet allocation,http://h-da.de/ml-ontology/feature_reduction,feature reduction
+http://h-da.de/ml-ontology/latent_dirichlet_allocation,latent dirichlet allocation,http://h-da.de/ml-ontology/topic_modeling,topic modeling
+http://h-da.de/ml-ontology/light_gradient_boosting_machine,light gradient boosting machine,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/light_gradient_boosting_machine,light gradient boosting machine,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/linear_discriminant_analysis,Linear Discriminant Analysis,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/linear_svc,linear SVC,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/local_linear_embedding,local linear embedding,http://h-da.de/ml-ontology/feature_reduction,feature reduction
+http://h-da.de/ml-ontology/logistic_regression,logistic regression,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/logistic_regression,logistic regression,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/logistic_regression,logistic regression,http://h-da.de/ml-ontology/ranking,ranking
+http://h-da.de/ml-ontology/long_short_term_memory,long short term memory,http://h-da.de/ml-ontology/time_series_analysis,time series analysis
+http://h-da.de/ml-ontology/martrix_profile,Martrix Profile,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/mean_shift_clustering,Mean shift Clustering,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/multi_scale_convolutional_neural_networks,Multi-Scale Convolutional Neural Networks,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/multinominal_naive_bayes,multinominal naive bayes,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/multivariate_regression,multivariate regression,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/multivariate_symbolic_extension,MUltivariate Symbolic Extension,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/ordering_points_to_identify_the_clustering_structure,ordering points to identify the clustering structure,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/passive_aggressive,passive aggressive,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/poisson_regression,poisson regression,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/polynomial_regression,polynomial regression,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/prophet,prophet,http://h-da.de/ml-ontology/time_series_analysis,time series analysis
+http://h-da.de/ml-ontology/proximity_forest,Proximity Forest,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/decision_stump,decision stump,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/proximity_tree,Proximity Tree,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/quadratic_discriminant_analysis,Quadratic Discriminant Analysis,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/random_forest,random forest,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/random_forest,random forest,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/distributed_random_forest,distributed random forest,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/distributed_random_forest,distributed random forest,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/random_interval,Random Interval,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/random_interval_spectral_ensemble,Random Interval Spectral Ensemble,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/random_sample_consensus,RANdom SAmple Consensus,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/recurrent_nn,recurrent nn,http://h-da.de/ml-ontology/time_series_analysis,time series analysis
+http://h-da.de/ml-ontology/residual_neural_network,Residual Neural Network,http://h-da.de/ml-ontology/image_classification,image classification
+http://h-da.de/ml-ontology/residual_neural_network,Residual Neural Network,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/ridge_classifier,Ridge Classifier,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/seasonal_autoregressive_integrated_moving_average_exogenous,seasonal autoregressive integrated moving average exogenous,http://h-da.de/ml-ontology/time_series_analysis,time series analysis
+http://h-da.de/ml-ontology/self_organizing_map,self-organizing map,http://h-da.de/ml-ontology/anomaly_detection,anomaly detection
+http://h-da.de/ml-ontology/self_organizing_map,self-organizing map,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/self_organizing_map,self-organizing map,http://h-da.de/ml-ontology/feature_reduction,feature reduction
+http://h-da.de/ml-ontology/self_organizing_tree_algorithm,self-organizing tree algorithm,http://h-da.de/ml-ontology/anomaly_detection,anomaly detection
+http://h-da.de/ml-ontology/self_organizing_tree_algorithm,self-organizing tree algorithm,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/shapelet_transform_classifier,Shapelet Transform Classifier,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/signature_classifier,Signature Classifier,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/singular_value_decomposition,singular value decomposition,http://h-da.de/ml-ontology/feature_reduction,feature reduction
+http://h-da.de/ml-ontology/singular_value_decomposition,singular value decomposition,http://h-da.de/ml-ontology/recommendation,recommendation
+http://h-da.de/ml-ontology/spectral_clustering,spectral clustering,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/stacking_ensemble,stacking ensemble,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/stochastic_gradient_descent,stochastic gradient descent,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/stochastic_gradient_descent,stochastic gradient descent,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/summary_statistic,Summary statistic,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/supervised_time_series_forest,Supervised Time Series Forest,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/support_vector_regression,support vector regression,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/temporal_dictionary_ensemble,Temporal Dictionary Ensemble,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/temporal_fusion_transformer,temporal fusion transformer,http://h-da.de/ml-ontology/time_series_forecasting,time series forecasting
+http://h-da.de/ml-ontology/theta_method,Theta method,http://h-da.de/ml-ontology/time_series_forecasting,time series forecasting
+http://h-da.de/ml-ontology/time_series_combination_of_heterogeneous_and_integrated_embedding_forest,Time Series Combination of Heterogeneous and Integrated Embedding Forest,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/time_series_forest,Time series forest,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/variational_bayesian_gaussian_mixture_model,variational Bayesian Gaussian mixture model,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/word_extraction_for_time_series_classification,Word Extraction for Time Series Classification,http://h-da.de/ml-ontology/time_series_classification,time series classification
+http://h-da.de/ml-ontology/word2vector,word2vector,http://h-da.de/ml-ontology/text_analytics,text analytics
+http://h-da.de/ml-ontology/xgboost,xgboost,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/xgboost,xgboost,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/kernel_approximation,kernel approximation,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/kernel_approximation,kernel approximation,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/principal_component_analysis,principal component analysis,http://h-da.de/ml-ontology/anomaly_detection,anomaly detection
+http://h-da.de/ml-ontology/principal_component_analysis,principal component analysis,http://h-da.de/ml-ontology/feature_reduction,feature reduction
+http://h-da.de/ml-ontology/kernel_principal_component_analysis,kernel principal component analysis,http://h-da.de/ml-ontology/anomaly_detection,anomaly detection
+http://h-da.de/ml-ontology/kernel_principal_component_analysis,kernel principal component analysis,http://h-da.de/ml-ontology/feature_reduction,feature reduction
+http://h-da.de/ml-ontology/accuracy,accuracy,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/adjusted_rand_score,Adjusted Rand Score,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/area_under_precision_recall_curve,area under precision recall curve,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/area_under_roc_curve,area under roc curve,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/area_under_roc_curve_macro,area under roc curve macro,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/area_under_roc_curve_micro,area under roc curve micro,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/area_under_roc_curve_weighted,area under roc curve weighted,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/average_precision,average precision,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/balanced_accuracy,balanced accuracy,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/binary_accuracy,binary accuracy,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/binary_cross_entropy,binary cross entropy,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/binary_intersection_over_union,binary intersection over union,http://h-da.de/ml-ontology/image_segmentation,image segmentation
+http://h-da.de/ml-ontology/brier,brier,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/calinski_harabasz_index,Calinski Harabasz Index,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/categorical_accuracy,categorical accuracy,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/categorical_cross_entropy,categorical cross entropy,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/categorical_hinge,categorical hinge,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/coefficient_of_determination,coefficient of determination,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/cosine_similarity,cosine similarity,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/coverage,Coverage,http://h-da.de/ml-ontology/time_series_forecasting,time series forecasting
+http://h-da.de/ml-ontology/d2_absolute_error,d2 absolute error,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/d2_pinball_score,d2 pinball score,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/d2_tweedie_score,d2 tweedie score,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/davies_bouldin_index,Davies Bouldin Index,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/explained_variance,explained variance,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/f_measure,F-measure,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/f_measure_macro,F-measure macro,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/f_measure_micro,F-measure micro,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/f_measure_samples,F-measure samples,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/f_measure_weighted,F-measure weighted,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/false_negatives,false negatives,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/false_positives,false positives,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/gini,gini,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/hinge,hinge,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/intersection_over_union,intersection over union,http://h-da.de/ml-ontology/image_segmentation,image segmentation
+http://h-da.de/ml-ontology/jaccard,Jaccard,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/jaccard_macro,Jaccard macro,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/jaccard_micro,Jaccard micro,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/jaccard_samples,Jaccard samples,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/jaccard_weighted,Jaccard weighted,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/log_cosh_error,log cosh error,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/log_loss,log loss,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/max_error,max error,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/mean_absolute_error,mean absolute error,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/mean_absolute_error,mean absolute error,http://h-da.de/ml-ontology/time_series_forecasting,time series forecasting
+http://h-da.de/ml-ontology/mean_absolute_percentage_error,mean absolute percentage error,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/mean_absolute_percentage_error,mean absolute percentage error,http://h-da.de/ml-ontology/time_series_forecasting,time series forecasting
+http://h-da.de/ml-ontology/mean_absolute_scaled_error,mean absolute scaled error,http://h-da.de/ml-ontology/time_series_forecasting,time series forecasting
+http://h-da.de/ml-ontology/mean_gamma_deviance,mean gamma deviance,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/mean_intersection_over_union,mean intersection-over-union,http://h-da.de/ml-ontology/image_segmentation,image segmentation
+http://h-da.de/ml-ontology/mean_per_class_error,mean per class error,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/mean_poisson_deviance,mean poisson deviance,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/mean_relative_error,mean relative error,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/mean_residual_deviance,mean residual deviance,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/mean_squared_error,mean squared error,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/mean_squared_error,mean squared error,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/mean_squared_log_error,mean squared log error,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/median_absolute_error_duplicated,median absolute error duplicated,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/median_absolute_error,median absolute error,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/median_absolute_error,median absolute error,http://h-da.de/ml-ontology/time_series_forecasting,time series forecasting
+http://h-da.de/ml-ontology/median_absolute_percentage_error,median absolute percentage error,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/median_absolute_percentage_error,median absolute percentage error,http://h-da.de/ml-ontology/time_series_forecasting,time series forecasting
+http://h-da.de/ml-ontology/median_absolute_scaled_error,median absolute scaled error,http://h-da.de/ml-ontology/time_series_forecasting,time series forecasting
+http://h-da.de/ml-ontology/median_squared_error,median squared error,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/median_squared_error,median squared error,http://h-da.de/ml-ontology/time_series_forecasting,time series forecasting
+http://h-da.de/ml-ontology/neg_log_loss,neg log loss,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/normalized_discounted_cumulative_gain,normalized discounted cumulative gain,http://h-da.de/ml-ontology/ranking,ranking
+http://h-da.de/ml-ontology/one_hot_intersection_over_union,one hot intersection over union,http://h-da.de/ml-ontology/image_segmentation,image segmentation
+http://h-da.de/ml-ontology/one_hot_mean_intersection_over_union,one hot mean intersection over union,http://h-da.de/ml-ontology/image_segmentation,image segmentation
+http://h-da.de/ml-ontology/overall_accuracy,overall accuracy,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/overall_f1,overall f1,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/overall_precision,overall precision,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/overall_recall,overall recall,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/pac_score,pac score,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/pearson_correlation_coefficient,pearson correlation coefficient,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/precision,precision,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/precision_at_recall,precision at recall,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/precision_macro,precision macro,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/precision_micro,precision micro,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/precision_samples,precision samples,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/precision_weighted,precision weighted,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/r2,r2,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/recall,recall,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/recall_at_precision,recall at precision,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/recall_macro,recall macro,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/recall_micro,recall micro,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/recall_samples,recall samples,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/recall_weighted,recall weighted,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/receiver_operating_characteristic_curve,receiver operating characteristic curve,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/receiver_operating_characteristic_curve_one_vs_one,receiver operating characteristic curve one vs one,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/receiver_operating_characteristic_curve_one_vs_one_macro,receiver operating characteristic curve one vs one macro,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/receiver_operating_characteristic_curve_one_vs_one_weighted,receiver operating characteristic curve one vs one weighted,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/receiver_operating_characteristic_curve_one_vs_rest,receiver operating characteristic curve one vs rest,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/receiver_operating_characteristic_curve_one_vs_rest_macro,receiver operating characteristic curve one vs rest macro,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/receiver_operating_characteristic_curve_one_vs_rest_micro,receiver operating characteristic curve one vs rest micro,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/receiver_operating_characteristic_curve_one_vs_rest_weighted,receiver operating characteristic curve one vs rest weighted,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/receiver_operating_characteristic_curve_samples,receiver operating characteristic curve samples,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/receiver_operating_characteristic_curve_weighted,receiver operating characteristic curve weighted,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/root_mean_squared_error,root mean squared error,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/root_mean_squared_log_error,root mean squared log error,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/root_mean_squared_scaled_error,root mean squared scaled error,http://h-da.de/ml-ontology/time_series_forecasting,time series forecasting
+http://h-da.de/ml-ontology/sensitifity_at_specificity,sensitifity at specificity,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/silhouette_score,Silhouette Score,http://h-da.de/ml-ontology/clustering,clustering
+http://h-da.de/ml-ontology/sparse_categorical_accuracy,sparse categorical accuracy,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/sparse_categorical_crossentropy,sparse categorical crossentropy,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/sparse_top_k_categorical_accuracy,sparse top k categorical accuracy,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/spearman_rank_correlation_coefficient,Spearman rank correlation coefficient,http://h-da.de/ml-ontology/regression,regression
+http://h-da.de/ml-ontology/specificity_at_sensitivity,specificity at sensitivity,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/squared_hinge,squared hinge,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/symmetric_mean_absolute_percentage_error,symmetric mean absolute percentage error,http://h-da.de/ml-ontology/time_series_forecasting,time series forecasting
+http://h-da.de/ml-ontology/top_k_categorical_accuracy,top k categorical accuracy,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/true_negatives,true negatives,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/true_positives,true positives,http://h-da.de/ml-ontology/classification,classification
+http://h-da.de/ml-ontology/adanet,Adanet,http://h-da.de/ml-ontology/tensorflow_lib,TensorFlow
+http://h-da.de/ml-ontology/alphad3m,Alphad3m,http://h-da.de/ml-ontology/pytorch_lib,Pytorch
+http://h-da.de/ml-ontology/alphad3m,Alphad3m,http://h-da.de/ml-ontology/pywavelets_lib,PyWavelets
+http://h-da.de/ml-ontology/alphad3m,Alphad3m,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/analytics_zoo_chronos,Analytics Zoo Chronos,http://h-da.de/ml-ontology/tensorflow_lib,TensorFlow
+http://h-da.de/ml-ontology/analytics_zoo_chronos,Analytics Zoo Chronos,http://h-da.de/ml-ontology/pmdarima_lib,pmdarima
+http://h-da.de/ml-ontology/analytics_zoo_chronos,Analytics Zoo Chronos,http://h-da.de/ml-ontology/prophet_lib,Prophet
+http://h-da.de/ml-ontology/analytics_zoo_chronos,Analytics Zoo Chronos,http://h-da.de/ml-ontology/pytorch_lib,Pytorch
+http://h-da.de/ml-ontology/atm,ATM,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/auto_timeseries,Auto_TimeSeries,http://h-da.de/ml-ontology/pmdarima_lib,pmdarima
+http://h-da.de/ml-ontology/auto_timeseries,Auto_TimeSeries,http://h-da.de/ml-ontology/prophet_lib,Prophet
+http://h-da.de/ml-ontology/auto_timeseries,Auto_TimeSeries,http://h-da.de/ml-ontology/pyflux_lib,PyFlux
+http://h-da.de/ml-ontology/auto_timeseries,Auto_TimeSeries,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/auto_timeseries,Auto_TimeSeries,http://h-da.de/ml-ontology/statsmodel_lib,Statsmodel
+http://h-da.de/ml-ontology/auto_timeseries,Auto_TimeSeries,http://h-da.de/ml-ontology/xgboost_lib,XGBoost
+http://h-da.de/ml-ontology/auto_weka,Auto-Weka,http://h-da.de/ml-ontology/weka_lib,Weka
+http://h-da.de/ml-ontology/autocve,AutoCVE,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/autocve,AutoCVE,http://h-da.de/ml-ontology/xgboost_lib,XGBoost
+http://h-da.de/ml-ontology/autogluon,Autogluon,http://h-da.de/ml-ontology/catboost_lib,CatBoost
+http://h-da.de/ml-ontology/autogluon,Autogluon,http://h-da.de/ml-ontology/lightgbm_lib,LightGBM
+http://h-da.de/ml-ontology/autogluon,Autogluon,http://h-da.de/ml-ontology/mxnet_lib,MXNET
+http://h-da.de/ml-ontology/autogluon,Autogluon,http://h-da.de/ml-ontology/pytorch_lib,Pytorch
+http://h-da.de/ml-ontology/autogluon,Autogluon,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/autogluon,Autogluon,http://h-da.de/ml-ontology/xgboost_lib,XGBoost
+http://h-da.de/ml-ontology/autokeras,Autokeras,http://h-da.de/ml-ontology/keras_lib,Keras
+http://h-da.de/ml-ontology/autopytorch,Autopytorch,http://h-da.de/ml-ontology/pytorch_forecasting_lib,Pytorch-Forecasting
+http://h-da.de/ml-ontology/autopytorch,Autopytorch,http://h-da.de/ml-ontology/pytorch_lib,Pytorch
+http://h-da.de/ml-ontology/autosklearn,Autosklearn,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/autots,AutoTS,http://h-da.de/ml-ontology/gluonts_lib,GluonTS
+http://h-da.de/ml-ontology/autots,AutoTS,http://h-da.de/ml-ontology/tensorflow_lib,TensorFlow
+http://h-da.de/ml-ontology/autots,AutoTS,http://h-da.de/ml-ontology/pmdarima_lib,pmdarima
+http://h-da.de/ml-ontology/autots,AutoTS,http://h-da.de/ml-ontology/prophet_lib,Prophet
+http://h-da.de/ml-ontology/autots,AutoTS,http://h-da.de/ml-ontology/pytorch_lib,Pytorch
+http://h-da.de/ml-ontology/aws_sagemaker_autopilot,AWS Sagemaker Autopilot,http://h-da.de/ml-ontology/fastai_lib,Fastai
+http://h-da.de/ml-ontology/aws_sagemaker_autopilot,AWS Sagemaker Autopilot,http://h-da.de/ml-ontology/gluonts_lib,GluonTS
+http://h-da.de/ml-ontology/aws_sagemaker_autopilot,AWS Sagemaker Autopilot,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/aws_sagemaker_autopilot,AWS Sagemaker Autopilot,http://h-da.de/ml-ontology/tsfresh_lib,tsfresh
+http://h-da.de/ml-ontology/aws_sagemaker_autopilot,AWS Sagemaker Autopilot,http://h-da.de/ml-ontology/xgboost_lib,XGBoost
+http://h-da.de/ml-ontology/databricks,Databricks,http://h-da.de/ml-ontology/tensorflow_lib,TensorFlow
+http://h-da.de/ml-ontology/databricks,Databricks,http://h-da.de/ml-ontology/pmdarima_lib,pmdarima
+http://h-da.de/ml-ontology/databricks,Databricks,http://h-da.de/ml-ontology/prophet_lib,Prophet
+http://h-da.de/ml-ontology/databricks,Databricks,http://h-da.de/ml-ontology/xgboost_lib,XGBoost
+http://h-da.de/ml-ontology/datarobot,DataRobot,http://h-da.de/ml-ontology/tensorflow_lib,TensorFlow
+http://h-da.de/ml-ontology/datarobot,DataRobot,http://h-da.de/ml-ontology/pmdarima_lib,pmdarima
+http://h-da.de/ml-ontology/datarobot,DataRobot,http://h-da.de/ml-ontology/prophet_lib,Prophet
+http://h-da.de/ml-ontology/datarobot,DataRobot,http://h-da.de/ml-ontology/xgboost_lib,XGBoost
+http://h-da.de/ml-ontology/evalml,EvalML,http://h-da.de/ml-ontology/catboost_lib,CatBoost
+http://h-da.de/ml-ontology/evalml,EvalML,http://h-da.de/ml-ontology/lightgbm_lib,LightGBM
+http://h-da.de/ml-ontology/evalml,EvalML,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/evalml,EvalML,http://h-da.de/ml-ontology/xgboost_lib,XGBoost
+http://h-da.de/ml-ontology/fedot,FEDOT,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/fedot,FEDOT,http://h-da.de/ml-ontology/statsmodel_lib,Statsmodel
+http://h-da.de/ml-ontology/flaml,FLAML,http://h-da.de/ml-ontology/catboost_lib,CatBoost
+http://h-da.de/ml-ontology/flaml,FLAML,http://h-da.de/ml-ontology/lightgbm_lib,LightGBM
+http://h-da.de/ml-ontology/flaml,FLAML,http://h-da.de/ml-ontology/prophet_lib,Prophet
+http://h-da.de/ml-ontology/flaml,FLAML,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/flaml,FLAML,http://h-da.de/ml-ontology/xgboost_lib,XGBoost
+http://h-da.de/ml-ontology/gama,GAMA,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/google_automl,Google AutoML,http://h-da.de/ml-ontology/tensorflow_lib,TensorFlow
+http://h-da.de/ml-ontology/h2o_automl,H2O Automl,http://h-da.de/ml-ontology/h2o_lib,H2O
+http://h-da.de/ml-ontology/h2o_automl,H2O Automl,http://h-da.de/ml-ontology/xgboost_lib,XGBoost
+http://h-da.de/ml-ontology/ibm_autoai,IBM AutoAI,http://h-da.de/ml-ontology/ibm_snap_ml_lib,IBM Snap ML
+http://h-da.de/ml-ontology/ibm_autoai,IBM AutoAI,http://h-da.de/ml-ontology/tensorflow_lib,TensorFlow
+http://h-da.de/ml-ontology/ibm_autoai,IBM AutoAI,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/ibm_autoai,IBM AutoAI,http://h-da.de/ml-ontology/xgboost_lib,XGBoost
+http://h-da.de/ml-ontology/mcfly,Mcfly,http://h-da.de/ml-ontology/tensorflow_lib,TensorFlow
+http://h-da.de/ml-ontology/merlion,Merlion,http://h-da.de/ml-ontology/greykite_lib,GreyKite
+http://h-da.de/ml-ontology/merlion,Merlion,http://h-da.de/ml-ontology/kats_lib,Kats
+http://h-da.de/ml-ontology/merlion,Merlion,http://h-da.de/ml-ontology/lightgbm_lib,LightGBM
+http://h-da.de/ml-ontology/merlion,Merlion,http://h-da.de/ml-ontology/prophet_lib,Prophet
+http://h-da.de/ml-ontology/merlion,Merlion,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/merlion,Merlion,http://h-da.de/ml-ontology/statsmodel_lib,Statsmodel
+http://h-da.de/ml-ontology/mlbox,MLBOX,http://h-da.de/ml-ontology/keras_lib,Keras
+http://h-da.de/ml-ontology/mlbox,MLBOX,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/mljar,MLJAR,http://h-da.de/ml-ontology/catboost_lib,CatBoost
+http://h-da.de/ml-ontology/mljar,MLJAR,http://h-da.de/ml-ontology/lightgbm_lib,LightGBM
+http://h-da.de/ml-ontology/mljar,MLJAR,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/mljar,MLJAR,http://h-da.de/ml-ontology/xgboost_lib,XGBoost
+http://h-da.de/ml-ontology/pycaret,Pycaret,http://h-da.de/ml-ontology/catboost_lib,CatBoost
+http://h-da.de/ml-ontology/pycaret,Pycaret,http://h-da.de/ml-ontology/lightgbm_lib,LightGBM
+http://h-da.de/ml-ontology/pycaret,Pycaret,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/pycaret,Pycaret,http://h-da.de/ml-ontology/xgboost_lib,XGBoost
+http://h-da.de/ml-ontology/rapidminer,Rapidminer,http://h-da.de/ml-ontology/h2o_lib,H2O
+http://h-da.de/ml-ontology/rapidminer,Rapidminer,http://h-da.de/ml-ontology/weka_lib,Weka
+http://h-da.de/ml-ontology/tpot,TPOT,http://h-da.de/ml-ontology/pytorch_lib,Pytorch
+http://h-da.de/ml-ontology/tpot,TPOT,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn
+http://h-da.de/ml-ontology/transmogrifai,TransmogrifAI,http://h-da.de/ml-ontology/mllib_lib,MLlib
+http://h-da.de/ml-ontology/lama,LAMA,http://h-da.de/ml-ontology/catboost_lib,CatBoost
+http://h-da.de/ml-ontology/lama,LAMA,http://h-da.de/ml-ontology/lightgbm_lib,LightGBM
+http://h-da.de/ml-ontology/lama,LAMA,http://h-da.de/ml-ontology/pytorch_lib,Pytorch
+http://h-da.de/ml-ontology/lama,LAMA,http://h-da.de/ml-ontology/scikit_learn_lib,Scikit-learn

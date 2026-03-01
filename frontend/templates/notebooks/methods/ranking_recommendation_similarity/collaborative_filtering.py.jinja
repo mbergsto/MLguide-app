@@ -1,0 +1,16 @@
+{% extends "base/ranking_recommendation_similarity/base.py.jinja" %}
+
+{% block model_import %}
+import pandas as pd
+from sklearn.metrics.pairwise import cosine_similarity
+{% endblock %}
+
+{% block model_init %}
+method_name = "collaborative_filtering_item_similarity"
+{% endblock %}
+
+{% block method_notes %}
+- Build a user-item matrix and compute item/item or user/user similarity.
+- Evaluate with ranking metrics such as Recall@K and NDCG@K.
+{% endblock %}
+
