@@ -213,7 +213,7 @@ with left_col:
 
 with right_col:
     ui.render_context_panel(request_context_items)
-    ui.render_supporting_articles_header()
+    ui.render_supporting_articles_header(method_label)
     article_query = ui.render_articles_search_controls(
         search_key=ARTICLE_SEARCH_KEY,
         clear_key=ARTICLE_SEARCH_CLEAR_KEY,

@@ -35,7 +35,7 @@ def render_template_actions(
         )
     with c2:
         return st.button(
-            "Open in Colab",
+            "Open in Google Colab",
             type="primary",
             disabled=not has_colab_cfg,
             use_container_width=True,
@@ -88,8 +88,11 @@ def render_articles_search_controls(
     return query.strip()
 
 
-def render_supporting_articles_header() -> None:
-    st.subheader("Relevant articles")
+def render_supporting_articles_header(method_label: str) -> None:
+    st.subheader("Relevant articles", 
+                 help= f"""A set of possibly relevant articles related to {method_label}. 
+                 The articles are ranked based on their relevance to the problem description you provided. 
+                 Use the search box to find specific articles by title or DOI.""")
 
 
 def render_supporting_articles(articles: list[ArticleItem]) -> None:

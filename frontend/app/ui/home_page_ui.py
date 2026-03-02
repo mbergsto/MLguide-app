@@ -6,10 +6,10 @@ from domain.models import Option, RecommendationItem
 from utils.state_helpers import ensure_multi_select_state, ensure_single_select_state
 
 
-PARADIGM_GUIDE_SKIP = "Not sure / skip"
-PARADIGM_GUIDE_SUPERVISED = "**Supervised Learning**: I have historical data with with known outcomes (labels) that I want to predict or classify"
-PARADIGM_GUIDE_UNSUPERVISED = "**Unsupervised Learning**: The goal is to explore patterns, group similar cases, or detect anomalies without specific known outcomes (labels)"
-PARADIGM_GUIDE_REINFORCEMENT = "**Reinforcement Learning**: The problem involves learning decisions over time based on feedback or rewards"
+PARADIGM_GUIDE_SKIP = "Not sure / Skip"
+PARADIGM_GUIDE_SUPERVISED = "**Supervised learning**: I have historical data with known outcomes (labels) that I want to predict or classify"
+PARADIGM_GUIDE_UNSUPERVISED = "**Unsupervised learning**: The goal is to explore patterns, group similar cases, or detect anomalies without specific known outcomes (labels)"
+PARADIGM_GUIDE_REINFORCEMENT = "**Reinforcement learning**: The problem involves learning decisions over time based on feedback or rewards"
 PARADIGM_GUIDE_OPTIONS = [
     PARADIGM_GUIDE_SKIP,
     PARADIGM_GUIDE_SUPERVISED,
@@ -21,7 +21,7 @@ PARADIGM_GUIDE_OPTIONS = [
 def render_page_header() -> None:
     # Main page header
     st.title("MLguide 🤖")
-    st.caption("Fill in the form and review recommended ML methods for your problem.")
+    st.caption("All fields are optional, but each one can help improve the recommendations.")
 
 
 def _option_maps(options: list[Option]) -> tuple[list[str], dict[str, str]]:
@@ -59,7 +59,7 @@ def _render_paradigm_guidance(paradigms: list[Option], paradigm_labels: dict[str
         return
 
     guide_choice = st.radio(
-        "Which setup best matches your problem?",
+        "Which learning paradigm best matches your problem?",
         options=PARADIGM_GUIDE_OPTIONS,
         key="hp_paradigm_guide",
     )
@@ -73,7 +73,6 @@ def _render_paradigm_guidance(paradigms: list[Option], paradigm_labels: dict[str
         st.session_state["hp_paradigm"] = ""
         return
 
-    st.caption(f"Suggested paradigm: `{paradigm_labels[suggested_iri]}`")
     st.session_state["hp_paradigm"] = suggested_iri
 
 
@@ -93,11 +92,12 @@ def render_form(
     condition_iris, condition_labels = _option_maps(conditions)
     performance_iris, performance_labels = _option_maps(performance)
 
-    st.subheader("Help the MLguide by describing your problem")
     problem_text = st.text_area(
-        "Problem description (optional)",
+        "Problem description",
         height=110,
         key="hp_problem_text",
+        placeholder="Describe your problem",
+        label_visibility="collapsed",
     )
 
     _render_paradigm_guidance(paradigms, paradigm_labels)
@@ -120,13 +120,13 @@ def render_form(
         # Optional task and dataset context
         with c2:
             task_iri = st.selectbox(
-                "Task (optional)",
+                "Task",
                 options=[""] + task_iris,
                 format_func=lambda iri: "—" if iri == "" else task_labels[iri],
                 key="hp_task",
             )
             dataset_type_iri = st.selectbox(
-                "Dataset type (optional)",
+                "Dataset type",
                 options=[""] + dataset_iris,
                 format_func=lambda iri: "—" if iri == "" else dataset_labels[iri],
                 key="hp_dataset_type",
