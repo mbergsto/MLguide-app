@@ -11,9 +11,10 @@ from app.services.recommendation_service import (
     build_details_articles_query,
     build_details_matches_query,
 )
+from app.services.article_ranking_service import rank_articles_by_problem_text
 from app.services.sparql_results import bindings_to_rows
 
-import time, uuid
+import uuid
 import logging
 logger = logging.getLogger("uvicorn.error") 
 
@@ -36,8 +37,6 @@ def recommend(req: RecommendationRequest, db: GraphDBClient = Depends(get_graphd
 def details(req: RecommendationDetailsRequest, db: GraphDBClient = Depends(get_graphdb)):
     rid = str(uuid.uuid4())[:8]
     try:
-        logger.info("details rid=%s running articles query", rid)
-        raw_articles = db.select(build_details_articles_query(req))
         logger.info("details rid=%s running matches query", rid)
 
         raw_matches = None
@@ -45,8 +44,7 @@ def details(req: RecommendationDetailsRequest, db: GraphDBClient = Depends(get_g
             raw_matches = db.select(build_details_matches_query(req))
         else:
             raw_matches = {"results": {"bindings": []}}  # empty matches if no conditions/performance/task prefs
-            
-        articles = bindings_to_rows(raw_articles)
+
         matches_rows = bindings_to_rows(raw_matches)
 
         conditions = {}
@@ -63,11 +61,6 @@ def details(req: RecommendationDetailsRequest, db: GraphDBClient = Depends(get_g
 
         return {
             "approachIri": req.approach_iri,
-            "articles": [
-                {"article": a.get("article"), "doi": a.get("doi"), "label": a.get("label")}
-                for a in articles
-                if a.get("doi")
-            ],
             "matches": {
                 "conditions": [{"iri": iri, "label": label} for iri, label in conditions.items()],
                 "performance": [{"iri": iri, "label": label} for iri, label in performance.items()],
@@ -87,3 +80,27 @@ def details(req: RecommendationDetailsRequest, db: GraphDBClient = Depends(get_g
         raise HTTPException(status_code=500, detail=f"{type(e).__name__}: {e}")
 
 
+@router.post("/details/ranked-articles")
+def details_ranked_articles(
+    req: RecommendationDetailsRequest, db: GraphDBClient = Depends(get_graphdb)
+):
+    rid = str(uuid.uuid4())[:8]
+    try:
+        logger.info("details/ranked-articles rid=%s running articles query", rid)
+        raw_articles = db.select(build_details_articles_query(req))
+        articles = bindings_to_rows(raw_articles)
+        article_items = [
+            {"article": a.get("article"), "doi": a.get("doi"), "label": a.get("label")}
+            for a in articles
+            if a.get("doi")
+        ]
+        return rank_articles_by_problem_text(article_items, req.problem_text)
+    except (Timeout, ReadTimeout):
+        logger.exception("GraphDB timeout in /details/ranked-articles rid=%s", rid)
+        raise HTTPException(status_code=504, detail="GraphDB query timed out")
+    except requests.HTTPError as e:
+        logger.exception("GraphDB HTTPError in /details/ranked-articles rid=%s", rid)
+        raise HTTPException(status_code=502, detail=f"GraphDB error: {e.response.text}")
+    except Exception as e:
+        logger.exception("Unhandled error in /details/ranked-articles rid=%s", rid)
+        raise HTTPException(status_code=500, detail=f"{type(e).__name__}: {e}")

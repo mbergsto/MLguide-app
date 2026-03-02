@@ -4,6 +4,7 @@ class Settings(BaseSettings):
     graphdb_base_url: str = "http://127.0.0.1:7200"
     graphdb_repo_id: str = "ML-Ontology"
     database_url: str
+    embedding_model_name: str = "sentence-transformers/all-mpnet-base-v2"
 
     model_config = SettingsConfigDict(
         env_file="../.env",

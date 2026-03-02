@@ -45,6 +45,10 @@ def _clear_article_search() -> None:
     st.session_state[ARTICLE_SEARCH_KEY] = ""
 
 
+def _ranked_articles_cache_key(approach_iri: str, request_payload: dict) -> str:
+    return f"details_ranked_articles::{approach_iri}::{json.dumps(request_payload, sort_keys=True)}"
+
+
 def _filter_articles(articles: list[ArticleItem], query: str) -> list[ArticleItem]:
     q = query.strip().lower()
     if not q:
@@ -175,7 +179,7 @@ except TemplateNotFound:
 req = RecommendationRequest.model_validate(payload)
 
 try:
-    details = recommendations_service.fetch_method_details(cfg, req, approach_iri)
+    _details = recommendations_service.fetch_method_details(cfg, req, approach_iri)
 except ApiError as e:
     ui.render_api_error(e)
     st.stop()
@@ -209,11 +213,24 @@ with left_col:
 
 with right_col:
     ui.render_context_panel(request_context_items)
-    ui.render_supporting_articles_header()
+    ui.render_supporting_articles_header(method_label)
     article_query = ui.render_articles_search_controls(
         search_key=ARTICLE_SEARCH_KEY,
         clear_key=ARTICLE_SEARCH_CLEAR_KEY,
         on_clear=_clear_article_search,
     )
-    filtered_articles = _filter_articles(details.articles, article_query)
+    cache_key = _ranked_articles_cache_key(approach_iri, req.model_dump(exclude_none=True))
+
+    if cache_key not in st.session_state:
+        with st.spinner("Loading and ranking relevant articles..."):
+            try:
+                st.session_state[cache_key] = recommendations_service.fetch_method_ranked_articles(
+                    cfg, req, approach_iri
+                )
+            except ApiError as e:
+                ui.render_api_error(e)
+                st.session_state[cache_key] = []
+
+    ranked_articles = st.session_state.get(cache_key, [])
+    filtered_articles = _filter_articles(ranked_articles, article_query)
     ui.render_supporting_articles(filtered_articles)
