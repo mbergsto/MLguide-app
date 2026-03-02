@@ -8,6 +8,7 @@ import httpx
 from pydantic import BaseModel
 
 from domain.models import (
+    ArticleItem,
     Option,
     RecommendationDetailsResponse,
     RecommendationRequest,
@@ -163,6 +164,13 @@ class ApiClient:
             payload = req.model_dump(exclude_none=True) | {"approach_iri": approach_iri}
             data = self._._post("/recommendations/details", payload)
             return RecommendationDetailsResponse.model_validate(data)
+
+        def ranked_articles(
+            self, req: RecommendationRequest, approach_iri: str
+        ) -> list[ArticleItem]:
+            payload = req.model_dump(exclude_none=True) | {"approach_iri": approach_iri}
+            data = self._._post("/recommendations/details/ranked-articles", payload)
+            return self._._parse_list(ArticleItem, data)
 
     class Users:
         # Wrapper for /users endpoints

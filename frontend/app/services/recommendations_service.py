@@ -1,7 +1,13 @@
 from __future__ import annotations
 
 from integrations.api import ApiClient, ApiConfig
-from domain.models import RecommendationDetailsResponse, RecommendationRequest, RecommendationItem, Option
+from domain.models import (
+    ArticleItem,
+    RecommendationDetailsResponse,
+    RecommendationRequest,
+    RecommendationItem,
+    Option,
+)
 
 
 def fetch_meta_options(cfg: ApiConfig) -> tuple[
@@ -37,3 +43,12 @@ def fetch_method_details(
 ) -> RecommendationDetailsResponse:
     with ApiClient(cfg) as client:
         return client.recommendations.details(req, approach_iri)
+
+
+def fetch_method_ranked_articles(
+    cfg: ApiConfig,
+    req: RecommendationRequest,
+    approach_iri: str,
+) -> list[ArticleItem]:
+    with ApiClient(cfg) as client:
+        return client.recommendations.ranked_articles(req, approach_iri)
