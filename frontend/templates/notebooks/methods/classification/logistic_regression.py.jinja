@@ -1,0 +1,17 @@
+{% extends "base/classification/base.py.jinja" %}
+
+{% block model_import %}
+from sklearn.linear_model import LogisticRegression
+{% endblock %}
+
+{% block model_init %}
+model = LogisticRegression(
+    max_iter=1000,
+    random_state=42,
+)
+{% endblock %}
+
+{% block method_notes %}
+- Logistic regression is a strong, interpretable baseline for classification.
+- Scale features and tune regularization strength (`C`) for better performance.
+{% endblock %}

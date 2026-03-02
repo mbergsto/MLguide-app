@@ -18,7 +18,7 @@ from ui import method_details_ui as ui
 from ui import nav_ui
 from ui import sidebar_auth_ui
 from ui import saved_searches_ui
-from utils.utils import find_selected_row, get_method_label, to_template_method
+from utils.utils import find_selected_row, get_method_label, resolve_template_method
 
 
 st.set_page_config(page_title="MLguide 🤖 - Method details", layout="wide")
@@ -27,6 +27,7 @@ cfg = ApiConfig()
 sidebar_auth_ui.render_sidebar_auth(cfg)
 saved_searches_ui.render_sidebar_saved_searches(cfg, navigate_home_on_load=True)
 TEMPLATE_ROOT = Path(__file__).resolve().parents[2] / "templates" / "notebooks"
+METHOD_CATALOG_PATH = Path(__file__).resolve().parents[2] / "templates" / "methods.txt"
 ARTICLE_SEARCH_KEY = "details_article_search"
 ARTICLE_SEARCH_CLEAR_KEY = "details_article_search_clear"
 
@@ -135,7 +136,12 @@ except Exception:
     # Keep details usable even if metadata lookup fails.
     request_context_items = _build_request_context_items(payload, {})
 
-template_method = to_template_method(method_title)
+template_method, _, _ = resolve_template_method(
+    approach_iri=approach_iri,
+    method_label=method_label,
+    catalog_path=METHOD_CATALOG_PATH,
+)
+
 template_spec = resolve_template(template_method, TEMPLATE_ROOT)
 if template_spec is None:
     ui.render_template_not_found(TEMPLATE_ROOT / "methods")

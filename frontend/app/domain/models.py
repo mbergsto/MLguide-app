@@ -36,6 +36,7 @@ class RecommendationItem(BaseModel):
     possibleIfMatches: int | None = None
     performanceMatches: int | None = None
     taskMatch: int | None = None
+    datasetTypeMatch: int | None = None
     
 class ArticleItem(BaseModel):
     article: str | None = None
