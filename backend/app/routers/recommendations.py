@@ -11,6 +11,7 @@ from app.services.recommendation_service import (
     build_details_articles_query,
     build_details_matches_query,
 )
+from app.services.article_ranking_service import rank_articles_by_problem_text
 from app.services.sparql_results import bindings_to_rows
 
 import time, uuid
@@ -61,13 +62,16 @@ def details(req: RecommendationDetailsRequest, db: GraphDBClient = Depends(get_g
             if r.get("task"):
                 tasks[r["task"]] = r.get("taskLabel") or r["task"]
 
+        article_items = [
+            {"article": a.get("article"), "doi": a.get("doi"), "label": a.get("label")}
+            for a in articles
+            if a.get("doi")
+        ]
+        ranked_article_items = rank_articles_by_problem_text(article_items, req.problem_text)
+
         return {
             "approachIri": req.approach_iri,
-            "articles": [
-                {"article": a.get("article"), "doi": a.get("doi"), "label": a.get("label")}
-                for a in articles
-                if a.get("doi")
-            ],
+            "articles": ranked_article_items,
             "matches": {
                 "conditions": [{"iri": iri, "label": label} for iri, label in conditions.items()],
                 "performance": [{"iri": iri, "label": label} for iri, label in performance.items()],
@@ -85,5 +89,4 @@ def details(req: RecommendationDetailsRequest, db: GraphDBClient = Depends(get_g
     except Exception as e:
         logger.exception("Unhandled error in /details rid=%s", rid)
         raise HTTPException(status_code=500, detail=f"{type(e).__name__}: {e}")
-
 
