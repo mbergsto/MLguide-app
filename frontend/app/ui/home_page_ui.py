@@ -283,17 +283,18 @@ def render_recommendations(rows: list[RecommendationItem]) -> str | None:
         return None
     
     # Column headers
-    hcols = st.columns([3, 3, 1, 1, 1])
+    hcols = st.columns([3, 3, 1, 1, 1, 1])
     hcols[0].markdown("")
     # hcols[1].markdown("**Approach**")
     hcols[2].markdown("**Articles**")
     hcols[3].markdown("**Perf.**")
     hcols[4].markdown("**Task**")
+    hcols[5].markdown("**Dataset**")
 
     # Render each recommendation as a row with an action button
     for r in rows:
         method_label = r.methodLabel or r.method or "Unnamed method"
-        cols = st.columns([3, 3, 1, 1, 1])
+        cols = st.columns([3, 3, 1, 1, 1, 1])
 
         with cols[0]:
             # Button returns True in the rerun where it is clicked
@@ -306,6 +307,8 @@ def render_recommendations(rows: list[RecommendationItem]) -> str | None:
             st.write(r.performanceMatches)
         with cols[4]:
             st.write(r.taskMatch)
+        with cols[5]:
+            st.write("Yes" if (r.datasetTypeMatch or 0) > 0 else "No")
 
         # Return the selected approach identifier
         if clicked:

@@ -11,6 +11,7 @@ class RecommendationRequest(BaseModel):
     paradigm_iri: Optional[str] = None
     max_results: int = Field(default=15, ge=1)
     task_iri: Optional[str] = None
+    dataset_type_iri: Optional[str] = None
     conditions: List[str] = []
     performance_prefs: List[str] = []
 
@@ -42,6 +43,7 @@ def build_recommendation_query(req: RecommendationRequest) -> str:
     possible_if = ""
     performance = ""
     task = ""
+    dataset_type = ""
 
     if req.conditions:
         cond_vals = " ".join(f"<{c}>" for c in req.conditions)
@@ -75,6 +77,15 @@ def build_recommendation_query(req: RecommendationRequest) -> str:
         }}
         """
 
+    if req.dataset_type_iri:
+        dataset_type = f"""
+        OPTIONAL {{
+          ?approach :used_for ?datasetTaskMatch .
+          ?datasetTaskMatch :has_dataset_type ?datasetTypeMatch .
+          FILTER(?datasetTypeMatch = <{req.dataset_type_iri}>)
+        }}
+        """
+
     cluster_iris = _dedupe_nonempty(req.cluster_iris)
     context_values: List[str] = []
     article_context_patterns: List[str] = []
@@ -100,6 +111,7 @@ def build_recommendation_query(req: RecommendationRequest) -> str:
       (COUNT(DISTINCT ?posMatch) AS ?possibleIfMatches)
       (COUNT(DISTINCT ?perfMatch) AS ?performanceMatches)
       (COUNT(DISTINCT ?taskMatch) AS ?taskMatch)
+      (COUNT(DISTINCT ?datasetTaskMatch) AS ?datasetTypeMatch)
     WHERE {{
       {context_values_block}
 
@@ -116,11 +128,13 @@ def build_recommendation_query(req: RecommendationRequest) -> str:
       {possible_if}
       {performance}
       {task}
+      {dataset_type}
     }}
     GROUP BY ?method ?methodLabel ?approach ?approachLabel
     ORDER BY
       DESC(?taskMatch)
       DESC(?performanceMatches)
+      DESC(?datasetTypeMatch)
       DESC(?supportingArticles)
       DESC(?possibleIfMatches)
     LIMIT {req.max_results}
