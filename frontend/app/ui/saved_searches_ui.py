@@ -32,10 +32,9 @@ def _format_saved_time(raw: str) -> str:
 
 
 def _saved_search_label(search: SavedSearch) -> str:
-    task = search.task_iri or "no-task"
     text = (search.problem_text or "").strip()
     snippet = (text[:28] + "...") if len(text) > 28 else (text or "no-description")
-    return f"#{search.id} | {task} | {snippet}"
+    return snippet
 
 
 def _apply_saved_search_to_home_form(search: SavedSearch) -> None:
@@ -118,16 +117,17 @@ def render_sidebar_saved_searches(cfg: ApiConfig, *, navigate_home_on_load: bool
             ]
         )
 
-        options = {_saved_search_label(s): s for s in searches}
-        selected_label = st.selectbox(
+        by_id = {s.id: s for s in searches}
+        selected_id = st.selectbox(
             "Select saved search",
-            options=list(options.keys()),
+            options=list(by_id.keys()),
+            format_func=lambda search_id: _saved_search_label(by_id[search_id]),
             key=SIDEBAR_SAVED_SEARCHES_LOAD_SELECT_KEY,
             label_visibility="collapsed",
         )
 
         if st.button("Load selected", key="sidebar_load_saved_search", use_container_width=True):
-            selected = options[selected_label]
+            selected = by_id[selected_id]
             _apply_saved_search_to_home_form(selected)
             if navigate_home_on_load:
                 st.switch_page("home_page.py")
