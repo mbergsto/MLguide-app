@@ -23,9 +23,7 @@ class UserResponse(BaseModel):
 
 class SavedSearchPayload(BaseModel):
     problem_text: str | None = None
-    phase_iri: str | None = None
-    cluster_iris: list[str] | None = None
-    paradigm_iri: str | None = None
+    area_iri: str | None = None
     max_results: int | None = None
     task_iri: str | None = None
     conditions: list[str] | None = None

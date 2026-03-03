@@ -39,9 +39,7 @@ def _saved_search_label(search: SavedSearch) -> str:
 
 
 def _apply_saved_search_to_home_form(search: SavedSearch) -> None:
-    st.session_state["hp_paradigm_guide"] = "Not sure / skip"
-    st.session_state["hp_phase"] = search.phase_iri or ""
-    st.session_state["hp_paradigm"] = search.paradigm_iri or ""
+    st.session_state["hp_area"] = search.area_iri or ""
     st.session_state["hp_task"] = search.task_iri or ""
     st.session_state["hp_dataset_type"] = search.dataset_type_iri or ""
     st.session_state["hp_performance"] = list(search.performance_prefs or [])

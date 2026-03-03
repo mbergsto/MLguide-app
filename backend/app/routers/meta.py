@@ -7,19 +7,9 @@ from app.services import meta_service
 router = APIRouter()
 
 
-@router.get("/phases")
-def phases(db: GraphDBClient = Depends(get_graphdb)):
-    return meta_service.get_phases(db)
-
-
-@router.get("/clusters")
-def clusters(db: GraphDBClient = Depends(get_graphdb)):
-    return meta_service.get_clusters(db)
-
-
-@router.get("/paradigms")
-def paradigms(db: GraphDBClient = Depends(get_graphdb)):
-    return meta_service.get_paradigms(db)
+@router.get("/areas")
+def areas(db: GraphDBClient = Depends(get_graphdb)):
+    return meta_service.get_areas(db)
 
 
 @router.get("/tasks")

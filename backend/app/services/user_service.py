@@ -53,9 +53,7 @@ def _ensure_saved_searches_table(conn: psycopg.Connection) -> None:
                 user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
                 created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
                 problem_text TEXT NULL,
-                phase_iri TEXT NULL,
-                cluster_iris TEXT[] NULL,
-                paradigm_iri TEXT NULL,
+                area_iri TEXT NULL,
                 max_results INTEGER NULL,
                 task_iri TEXT NULL,
                 conditions TEXT[] NULL,
@@ -64,6 +62,7 @@ def _ensure_saved_searches_table(conn: psycopg.Connection) -> None:
             )
             """
         )
+        cur.execute("ALTER TABLE saved_searches ADD COLUMN IF NOT EXISTS area_iri TEXT NULL")
     conn.commit()
 
 
@@ -89,24 +88,20 @@ def save_search(user_id: int, payload: dict[str, Any]) -> dict[str, Any]:
                 INSERT INTO saved_searches (
                     user_id,
                     problem_text,
-                    phase_iri,
-                    cluster_iris,
-                    paradigm_iri,
+                    area_iri,
                     max_results,
                     task_iri,
                     conditions,
                     performance_prefs,
                     dataset_type_iri
                 )
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
                 RETURNING
                     id,
                     user_id,
                     created_at,
                     problem_text,
-                    phase_iri,
-                    cluster_iris,
-                    paradigm_iri,
+                    area_iri,
                     max_results,
                     task_iri,
                     conditions,
@@ -116,9 +111,7 @@ def save_search(user_id: int, payload: dict[str, Any]) -> dict[str, Any]:
                 (
                     user_id,
                     payload.get("problem_text"),
-                    payload.get("phase_iri"),
-                    payload.get("cluster_iris"),
-                    payload.get("paradigm_iri"),
+                    payload.get("area_iri"),
                     payload.get("max_results"),
                     payload.get("task_iri"),
                     payload.get("conditions"),
@@ -145,9 +138,7 @@ def list_saved_searches(user_id: int, limit: int = 20) -> list[dict[str, Any]]:
                     user_id,
                     created_at,
                     problem_text,
-                    phase_iri,
-                    cluster_iris,
-                    paradigm_iri,
+                    area_iri,
                     max_results,
                     task_iri,
                     conditions,

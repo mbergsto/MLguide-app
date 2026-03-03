@@ -15,14 +15,10 @@ def fetch_meta_options(cfg: ApiConfig) -> tuple[
     list[Option],
     list[Option],
     list[Option],
-    list[Option],
-    list[Option],
 ]:
     with ApiClient(cfg) as client:
         return (
-            client.meta.phases(),
-            client.meta.clusters(),
-            client.meta.paradigms(),
+            client.meta.areas(),
             client.meta.tasks(),
             client.meta.dataset_types(),
             client.meta.performance(),

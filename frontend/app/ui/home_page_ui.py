@@ -6,18 +6,6 @@ from domain.models import Option, RecommendationItem
 from utils.state_helpers import ensure_multi_select_state, ensure_single_select_state
 
 
-PARADIGM_GUIDE_SKIP = "Not sure / Skip"
-PARADIGM_GUIDE_SUPERVISED = "**Supervised learning**: I have historical data with known outcomes (labels) that I want to predict or classify"
-PARADIGM_GUIDE_UNSUPERVISED = "**Unsupervised learning**: The goal is to explore patterns, group similar cases, or detect anomalies without specific known outcomes (labels)"
-PARADIGM_GUIDE_REINFORCEMENT = "**Reinforcement learning**: The problem involves learning decisions over time based on feedback or rewards"
-PARADIGM_GUIDE_OPTIONS = [
-    PARADIGM_GUIDE_SKIP,
-    PARADIGM_GUIDE_SUPERVISED,
-    PARADIGM_GUIDE_UNSUPERVISED,
-    PARADIGM_GUIDE_REINFORCEMENT,
-]
-
-
 def render_page_header() -> None:
     # Main page header
     st.title("MLguide 🤖")
@@ -30,62 +18,13 @@ def _option_maps(options: list[Option]) -> tuple[list[str], dict[str, str]]:
     return iris, labels
 
 
-def _contains_any(text: str, candidates: tuple[str, ...]) -> bool:
-    text_l = text.lower()
-    return any(candidate in text_l for candidate in candidates)
-
-
-def _suggest_paradigm_iri(paradigms: list[Option], guide_choice: str) -> str | None:
-    for option in paradigms:
-        label = option.label.lower()
-        if guide_choice == PARADIGM_GUIDE_SUPERVISED and _contains_any(
-            label, ("supervised",)
-        ):
-            return option.iri
-        if guide_choice == PARADIGM_GUIDE_UNSUPERVISED and _contains_any(
-            label, ("unsupervised",)
-        ):
-            return option.iri
-        if guide_choice == PARADIGM_GUIDE_REINFORCEMENT and _contains_any(
-            label, ("reinforcement",)
-        ):
-            return option.iri
-    return None
-
-
-def _render_paradigm_guidance(paradigms: list[Option], paradigm_labels: dict[str, str]) -> None:
-    if not paradigms:
-        st.session_state["hp_paradigm"] = ""
-        return
-
-    guide_choice = st.radio(
-        "Which learning paradigm best matches your problem?",
-        options=PARADIGM_GUIDE_OPTIONS,
-        key="hp_paradigm_guide",
-    )
-    if guide_choice == PARADIGM_GUIDE_SKIP:
-        st.session_state["hp_paradigm"] = ""
-        return
-
-    suggested_iri = _suggest_paradigm_iri(paradigms, guide_choice)
-    if not suggested_iri:
-        st.caption("No direct paradigm match found from labels.")
-        st.session_state["hp_paradigm"] = ""
-        return
-
-    st.session_state["hp_paradigm"] = suggested_iri
-
-
 def render_form(
-    phases: list[Option],
-    clusters: list[Option],
-    paradigms: list[Option],
+    areas: list[Option],
     tasks: list[Option],
     dataset_types: list[Option],
     performance: list[Option],
 ) -> tuple[dict, bool]:
-    cluster_iris, _ = _option_maps(clusters)
-    paradigm_iris, paradigm_labels = _option_maps(paradigms)
+    area_iris, area_labels = _option_maps(areas)
     task_iris, task_labels = _option_maps(tasks)
     dataset_iris, dataset_labels = _option_maps(dataset_types)
     performance_iris, performance_labels = _option_maps(performance)
@@ -98,17 +37,10 @@ def render_form(
         label_visibility="collapsed",
     )
 
-    _render_paradigm_guidance(paradigms, paradigm_labels)
-
-    # Lifecycle phase selection is temporarily disabled.
-    # Keep state logic commented so it is easy to restore later.
-    # ensure_single_select_state("hp_phase", phase_iris, phase_iris[0] if phase_iris else "")
-    ensure_single_select_state("hp_paradigm", [""] + paradigm_iris, "")
+    ensure_single_select_state("hp_area", [""] + area_iris, "")
     ensure_single_select_state("hp_task", [""] + task_iris, "")
     ensure_single_select_state("hp_dataset_type", [""] + dataset_iris, "")
     ensure_multi_select_state("hp_performance", set(performance_iris))
-
-    selected_paradigm_iri = st.session_state.get("hp_paradigm", "")
 
     # Form groups categorical inputs and only triggers on submit
     with st.form("recommend_form"):
@@ -116,6 +48,12 @@ def render_form(
 
         # Optional task and dataset context
         with c2:
+            area_iri = st.selectbox(
+                "ML area",
+                options=[""] + area_iris,
+                format_func=lambda iri: "—" if iri == "" else area_labels[iri],
+                key="hp_area",
+            )
             task_iri = st.selectbox(
                 "Task",
                 options=[""] + task_iris,
@@ -144,10 +82,7 @@ def render_form(
     # Normalize form values into API payload
     payload = {
         "problem_text": problem_text.strip() or None,
-        # "phase_iri": phase_iri,
-        "phase_iri": None,
-        "cluster_iris": cluster_iris,
-        "paradigm_iri": None if selected_paradigm_iri == "" else selected_paradigm_iri,
+        "area_iri": None if area_iri == "" else area_iri,
         "task_iri": None if task_iri == "" else task_iri,
         "performance_prefs": perf_selected_iris,
         "dataset_type_iri": None if dataset_type_iri == "" else dataset_type_iri,
