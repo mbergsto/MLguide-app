@@ -25,6 +25,11 @@ def fetch_meta_options(cfg: ApiConfig) -> tuple[
         )
 
 
+def fetch_tasks(cfg: ApiConfig, area_iri: str | None = None) -> list[Option]:
+    with ApiClient(cfg) as client:
+        return client.meta.tasks(area_iri=area_iri)
+
+
 def fetch_recommendations(cfg: ApiConfig, req: RecommendationRequest) -> list[RecommendationItem]:
     with ApiClient(cfg) as client:
         return client.recommendations.recommend(req)

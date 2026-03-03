@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 from typing import Any, TypeVar
+from urllib.parse import quote
 
 import httpx
 from pydantic import BaseModel
@@ -123,9 +124,12 @@ class ApiClient:
             # Fetch ML areas
             return self._._parse_list(Option, self._._get("/meta/areas"))
 
-        def tasks(self) -> list[Option]:
+        def tasks(self, area_iri: str | None = None) -> list[Option]:
             # Fetch tasks
-            return self._._parse_list(Option, self._._get("/meta/tasks"))
+            path = "/meta/tasks"
+            if area_iri:
+                path = f"/meta/tasks?area_iri={quote(area_iri, safe='')}"
+            return self._._parse_list(Option, self._._get(path))
 
         def dataset_types(self) -> list[Option]:
             # Fetch dataset enums

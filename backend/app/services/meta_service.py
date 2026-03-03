@@ -31,12 +31,19 @@ def get_areas(db: GraphDBClient):
     return _select_options(db, q)
 
 
-def get_tasks(db: GraphDBClient):
-    q = PREFIXES + """
-    SELECT ?iri ?label WHERE {
+def get_tasks(db: GraphDBClient, area_iri: str | None = None):
+    area_filter = ""
+    if area_iri:
+        area_filter = f"""
+      ?iri :belongs_to <{area_iri}> .
+        """
+
+    q = PREFIXES + f"""
+    SELECT ?iri ?label WHERE {{
       ?iri a :ML_task ;
            skos:prefLabel ?label .
-    } ORDER BY LCASE(STR(?label))
+      {area_filter}
+    }} ORDER BY LCASE(STR(?label))
     """
     return _select_options(db, q)
 
