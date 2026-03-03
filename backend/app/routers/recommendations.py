@@ -40,20 +40,17 @@ def details(req: RecommendationDetailsRequest, db: GraphDBClient = Depends(get_g
         logger.info("details rid=%s running matches query", rid)
 
         raw_matches = None
-        if req.conditions or req.performance_prefs or req.task_iri:
+        if req.performance_prefs or req.task_iri:
             raw_matches = db.select(build_details_matches_query(req))
         else:
-            raw_matches = {"results": {"bindings": []}}  # empty matches if no conditions/performance/task prefs
+            raw_matches = {"results": {"bindings": []}}  # empty matches if no performance/task prefs
 
         matches_rows = bindings_to_rows(raw_matches)
 
-        conditions = {}
         performance = {}
         tasks = {}
 
         for r in matches_rows:
-            if r.get("cond"):
-                conditions[r["cond"]] = r.get("condLabel") or r["cond"]
             if r.get("perf"):
                 performance[r["perf"]] = r.get("perfLabel") or r["perf"]
             if r.get("task"):
@@ -62,7 +59,6 @@ def details(req: RecommendationDetailsRequest, db: GraphDBClient = Depends(get_g
         return {
             "approachIri": req.approach_iri,
             "matches": {
-                "conditions": [{"iri": iri, "label": label} for iri, label in conditions.items()],
                 "performance": [{"iri": iri, "label": label} for iri, label in performance.items()],
                 "tasks": [{"iri": iri, "label": label} for iri, label in tasks.items()],
             },

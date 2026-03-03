@@ -119,17 +119,9 @@ class ApiClient:
         def __init__(self, outer: "ApiClient"):
             self._ = outer
 
-        def phases(self) -> list[Option]:
-            # Fetch lifecycle phases
-            return self._._parse_list(Option, self._._get("/meta/phases"))
-
-        def clusters(self) -> list[Option]:
-            # Fetch clusters
-            return self._._parse_list(Option, self._._get("/meta/clusters"))
-
-        def paradigms(self) -> list[Option]:
-            # Fetch learning paradigms
-            return self._._parse_list(Option, self._._get("/meta/paradigms"))
+        def areas(self) -> list[Option]:
+            # Fetch ML areas
+            return self._._parse_list(Option, self._._get("/meta/areas"))
 
         def tasks(self) -> list[Option]:
             # Fetch tasks
@@ -138,10 +130,6 @@ class ApiClient:
         def dataset_types(self) -> list[Option]:
             # Fetch dataset enums
             return self._._parse_list(Option, self._._get("/meta/enums/dataset-types"))
-
-        def conditions(self) -> list[Option]:
-            # Fetch condition enums
-            return self._._parse_list(Option, self._._get("/meta/enums/conditions"))
 
         def performance(self) -> list[Option]:
             # Fetch performance enums

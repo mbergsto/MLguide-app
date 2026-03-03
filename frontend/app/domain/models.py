@@ -4,9 +4,7 @@ from pydantic import BaseModel, Field
 from typing import Any, Optional, List, Dict
 
 class MetaData(BaseModel):
-    phases: List[str]
-    clusters: List[str]
-    paradigms: List[str]
+    areas: List[str]
     tasks: List[str]
     dataset_type: List[str]
     conditions: List[str]
@@ -18,12 +16,9 @@ class Option(BaseModel):
     
 class RecommendationRequest(BaseModel):
     problem_text: str | None = None
-    phase_iri: str | None = None
-    cluster_iris: list[str] = Field(default_factory=list)
-    paradigm_iri: str | None = None
+    area_iri: str | None = None
     max_results: int = Field(default=10, ge=1)
     task_iri: str | None = None
-    conditions: list[str] = Field(default_factory=list)
     performance_prefs: list[str] = Field(default_factory=list)
     dataset_type_iri: str | None = None
     
@@ -33,10 +28,11 @@ class RecommendationItem(BaseModel):
     approach: str | None = None
     approachLabel: str | None = None
     supportingArticles: int | None = None
-    possibleIfMatches: int | None = None
     performanceMatches: int | None = None
+    performanceLabels: str | None = None
     taskMatch: int | None = None
     datasetTypeMatch: int | None = None
+    noteLabels: str | None = None
     
 class ArticleItem(BaseModel):
     article: str | None = None
@@ -45,7 +41,6 @@ class ArticleItem(BaseModel):
 
 
 class MatchGroups(BaseModel):
-    conditions: list[Option] = Field(default_factory=list)
     performance: list[Option] = Field(default_factory=list)
     tasks: list[Option] = Field(default_factory=list)
 
@@ -68,9 +63,7 @@ class UserSession(BaseModel):
 
 class SavedSearchPayload(BaseModel):
     problem_text: str | None = None
-    phase_iri: str | None = None
-    cluster_iris: list[str] | None = None
-    paradigm_iri: str | None = None
+    area_iri: str | None = None
     max_results: int | None = None
     task_iri: str | None = None
     conditions: list[str] | None = None

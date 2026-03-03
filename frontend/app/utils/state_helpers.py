@@ -4,12 +4,9 @@ import streamlit as st
 
 
 FORM_STATE_KEYS = [
-    "hp_paradigm_guide",
-    "hp_phase",
-    "hp_paradigm",
+    "hp_area",
     "hp_task",
     "hp_dataset_type",
-    "hp_conditions",
     "hp_performance",
     "hp_problem_text",
 ]

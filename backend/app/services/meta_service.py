@@ -21,31 +21,11 @@ def _select_options(db: GraphDBClient, sparql: str):
     return rows_to_options(bindings_to_rows(raw))
 
 
-def get_phases(db: GraphDBClient):
+def get_areas(db: GraphDBClient):
     q = PREFIXES + """
     SELECT ?iri ?label WHERE {
-      ?iri a mla:LifecyclePhase ;
-           rdfs:label ?label .
-    } ORDER BY LCASE(STR(?label))
-    """
-    return _select_options(db, q)
-
-
-def get_clusters(db: GraphDBClient):
-    q = PREFIXES + """
-    SELECT ?iri ?label WHERE {
-      ?iri a mla:ApplicationCluster ;
-           rdfs:label ?label .
-    } ORDER BY LCASE(STR(?label))
-    """
-    return _select_options(db, q)
-
-
-def get_paradigms(db: GraphDBClient):
-    q = PREFIXES + """
-    SELECT ?iri ?label WHERE {
-      ?iri a mla:LearningParadigm ;
-           rdfs:label ?label .
+      ?iri a :ML_area ;
+           skos:prefLabel ?label .
     } ORDER BY LCASE(STR(?label))
     """
     return _select_options(db, q)

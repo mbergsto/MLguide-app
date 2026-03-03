@@ -1,4 +1,4 @@
-from typing import List, Optional, Literal, Dict, Any
+from typing import List, Optional
 from pydantic import BaseModel, Field
 
 from app.services.sparql_templates import PREFIXES
@@ -6,59 +6,21 @@ from app.services.sparql_templates import PREFIXES
 
 class RecommendationRequest(BaseModel):
     problem_text: Optional[str] = None
-    phase_iri: Optional[str] = None
-    cluster_iris: List[str] = Field(default_factory=list)
-    paradigm_iri: Optional[str] = None
+    area_iri: Optional[str] = None
     max_results: int = Field(default=15, ge=1)
     task_iri: Optional[str] = None
     dataset_type_iri: Optional[str] = None
-    conditions: List[str] = []
-    performance_prefs: List[str] = []
+    performance_prefs: List[str] = Field(default_factory=list)
 
 
 class RecommendationDetailsRequest(RecommendationRequest):
     approach_iri: str
 
-
-def _dedupe_nonempty(values: List[str]) -> List[str]:
-    seen: set[str] = set()
-    result: List[str] = []
-    for value in values:
-        if not value or value in seen:
-            continue
-        seen.add(value)
-        result.append(value)
-    return result
-
-
-def _values_clause(var_name: str, iris: List[str]) -> str:
-    if not iris:
-        return ""
-    iri_tokens = " ".join(f"<{iri}>" for iri in _dedupe_nonempty(iris))
-    return f"VALUES ?{var_name} {{ {iri_tokens} }}"
-
-
 def build_recommendation_query(req: RecommendationRequest) -> str:
-    not_possible = ""
-    possible_if = ""
     performance = ""
     task = ""
     dataset_type = ""
-
-    if req.conditions:
-        cond_vals = " ".join(f"<{c}>" for c in req.conditions)
-        not_possible = f"""
-        FILTER NOT EXISTS {{
-          ?approach :not_possible_if ?blockedCond .
-          VALUES ?blockedCond {{ {cond_vals} }}
-        }}
-        """
-        possible_if = f"""
-        OPTIONAL {{
-          ?approach :possible_if ?posMatch .
-          VALUES ?posMatch {{ {cond_vals} }}
-        }}
-        """
+    article_area_filter = ""
 
     if req.performance_prefs:
         perf_vals = " ".join(f"<{p}>" for p in req.performance_prefs)
@@ -66,6 +28,7 @@ def build_recommendation_query(req: RecommendationRequest) -> str:
         OPTIONAL {{
           ?approach :performance ?perfMatch .
           VALUES ?perfMatch {{ {perf_vals} }}
+          OPTIONAL {{ ?perfMatch skos:prefLabel ?perfMatchLabel }}
         }}
         """
 
@@ -77,6 +40,12 @@ def build_recommendation_query(req: RecommendationRequest) -> str:
         }}
         """
 
+    if req.area_iri:
+        article_area_filter = f"""
+        VALUES ?area {{ <{req.area_iri}> }}
+        ?article mla:ml_area ?area .
+        """
+
     if req.dataset_type_iri:
         dataset_type = f"""
         OPTIONAL {{
@@ -86,49 +55,47 @@ def build_recommendation_query(req: RecommendationRequest) -> str:
         }}
         """
 
-    cluster_iris = _dedupe_nonempty(req.cluster_iris)
-    context_values: List[str] = []
-    article_context_patterns: List[str] = []
-    cluster_values_clause = _values_clause("cluster", cluster_iris)
-    if cluster_values_clause:
-        context_values.insert(0, cluster_values_clause)
-        article_context_patterns.insert(0, "?article mla:hasCluster ?cluster .")
-    if req.paradigm_iri:
-        context_values.append(f"VALUES ?paradigm {{ <{req.paradigm_iri}> }}")
-        article_context_patterns.append("?article mla:hasParadigm ?paradigm .")
-    if req.phase_iri:
-        context_values.insert(0, f"VALUES ?phase {{ <{req.phase_iri}> }}")
-        article_context_patterns.insert(0, "?article mla:hasPhase ?phase .")
-
-    context_values_block = "\n      ".join(context_values)
-    article_context_block = "\n      ".join(article_context_patterns)
-
     return PREFIXES + f"""
     SELECT
       ?method ?methodLabel
       ?approach ?approachLabel
       (COUNT(DISTINCT ?article) AS ?supportingArticles)
-      (COUNT(DISTINCT ?posMatch) AS ?possibleIfMatches)
       (COUNT(DISTINCT ?perfMatch) AS ?performanceMatches)
+      (GROUP_CONCAT(DISTINCT COALESCE(?perfMatchLabel, STR(?perfMatch)); separator=" || ") AS ?performanceLabels)
       (COUNT(DISTINCT ?taskMatch) AS ?taskMatch)
       (COUNT(DISTINCT ?datasetTaskMatch) AS ?datasetTypeMatch)
+      (SAMPLE(?noteLabels) AS ?noteLabels)
     WHERE {{
-      {context_values_block}
-
       ?article a mla:Article ;
               mla:mentionsMethod ?method .
-      {article_context_block}
+      {article_area_filter}
 
       OPTIONAL {{ ?method rdfs:label ?methodLabel }}
 
       ?method skos:exactMatch ?approach .
       OPTIONAL {{ ?approach skos:prefLabel ?approachLabel }}
 
-      {not_possible}
-      {possible_if}
       {performance}
       {task}
       {dataset_type}
+
+      OPTIONAL {{
+        SELECT ?approach
+               (GROUP_CONCAT(DISTINCT ?noteEntry; separator=" || ") AS ?noteLabels)
+        WHERE {{
+          VALUES (?rel ?relLabel) {{
+            (:possible_if "Possible if")
+            (:not_possible_if "Not possible if")
+            (:recommended_if "Recommended if")
+            (:not_recommended_if "Not recommended if")
+          }}
+          ?approach ?rel ?condAny .
+          OPTIONAL {{ ?condAny skos:prefLabel ?condAnyLabel }}
+          BIND(COALESCE(?condAnyLabel, STR(?condAny)) AS ?condText)
+          BIND(CONCAT(?relLabel, ": ", ?condText) AS ?noteEntry)
+        }}
+        GROUP BY ?approach
+      }}
     }}
     GROUP BY ?method ?methodLabel ?approach ?approachLabel
     ORDER BY
@@ -136,37 +103,24 @@ def build_recommendation_query(req: RecommendationRequest) -> str:
       DESC(?performanceMatches)
       DESC(?datasetTypeMatch)
       DESC(?supportingArticles)
-      DESC(?possibleIfMatches)
     LIMIT {req.max_results}
     """
 
 
 def build_details_articles_query(req: RecommendationDetailsRequest) -> str:
-    cluster_iris = _dedupe_nonempty(req.cluster_iris)
-    context_values: List[str] = []
-    article_context_patterns: List[str] = []
-    cluster_values_clause = _values_clause("cluster", cluster_iris)
-    if cluster_values_clause:
-        context_values.insert(0, cluster_values_clause)
-        article_context_patterns.insert(0, "?article mla:hasCluster ?cluster .")
-    if req.paradigm_iri:
-        context_values.append(f"VALUES ?paradigm {{ <{req.paradigm_iri}> }}")
-        article_context_patterns.append("?article mla:hasParadigm ?paradigm .")
-    if req.phase_iri:
-        context_values.insert(0, f"VALUES ?phase {{ <{req.phase_iri}> }}")
-        article_context_patterns.insert(0, "?article mla:hasPhase ?phase .")
-
-    context_values_block = "\n      ".join(context_values)
-    article_context_block = "\n      ".join(article_context_patterns)
+    article_area_filter = ""
+    if req.area_iri:
+        article_area_filter = f"""
+        VALUES ?area {{ <{req.area_iri}> }}
+        ?article mla:ml_area ?area .
+        """
 
     return PREFIXES + f"""
     SELECT DISTINCT ?article ?doi ?label WHERE {{
-      {context_values_block}
-
       ?article a mla:Article ;
               mla:mentionsMethod ?method ;
               schema:doi ?doi .
-      {article_context_block}
+      {article_area_filter}
       
       ?method skos:exactMatch <{req.approach_iri}> .
 
@@ -177,19 +131,9 @@ def build_details_articles_query(req: RecommendationDetailsRequest) -> str:
 
 
 def build_details_matches_query(req: RecommendationDetailsRequest) -> str:
-    cond_vals = " ".join(f"<{c}>" for c in req.conditions) if req.conditions else ""
     perf_vals = " ".join(f"<{p}>" for p in req.performance_prefs) if req.performance_prefs else ""
 
     blocks = []
-
-    if req.conditions:
-        blocks.append(f"""
-        OPTIONAL {{
-          <{req.approach_iri}> :possible_if ?cond .
-          VALUES ?cond {{ {cond_vals} }}
-          OPTIONAL {{ ?cond skos:prefLabel ?condLabel }}
-        }}
-        """)
 
     if req.performance_prefs:
         blocks.append(f"""
@@ -212,7 +156,7 @@ def build_details_matches_query(req: RecommendationDetailsRequest) -> str:
     where = "\n".join(blocks) if blocks else ""
 
     return PREFIXES + f"""
-    SELECT DISTINCT ?cond ?condLabel ?perf ?perfLabel ?task ?taskLabel WHERE {{
+    SELECT DISTINCT ?perf ?perfLabel ?task ?taskLabel WHERE {{
       {where}
     }}
     """

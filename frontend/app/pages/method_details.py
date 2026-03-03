@@ -62,16 +62,11 @@ def _filter_articles(articles: list[ArticleItem], query: str) -> list[ArticleIte
 
 @st.cache_data(ttl=settings.meta_cache_ttl_seconds, show_spinner=False)
 def _load_meta_label_lookup(cfg: ApiConfig) -> dict[str, dict[str, str]]:
-    phases, clusters, paradigms, tasks, dataset_types, conditions, performance = (
-        recommendations_service.fetch_meta_options(cfg)
-    )
+    areas, tasks, dataset_types, performance = recommendations_service.fetch_meta_options(cfg)
     return {
-        "phase": {o.iri: o.label for o in phases},
-        "cluster": {o.iri: o.label for o in clusters},
-        "paradigm": {o.iri: o.label for o in paradigms},
+        "area": {o.iri: o.label for o in areas},
         "task": {o.iri: o.label for o in tasks},
         "dataset_type": {o.iri: o.label for o in dataset_types},
-        "condition": {o.iri: o.label for o in conditions},
         "performance": {o.iri: o.label for o in performance},
     }
 
@@ -92,18 +87,12 @@ def _build_request_context_items(
     request_payload: dict,
     lookup: dict[str, dict[str, str]],
 ) -> list[tuple[str, str]]:
-    cluster_value = _list_labels_or_raw(lookup.get("cluster", {}), request_payload.get("cluster_iris"))
-
     return [
-        ("Paradigm", _label_or_raw(lookup.get("paradigm", {}), request_payload.get("paradigm_iri"))),
+        ("ML area", _label_or_raw(lookup.get("area", {}), request_payload.get("area_iri"))),
         ("Task", _label_or_raw(lookup.get("task", {}), request_payload.get("task_iri"))),
         (
             "Dataset type",
             _label_or_raw(lookup.get("dataset_type", {}), request_payload.get("dataset_type_iri")),
-        ),
-        (
-            "Conditions",
-            _list_labels_or_raw(lookup.get("condition", {}), request_payload.get("conditions")),
         ),
         (
             "Performance prefs",
