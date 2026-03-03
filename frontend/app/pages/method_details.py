@@ -62,7 +62,7 @@ def _filter_articles(articles: list[ArticleItem], query: str) -> list[ArticleIte
 
 @st.cache_data(ttl=settings.meta_cache_ttl_seconds, show_spinner=False)
 def _load_meta_label_lookup(cfg: ApiConfig) -> dict[str, dict[str, str]]:
-    phases, clusters, paradigms, tasks, dataset_types, conditions, performance = (
+    phases, clusters, paradigms, tasks, dataset_types, performance = (
         recommendations_service.fetch_meta_options(cfg)
     )
     return {
@@ -71,7 +71,6 @@ def _load_meta_label_lookup(cfg: ApiConfig) -> dict[str, dict[str, str]]:
         "paradigm": {o.iri: o.label for o in paradigms},
         "task": {o.iri: o.label for o in tasks},
         "dataset_type": {o.iri: o.label for o in dataset_types},
-        "condition": {o.iri: o.label for o in conditions},
         "performance": {o.iri: o.label for o in performance},
     }
 
@@ -100,10 +99,6 @@ def _build_request_context_items(
         (
             "Dataset type",
             _label_or_raw(lookup.get("dataset_type", {}), request_payload.get("dataset_type_iri")),
-        ),
-        (
-            "Conditions",
-            _list_labels_or_raw(lookup.get("condition", {}), request_payload.get("conditions")),
         ),
         (
             "Performance prefs",

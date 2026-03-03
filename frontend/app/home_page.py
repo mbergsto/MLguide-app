@@ -29,7 +29,7 @@ def main() -> None:
     ui.render_page_header()
 
     try:
-        phases, clusters, paradigms, tasks, dataset_types, conditions, performance = load_meta_cached(cfg)
+        phases, clusters, paradigms, tasks, dataset_types, performance = load_meta_cached(cfg)
     except Exception as e:
         ui.render_error(e)
         st.stop()
@@ -42,7 +42,6 @@ def main() -> None:
         paradigms=paradigms,
         tasks=tasks,
         dataset_types=dataset_types,
-        conditions=conditions,
         performance=performance,
     )
     state.persist_form_state()
@@ -76,7 +75,7 @@ def main() -> None:
     if isinstance(last_request_payload, dict):
         saved_searches_ui.render_save_search_action(cfg, last_request_payload)
 
-    selected_iri = ui.render_recommendations(rows)
+    selected_iri = ui.render_recommendations(rows, last_request_payload)
     if selected_iri:
         st.session_state["selected_approach_iri"] = selected_iri
         st.switch_page("pages/method_details.py", query_params={"approach_iri": selected_iri})

@@ -9,7 +9,6 @@ FORM_STATE_KEYS = [
     "hp_paradigm",
     "hp_task",
     "hp_dataset_type",
-    "hp_conditions",
     "hp_performance",
     "hp_problem_text",
 ]

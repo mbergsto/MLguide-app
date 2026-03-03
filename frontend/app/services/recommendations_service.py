@@ -17,7 +17,6 @@ def fetch_meta_options(cfg: ApiConfig) -> tuple[
     list[Option],
     list[Option],
     list[Option],
-    list[Option],
 ]:
     with ApiClient(cfg) as client:
         return (
@@ -26,7 +25,6 @@ def fetch_meta_options(cfg: ApiConfig) -> tuple[
             client.meta.paradigms(),
             client.meta.tasks(),
             client.meta.dataset_types(),
-            client.meta.conditions(),
             client.meta.performance(),
         )
 

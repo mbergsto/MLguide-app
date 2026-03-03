@@ -23,7 +23,6 @@ class RecommendationRequest(BaseModel):
     paradigm_iri: str | None = None
     max_results: int = Field(default=10, ge=1)
     task_iri: str | None = None
-    conditions: list[str] = Field(default_factory=list)
     performance_prefs: list[str] = Field(default_factory=list)
     dataset_type_iri: str | None = None
     
@@ -33,10 +32,11 @@ class RecommendationItem(BaseModel):
     approach: str | None = None
     approachLabel: str | None = None
     supportingArticles: int | None = None
-    possibleIfMatches: int | None = None
     performanceMatches: int | None = None
+    performanceLabels: str | None = None
     taskMatch: int | None = None
     datasetTypeMatch: int | None = None
+    noteLabels: str | None = None
     
 class ArticleItem(BaseModel):
     article: str | None = None
@@ -45,7 +45,6 @@ class ArticleItem(BaseModel):
 
 
 class MatchGroups(BaseModel):
-    conditions: list[Option] = Field(default_factory=list)
     performance: list[Option] = Field(default_factory=list)
     tasks: list[Option] = Field(default_factory=list)
 

@@ -139,10 +139,6 @@ class ApiClient:
             # Fetch dataset enums
             return self._._parse_list(Option, self._._get("/meta/enums/dataset-types"))
 
-        def conditions(self) -> list[Option]:
-            # Fetch condition enums
-            return self._._parse_list(Option, self._._get("/meta/enums/conditions"))
-
         def performance(self) -> list[Option]:
             # Fetch performance enums
             return self._._parse_list(Option, self._._get("/meta/enums/performance"))

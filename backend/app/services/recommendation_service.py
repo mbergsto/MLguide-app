@@ -12,7 +12,6 @@ class RecommendationRequest(BaseModel):
     max_results: int = Field(default=15, ge=1)
     task_iri: Optional[str] = None
     dataset_type_iri: Optional[str] = None
-    conditions: List[str] = []
     performance_prefs: List[str] = []
 
 
@@ -39,26 +38,9 @@ def _values_clause(var_name: str, iris: List[str]) -> str:
 
 
 def build_recommendation_query(req: RecommendationRequest) -> str:
-    not_possible = ""
-    possible_if = ""
     performance = ""
     task = ""
     dataset_type = ""
-
-    if req.conditions:
-        cond_vals = " ".join(f"<{c}>" for c in req.conditions)
-        not_possible = f"""
-        FILTER NOT EXISTS {{
-          ?approach :not_possible_if ?blockedCond .
-          VALUES ?blockedCond {{ {cond_vals} }}
-        }}
-        """
-        possible_if = f"""
-        OPTIONAL {{
-          ?approach :possible_if ?posMatch .
-          VALUES ?posMatch {{ {cond_vals} }}
-        }}
-        """
 
     if req.performance_prefs:
         perf_vals = " ".join(f"<{p}>" for p in req.performance_prefs)
@@ -66,6 +48,7 @@ def build_recommendation_query(req: RecommendationRequest) -> str:
         OPTIONAL {{
           ?approach :performance ?perfMatch .
           VALUES ?perfMatch {{ {perf_vals} }}
+          OPTIONAL {{ ?perfMatch skos:prefLabel ?perfMatchLabel }}
         }}
         """
 
@@ -108,10 +91,11 @@ def build_recommendation_query(req: RecommendationRequest) -> str:
       ?method ?methodLabel
       ?approach ?approachLabel
       (COUNT(DISTINCT ?article) AS ?supportingArticles)
-      (COUNT(DISTINCT ?posMatch) AS ?possibleIfMatches)
       (COUNT(DISTINCT ?perfMatch) AS ?performanceMatches)
+      (GROUP_CONCAT(DISTINCT COALESCE(?perfMatchLabel, STR(?perfMatch)); separator=" || ") AS ?performanceLabels)
       (COUNT(DISTINCT ?taskMatch) AS ?taskMatch)
       (COUNT(DISTINCT ?datasetTaskMatch) AS ?datasetTypeMatch)
+      (SAMPLE(?noteLabels) AS ?noteLabels)
     WHERE {{
       {context_values_block}
 
@@ -124,11 +108,27 @@ def build_recommendation_query(req: RecommendationRequest) -> str:
       ?method skos:exactMatch ?approach .
       OPTIONAL {{ ?approach skos:prefLabel ?approachLabel }}
 
-      {not_possible}
-      {possible_if}
       {performance}
       {task}
       {dataset_type}
+
+      OPTIONAL {{
+        SELECT ?approach
+               (GROUP_CONCAT(DISTINCT ?noteEntry; separator=" || ") AS ?noteLabels)
+        WHERE {{
+          VALUES (?rel ?relLabel) {{
+            (:possible_if "Possible if")
+            (:not_possible_if "Not possible if")
+            (:recommended_if "Recommended if")
+            (:not_recommended_if "Not recommended if")
+          }}
+          ?approach ?rel ?condAny .
+          OPTIONAL {{ ?condAny skos:prefLabel ?condAnyLabel }}
+          BIND(COALESCE(?condAnyLabel, STR(?condAny)) AS ?condText)
+          BIND(CONCAT(?relLabel, ": ", ?condText) AS ?noteEntry)
+        }}
+        GROUP BY ?approach
+      }}
     }}
     GROUP BY ?method ?methodLabel ?approach ?approachLabel
     ORDER BY
@@ -136,7 +136,6 @@ def build_recommendation_query(req: RecommendationRequest) -> str:
       DESC(?performanceMatches)
       DESC(?datasetTypeMatch)
       DESC(?supportingArticles)
-      DESC(?possibleIfMatches)
     LIMIT {req.max_results}
     """
 
@@ -177,19 +176,9 @@ def build_details_articles_query(req: RecommendationDetailsRequest) -> str:
 
 
 def build_details_matches_query(req: RecommendationDetailsRequest) -> str:
-    cond_vals = " ".join(f"<{c}>" for c in req.conditions) if req.conditions else ""
     perf_vals = " ".join(f"<{p}>" for p in req.performance_prefs) if req.performance_prefs else ""
 
     blocks = []
-
-    if req.conditions:
-        blocks.append(f"""
-        OPTIONAL {{
-          <{req.approach_iri}> :possible_if ?cond .
-          VALUES ?cond {{ {cond_vals} }}
-          OPTIONAL {{ ?cond skos:prefLabel ?condLabel }}
-        }}
-        """)
 
     if req.performance_prefs:
         blocks.append(f"""
@@ -212,7 +201,7 @@ def build_details_matches_query(req: RecommendationDetailsRequest) -> str:
     where = "\n".join(blocks) if blocks else ""
 
     return PREFIXES + f"""
-    SELECT DISTINCT ?cond ?condLabel ?perf ?perfLabel ?task ?taskLabel WHERE {{
+    SELECT DISTINCT ?perf ?perfLabel ?task ?taskLabel WHERE {{
       {where}
     }}
     """

@@ -82,14 +82,12 @@ def render_form(
     paradigms: list[Option],
     tasks: list[Option],
     dataset_types: list[Option],
-    conditions: list[Option],
     performance: list[Option],
 ) -> tuple[dict, bool]:
     cluster_iris, _ = _option_maps(clusters)
     paradigm_iris, paradigm_labels = _option_maps(paradigms)
     task_iris, task_labels = _option_maps(tasks)
     dataset_iris, dataset_labels = _option_maps(dataset_types)
-    condition_iris, condition_labels = _option_maps(conditions)
     performance_iris, performance_labels = _option_maps(performance)
 
     problem_text = st.text_area(
@@ -108,7 +106,6 @@ def render_form(
     ensure_single_select_state("hp_paradigm", [""] + paradigm_iris, "")
     ensure_single_select_state("hp_task", [""] + task_iris, "")
     ensure_single_select_state("hp_dataset_type", [""] + dataset_iris, "")
-    ensure_multi_select_state("hp_conditions", set(condition_iris))
     ensure_multi_select_state("hp_performance", set(performance_iris))
 
     selected_paradigm_iri = st.session_state.get("hp_paradigm", "")
@@ -134,12 +131,6 @@ def render_form(
 
         # Multi-select filters and preferences
         with c3:
-            cond_selected_iris = st.multiselect(
-                "Conditions",
-                options=condition_iris,
-                format_func=lambda iri: condition_labels[iri],
-                key="hp_conditions",
-            )
             perf_selected_iris = st.multiselect(
                 "Performance preferences",
                 options=performance_iris,
@@ -158,7 +149,6 @@ def render_form(
         "cluster_iris": cluster_iris,
         "paradigm_iri": None if selected_paradigm_iri == "" else selected_paradigm_iri,
         "task_iri": None if task_iri == "" else task_iri,
-        "conditions": cond_selected_iris,
         "performance_prefs": perf_selected_iris,
         "dataset_type_iri": None if dataset_type_iri == "" else dataset_type_iri,
     }
@@ -166,7 +156,21 @@ def render_form(
     return payload, submitted
 
 
-def render_recommendations(rows: list[RecommendationItem]) -> str | None:
+def _match_symbol(match_count: int | None) -> str:
+    return "✓" if (match_count or 0) > 0 else "✗"
+
+
+def _format_label_list(value: str | None) -> str:
+    if not value:
+        return ""
+    labels = [part.strip() for part in value.split("||") if part.strip()]
+    deduped = list(dict.fromkeys(labels))
+    return ", ".join(deduped)
+
+
+def render_recommendations(
+    rows: list[RecommendationItem], request_payload: dict | None = None
+) -> str | None:
     # Section header
     st.subheader("Possible ML Methods")
     st.caption("Click on a method to see more details.")
@@ -176,33 +180,58 @@ def render_recommendations(rows: list[RecommendationItem]) -> str | None:
         st.info("No methods found for the selected inputs.")
         return None
     
-    # Column headers
-    hcols = st.columns([3, 3, 1, 1, 1, 1])
-    hcols[0].markdown("")
-    # hcols[1].markdown("**Approach**")
-    hcols[2].markdown("**Articles**")
-    hcols[3].markdown("**Perf.**")
-    hcols[4].markdown("**Task**")
-    hcols[5].markdown("**Dataset**")
+    show_performance = bool(request_payload and request_payload.get("performance_prefs"))
+    show_task = bool(request_payload and request_payload.get("task_iri"))
+    show_dataset = bool(request_payload and request_payload.get("dataset_type_iri"))
+
+    col_defs: list[tuple[str, int]] = [("", 4)]
+    if show_performance:
+        col_defs.append(("**Performance**", 3))
+    if show_task:
+        col_defs.append(("**Task**", 1))
+    if show_dataset:
+        col_defs.append(("**Dataset**", 1))
+    col_defs.append(("**Articles**", 1))
+    col_defs.append(("**Note**", 4))
+
+    hcols = st.columns([width for _, width in col_defs])
+    for idx, (label, _) in enumerate(col_defs):
+        hcols[idx].markdown(label)
 
     # Render each recommendation as a row with an action button
     for r in rows:
         method_label = r.methodLabel or r.method or "Unnamed method"
-        cols = st.columns([3, 3, 1, 1, 1, 1])
+        cols = st.columns([width for _, width in col_defs])
+        col_idx = 0
 
-        with cols[0]:
+        with cols[col_idx]:
             # Button returns True in the rerun where it is clicked
             clicked = st.button(method_label, key=f"method_{r.approach}")
-        # with cols[1]:
-        #     st.write(r.approachLabel or r.approach or "")
-        with cols[2]:
-            st.write(r.supportingArticles)
-        with cols[3]:
-            st.write(r.performanceMatches)
-        with cols[4]:
-            st.write(r.taskMatch)
-        with cols[5]:
-            st.write("Yes" if (r.datasetTypeMatch or 0) > 0 else "No")
+        col_idx += 1
+
+        if show_performance:
+            with cols[col_idx]:
+                perf_labels = _format_label_list(r.performanceLabels)
+                st.write(perf_labels or ("No match" if (r.performanceMatches or 0) <= 0 else "Match"))
+            col_idx += 1
+
+        if show_task:
+            with cols[col_idx]:
+                st.write(_match_symbol(r.taskMatch))
+            col_idx += 1
+
+        if show_dataset:
+            with cols[col_idx]:
+                st.write(_match_symbol(r.datasetTypeMatch))
+            col_idx += 1
+
+        with cols[col_idx]:
+            st.write(f"{r.supportingArticles or 0}")
+        col_idx += 1
+
+        with cols[col_idx]:
+            note_labels = _format_label_list(r.noteLabels)
+            st.write(note_labels or "-")
 
         # Return the selected approach identifier
         if clicked:

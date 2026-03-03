@@ -44,7 +44,6 @@ def _apply_saved_search_to_home_form(search: SavedSearch) -> None:
     st.session_state["hp_paradigm"] = search.paradigm_iri or ""
     st.session_state["hp_task"] = search.task_iri or ""
     st.session_state["hp_dataset_type"] = search.dataset_type_iri or ""
-    st.session_state["hp_conditions"] = list(search.conditions or [])
     st.session_state["hp_performance"] = list(search.performance_prefs or [])
     st.session_state["hp_problem_text"] = search.problem_text or ""
     st.session_state[AUTO_FETCH_AFTER_SAVED_SEARCH_LOAD_KEY] = True
