@@ -13,8 +13,8 @@ def areas(db: GraphDBClient = Depends(get_graphdb)):
 
 
 @router.get("/tasks")
-def tasks(db: GraphDBClient = Depends(get_graphdb)):
-    return meta_service.get_tasks(db)
+def tasks(area_iri: str | None = None, db: GraphDBClient = Depends(get_graphdb)):
+    return meta_service.get_tasks(db, area_iri=area_iri)
 
 
 @router.get("/enums/dataset-types")

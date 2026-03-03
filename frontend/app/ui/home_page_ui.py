@@ -62,39 +62,34 @@ def render_form(
     ensure_single_select_state("hp_dataset_type", [""] + dataset_iris, "")
     ensure_multi_select_state("hp_performance", set(performance_iris))
 
+    # Keep ML area outside the form so task options can refresh immediately on change.
+    area_iri = st.selectbox(
+        "ML area",
+        options=[""] + area_iris,
+        format_func=lambda iri: "—" if iri == "" else area_labels[iri],
+        key="hp_area",
+    )
+
     # Form groups categorical inputs and only triggers on submit
     with st.form("recommend_form"):
-        c2, c3 = st.columns(2)
-
-        # Optional task and dataset context
-        with c2:
-            area_iri = st.selectbox(
-                "ML area",
-                options=[""] + area_iris,
-                format_func=lambda iri: "—" if iri == "" else area_labels[iri],
-                key="hp_area",
-            )
-            task_iri = st.selectbox(
-                "Task",
-                options=[""] + task_iris,
-                format_func=lambda iri: "—" if iri == "" else task_labels[iri],
-                key="hp_task",
-            )
-
-        # Additional optional filters/preferences
-        with c3:
-            dataset_type_iri = st.selectbox(
-                "Dataset type",
-                options=[""] + dataset_iris,
-                format_func=lambda iri: "—" if iri == "" else dataset_labels[iri],
-                key="hp_dataset_type",
-            )
-            perf_selected_iris = st.multiselect(
-                "Performance preferences",
-                options=performance_iris,
-                format_func=lambda iri: performance_labels[iri],
-                key="hp_performance",
-            )
+        task_iri = st.selectbox(
+            "Task",
+            options=[""] + task_iris,
+            format_func=lambda iri: "—" if iri == "" else task_labels[iri],
+            key="hp_task",
+        )
+        dataset_type_iri = st.selectbox(
+            "Dataset type",
+            options=[""] + dataset_iris,
+            format_func=lambda iri: "—" if iri == "" else dataset_labels[iri],
+            key="hp_dataset_type",
+        )
+        perf_selected_iris = st.multiselect(
+            "Performance preferences",
+            options=performance_iris,
+            format_func=lambda iri: performance_labels[iri],
+            key="hp_performance",
+        )
 
         # Submit button returns True only in the submit rerun
         submitted = st.form_submit_button("Get recommendations")

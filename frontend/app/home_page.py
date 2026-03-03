@@ -20,6 +20,12 @@ def load_meta_cached(cfg: ApiConfig):
     return recommendations_service.fetch_meta_options(cfg)
 
 
+@st.cache_data(ttl=settings.meta_cache_ttl_seconds, show_spinner=False)
+def load_tasks_cached(cfg: ApiConfig, area_iri: str | None):
+    # Load tasks dynamically, optionally filtered by selected ML area.
+    return recommendations_service.fetch_tasks(cfg, area_iri=area_iri)
+
+
 def main() -> None:
     st.set_page_config(page_title="MLguide 🤖", layout="wide")
 
@@ -29,12 +35,16 @@ def main() -> None:
     ui.render_page_header()
 
     try:
-        areas, tasks, dataset_types, performance = load_meta_cached(cfg)
+        areas, _tasks, dataset_types, performance = load_meta_cached(cfg)
     except Exception as e:
         ui.render_error(e)
         st.stop()
 
     state.restore_form_state()
+    selected_area_iri = st.session_state.get("hp_area")
+    if not isinstance(selected_area_iri, str) or selected_area_iri == "":
+        selected_area_iri = None
+    tasks = load_tasks_cached(cfg, selected_area_iri)
 
     payload, submitted = ui.render_form(
         areas=areas,
