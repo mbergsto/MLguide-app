@@ -6,6 +6,21 @@ from domain.models import Option, RecommendationItem
 from utils.state_helpers import ensure_multi_select_state, ensure_single_select_state
 
 
+def _normalize_label(label: str) -> str:
+    return " ".join(label.strip().lower().replace("_", " ").replace("-", " ").split())
+
+
+PERFORMANCE_LABEL_ALLOWLIST = {
+    "accurate",
+    "explainable",
+    "fast training",
+    # Temporarily excluded:
+    # "large memory footprint",
+    # "long training time",
+    # "scalable",
+}
+
+
 def render_page_header() -> None:
     # Main page header
     st.title("MLguide 🤖")
@@ -27,7 +42,12 @@ def render_form(
     area_iris, area_labels = _option_maps(areas)
     task_iris, task_labels = _option_maps(tasks)
     dataset_iris, dataset_labels = _option_maps(dataset_types)
-    performance_iris, performance_labels = _option_maps(performance)
+    filtered_performance = [
+        option
+        for option in performance
+        if _normalize_label(option.label) in PERFORMANCE_LABEL_ALLOWLIST
+    ]
+    performance_iris, performance_labels = _option_maps(filtered_performance)
 
     problem_text = st.text_area(
         "Problem description",
@@ -60,15 +80,15 @@ def render_form(
                 format_func=lambda iri: "—" if iri == "" else task_labels[iri],
                 key="hp_task",
             )
+
+        # Additional optional filters/preferences
+        with c3:
             dataset_type_iri = st.selectbox(
                 "Dataset type",
                 options=[""] + dataset_iris,
                 format_func=lambda iri: "—" if iri == "" else dataset_labels[iri],
                 key="hp_dataset_type",
             )
-
-        # Multi-select filters and preferences
-        with c3:
             perf_selected_iris = st.multiselect(
                 "Performance preferences",
                 options=performance_iris,
