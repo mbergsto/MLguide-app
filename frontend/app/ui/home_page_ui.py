@@ -22,10 +22,17 @@ PERFORMANCE_LABEL_ALLOWLIST = {
 
 
 def render_page_header() -> None:
+    # Github and LinkedIn buttons
+    st.markdown(
+    """
+    [![GitHub](https://img.shields.io/badge/GitHub-black?logo=github)](https://github.com/mbergsto/MLguide)
+    [![LinkedIn](https://img.shields.io/badge/LinkedIn-blue?logo=linkedin)](https://www.linkedin.com/in/martin-bergst%C3%B8-5a0ba4251/)
+    """
+    )
+        
     # Main page header
     st.title("MLguide 🤖")
     st.caption("All fields are optional, but each one can help improve the recommendations.")
-
 
 def _option_maps(options: list[Option]) -> tuple[list[str], dict[str, str]]:
     iris = [o.iri for o in options]
