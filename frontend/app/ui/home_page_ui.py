@@ -3,6 +3,8 @@ from __future__ import annotations
 import streamlit as st
 
 from domain.models import Option, RecommendationItem
+from ui import about_ui
+from ui import how_to_ui
 from utils.state_helpers import ensure_multi_select_state, ensure_single_select_state
 
 
@@ -21,18 +23,27 @@ PERFORMANCE_LABEL_ALLOWLIST = {
 }
 
 
+@st.dialog("About")
+def _open_about_dialog() -> None:
+    about_ui.render_about_content()
+
+
+@st.dialog("How to")
+def _open_how_to_dialog() -> None:
+    how_to_ui.render_how_to_content()
+
+
 def render_page_header() -> None:
-    # Github and LinkedIn buttons
-    st.markdown(
-    """
-    [![GitHub](https://img.shields.io/badge/GitHub-black?logo=github)](https://github.com/mbergsto/MLguide)
-    [![LinkedIn](https://img.shields.io/badge/LinkedIn-blue?logo=linkedin)](https://www.linkedin.com/in/martin-bergst%C3%B8-5a0ba4251/)
-    """
-    )
-        
-    # Main page header
-    st.title("MLguide 🤖")
-    st.caption("All fields are optional, but each one can help improve the recommendations.")
+    title_col, how_to_col, about_col = st.columns([8, 1, 1])
+    with title_col:
+        st.title("MLguide 🤖")
+        st.caption("All fields are optional, but each one can help improve the recommendations.")
+    with how_to_col:
+        if st.button("How to", use_container_width=True):
+            _open_how_to_dialog()
+    with about_col:
+        if st.button("About", use_container_width=True):
+            _open_about_dialog()
 
 def _option_maps(options: list[Option]) -> tuple[list[str], dict[str, str]]:
     iris = [o.iri for o in options]
