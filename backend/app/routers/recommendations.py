@@ -10,8 +10,13 @@ from app.services.recommendation_service import (
     build_recommendation_query,
     build_details_articles_query,
     build_details_matches_query,
+    build_similarity_articles_methods_query,
 )
-from app.services.article_ranking_service import rank_articles_by_problem_text
+from app.services.article_ranking_service import (
+    rank_articles_by_problem_text,
+    compute_similarity_method_signals,
+    apply_similarity_pre_ranking,
+)
 from app.services.sparql_results import bindings_to_rows
 
 import uuid
@@ -23,10 +28,53 @@ router = APIRouter()
 
 @router.post("")
 def recommend(req: RecommendationRequest, db: GraphDBClient = Depends(get_graphdb)):
-    sparql = build_recommendation_query(req)
     try:
-        raw = db.select(sparql)
-        return bindings_to_rows(raw)
+        text = (req.problem_text or "").strip()
+        recommendation_rows = bindings_to_rows(
+            db.select(build_recommendation_query(req, include_limit=not bool(text)))
+        )
+        if not text:
+            return recommendation_rows
+
+        try:
+            raw_similarity_rows = db.select(build_similarity_articles_methods_query(req))
+            similarity_rows = bindings_to_rows(raw_similarity_rows)
+            signals = compute_similarity_method_signals(similarity_rows, text)
+            pre_ranked_rows = apply_similarity_pre_ranking(
+                recommendation_rows,
+                signals.get("approach_count_map", {}),
+            )
+            return pre_ranked_rows[: req.max_results]
+        except Exception as exc:
+            logger.warning("Failed similarity pre-ranking in /recommendations: %s", exc)
+            return recommendation_rows[: req.max_results]
+    except requests.HTTPError as e:
+        raise HTTPException(status_code=502, detail=f"GraphDB error: {e.response.text}")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/debug/similarity-pre-ranking")
+def debug_similarity_pre_ranking(
+    req: RecommendationRequest, db: GraphDBClient = Depends(get_graphdb)
+):
+    try:
+        text = (req.problem_text or "").strip()
+        if not text:
+            return {
+                "topArticles": [],
+                "methodMentions": [],
+                "approachMentionCounts": [],
+            }
+
+        raw_similarity_rows = db.select(build_similarity_articles_methods_query(req))
+        similarity_rows = bindings_to_rows(raw_similarity_rows)
+        signals = compute_similarity_method_signals(similarity_rows, text)
+        return {
+            "topArticles": signals.get("top_articles", []),
+            "methodMentions": signals.get("method_mentions", []),
+            "approachMentionCounts": signals.get("approach_counts", []),
+        }
     except requests.HTTPError as e:
         raise HTTPException(status_code=502, detail=f"GraphDB error: {e.response.text}")
     except Exception as e:

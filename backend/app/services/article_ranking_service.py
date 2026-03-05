@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import Counter
 from functools import lru_cache
 from typing import Any
 import logging
@@ -14,6 +15,7 @@ logger = logging.getLogger("uvicorn.error")
 
 ABSTRACT_WEIGHT = 0.7
 TITLE_WEIGHT = 0.3
+SIMILARITY_TOP_K = 50
 
 
 @lru_cache(maxsize=1)
@@ -108,3 +110,94 @@ def rank_articles_by_problem_text(
     except Exception as exc:
         logger.warning("Failed to rank articles by embedding similarity: %s", exc)
         return articles
+
+
+def compute_similarity_method_signals(
+    article_method_rows: list[dict[str, Any]],
+    problem_text: str | None,
+    top_k: int = SIMILARITY_TOP_K,
+) -> dict[str, Any]:
+    text = (problem_text or "").strip()
+    if not text or not article_method_rows:
+        return {
+            "top_articles": [],
+            "method_mentions": [],
+            "approach_counts": [],
+            "approach_count_map": {},
+        }
+
+    articles_by_doi: dict[str, dict[str, Any]] = {}
+    for row in article_method_rows:
+        doi = str(row.get("doi") or "").strip()
+        if not doi or doi in articles_by_doi:
+            continue
+        articles_by_doi[doi] = {
+            "article": row.get("article"),
+            "doi": doi,
+            "label": row.get("articleLabel"),
+        }
+
+    ranked_articles = rank_articles_by_problem_text(list(articles_by_doi.values()), text)
+    top_articles = ranked_articles[:top_k]
+    top_dois = {str(a.get("doi") or "") for a in top_articles}
+
+    mentions: list[dict[str, Any]] = []
+    approach_counter: Counter[str] = Counter()
+    approach_labels: dict[str, str] = {}
+
+    for row in article_method_rows:
+        doi = str(row.get("doi") or "").strip()
+        if not doi or doi not in top_dois:
+            continue
+
+        approach = str(row.get("approach") or "").strip()
+        if approach:
+            approach_counter[approach] += 1
+            if row.get("approachLabel"):
+                approach_labels[approach] = str(row.get("approachLabel"))
+
+        mentions.append(
+            {
+                "article": row.get("article"),
+                "doi": doi,
+                "articleLabel": row.get("articleLabel"),
+                "method": row.get("method"),
+                "methodLabel": row.get("methodLabel"),
+                "approach": row.get("approach"),
+                "approachLabel": row.get("approachLabel"),
+            }
+        )
+
+    approach_counts = [
+        {
+            "approach": approach,
+            "approachLabel": approach_labels.get(approach),
+            "mentions": count,
+        }
+        for approach, count in approach_counter.most_common()
+    ]
+
+    return {
+        "top_articles": top_articles,
+        "method_mentions": mentions,
+        "approach_counts": approach_counts,
+        "approach_count_map": dict(approach_counter),
+    }
+
+
+def apply_similarity_pre_ranking(
+    recommendation_rows: list[dict[str, Any]],
+    approach_count_map: dict[str, int],
+) -> list[dict[str, Any]]:
+    if not recommendation_rows or not approach_count_map:
+        return recommendation_rows
+
+    indexed = list(enumerate(recommendation_rows))
+
+    def sort_key(item: tuple[int, dict[str, Any]]) -> tuple[int, int]:
+        idx, row = item
+        approach = str(row.get("approach") or "").strip()
+        mention_count = int(approach_count_map.get(approach, 0))
+        return (-mention_count, idx)
+
+    return [row for _, row in sorted(indexed, key=sort_key)]

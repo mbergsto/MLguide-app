@@ -208,6 +208,54 @@ def render_recommendations(
     return None
 
 
+def render_similarity_pre_ranking_debug(debug_data: dict) -> None:
+    top_articles = debug_data.get("topArticles") or []
+    method_mentions = debug_data.get("methodMentions") or []
+    approach_mention_counts = debug_data.get("approachMentionCounts") or []
+
+    with st.expander("Temporary debug: similarity pre-ranking", expanded=False):
+        st.caption(
+            "Shows the top 50 similar articles (after optional ML-area filtering) and method mentions used for pre-ranking."
+        )
+
+        st.markdown("Method mentions in selected articles")
+        if method_mentions:
+            doi_rank = {
+                str(row.get("doi") or ""): idx
+                for idx, row in enumerate(top_articles)
+                if row.get("doi")
+            }
+            mention_rows = [
+                {
+                    "Article": row.get("articleLabel") or "",
+                    "DOI": row.get("doi") or "",
+                    "Method": row.get("methodLabel") or "",
+                    "Approach": row.get("approachLabel") or "",
+                    "_rank": doi_rank.get(str(row.get("doi") or ""), len(doi_rank) + 1),
+                }
+                for row in method_mentions
+            ]
+            mention_rows.sort(key=lambda row: (int(row.get("_rank", 0)), str(row.get("Method") or "")))
+            for row in mention_rows:
+                row.pop("_rank", None)
+            st.dataframe(mention_rows, use_container_width=True, hide_index=True)
+        else:
+            st.write("No method mentions found.")
+
+        st.markdown("Approach mention frequency")
+        if approach_mention_counts:
+            freq_rows = [
+                {
+                    "Approach": row.get("approachLabel") or "",
+                    "Mentions": row.get("mentions") or 0,
+                }
+                for row in approach_mention_counts
+            ]
+            st.dataframe(freq_rows, use_container_width=True, hide_index=True)
+        else:
+            st.write("No approach mention counts found.")
+
+
 def render_error(e: Exception) -> None:
     st.error("Request failed.")
     st.exception(e)
