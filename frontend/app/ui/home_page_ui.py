@@ -210,6 +210,7 @@ def render_recommendations(
 
 def render_similarity_pre_ranking_debug(debug_data: dict) -> None:
     top_articles = debug_data.get("topArticles") or []
+    cross_encoder_top_articles = debug_data.get("crossEncoderTopArticles") or []
     method_mentions = debug_data.get("methodMentions") or []
     approach_mention_counts = debug_data.get("approachMentionCounts") or []
 
@@ -239,6 +240,33 @@ def render_similarity_pre_ranking_debug(debug_data: dict) -> None:
             for row in mention_rows:
                 row.pop("_rank", None)
             st.dataframe(mention_rows, use_container_width=True, hide_index=True)
+        else:
+            st.write("No method mentions found.")
+
+        st.markdown("Method mentions after cross-encoder reranking")
+        if method_mentions:
+            cross_encoder_rank = {
+                str(row.get("doi") or ""): idx
+                for idx, row in enumerate(cross_encoder_top_articles)
+                if row.get("doi")
+            }
+            reranked_rows = [
+                {
+                    "Article": row.get("articleLabel") or "",
+                    "DOI": row.get("doi") or "",
+                    "Method": row.get("methodLabel") or "",
+                    "Approach": row.get("approachLabel") or "",
+                    "_rank": cross_encoder_rank.get(
+                        str(row.get("doi") or ""),
+                        len(cross_encoder_rank) + 1,
+                    ),
+                }
+                for row in method_mentions
+            ]
+            reranked_rows.sort(key=lambda row: (int(row.get("_rank", 0)), str(row.get("Method") or "")))
+            for row in reranked_rows:
+                row.pop("_rank", None)
+            st.dataframe(reranked_rows, use_container_width=True, hide_index=True)
         else:
             st.write("No method mentions found.")
 

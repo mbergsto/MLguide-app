@@ -6,7 +6,7 @@ from typing import Any
 import logging
 
 import numpy as np
-from sentence_transformers import SentenceTransformer
+from sentence_transformers import SentenceTransformer, CrossEncoder
 
 from app.postgres import get_postgres_connection
 from app.settings import settings
@@ -21,6 +21,11 @@ SIMILARITY_TOP_K = 50
 @lru_cache(maxsize=1)
 def _get_embedding_model() -> SentenceTransformer:
     return SentenceTransformer(settings.embedding_model_name)
+
+
+@lru_cache(maxsize=1)
+def _get_cross_encoder_model() -> CrossEncoder:
+    return CrossEncoder(settings.cross_encoder_model_name)
 
 
 def _to_pgvector_literal(vector: np.ndarray) -> str:
@@ -201,3 +206,34 @@ def apply_similarity_pre_ranking(
         return (-mention_count, idx)
 
     return [row for _, row in sorted(indexed, key=sort_key)]
+
+
+def rerank_articles_by_cross_encoder(
+    articles: list[dict[str, Any]],
+    problem_text: str | None,
+) -> list[dict[str, Any]]:
+    text = (problem_text or "").strip()
+    if not text or not articles:
+        return articles
+
+    try:
+        pairs: list[tuple[str, str]] = []
+        for article in articles:
+            title = str(article.get("label") or "").strip()
+            if not title:
+                title = str(article.get("doi") or "").strip()
+            pairs.append((text, title))
+
+        scores = _get_cross_encoder_model().predict(pairs)
+        indexed = list(enumerate(articles))
+
+        def sort_key(item: tuple[int, dict[str, Any]]) -> tuple[float, int]:
+            idx, _article = item
+            score = float(scores[idx]) if idx < len(scores) else float("-inf")
+            return (-score, idx)
+
+        ranked = [article for _, article in sorted(indexed, key=sort_key)]
+        return ranked
+    except Exception as exc:
+        logger.warning("Failed to rerank articles with cross-encoder: %s", exc)
+        return articles

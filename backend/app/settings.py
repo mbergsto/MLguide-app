@@ -5,6 +5,7 @@ class Settings(BaseSettings):
     graphdb_repo_id: str = "ML-Ontology"
     database_url: str
     embedding_model_name: str = "sentence-transformers/all-mpnet-base-v2"
+    cross_encoder_model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
     model_config = SettingsConfigDict(
         env_file="../.env",

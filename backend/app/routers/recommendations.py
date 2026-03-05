@@ -16,6 +16,7 @@ from app.services.article_ranking_service import (
     rank_articles_by_problem_text,
     compute_similarity_method_signals,
     apply_similarity_pre_ranking,
+    rerank_articles_by_cross_encoder,
 )
 from app.services.sparql_results import bindings_to_rows
 
@@ -65,15 +66,21 @@ def debug_similarity_pre_ranking(
                 "topArticles": [],
                 "methodMentions": [],
                 "approachMentionCounts": [],
+                "crossEncoderTopArticles": [],
             }
 
         raw_similarity_rows = db.select(build_similarity_articles_methods_query(req))
         similarity_rows = bindings_to_rows(raw_similarity_rows)
         signals = compute_similarity_method_signals(similarity_rows, text)
+        cross_encoder_top_articles = rerank_articles_by_cross_encoder(
+            signals.get("top_articles", []),
+            text,
+        )
         return {
             "topArticles": signals.get("top_articles", []),
             "methodMentions": signals.get("method_mentions", []),
             "approachMentionCounts": signals.get("approach_counts", []),
+            "crossEncoderTopArticles": cross_encoder_top_articles,
         }
     except requests.HTTPError as e:
         raise HTTPException(status_code=502, detail=f"GraphDB error: {e.response.text}")
