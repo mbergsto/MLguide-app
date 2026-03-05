@@ -8,7 +8,6 @@ from domain.models import RecommendationRequest
 from services import recommendations_service
 import utils.state_helpers as state
 from ui import home_page_ui as ui
-from ui import nav_ui
 from ui import sidebar_auth_ui
 from ui import saved_searches_ui
 

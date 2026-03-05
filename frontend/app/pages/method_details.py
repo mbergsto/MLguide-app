@@ -15,7 +15,6 @@ from services import recommendations_service
 from services.notebook_builder_service import build_notebook_json
 from services.template_registry import resolve_template
 from ui import method_details_ui as ui
-from ui import nav_ui
 from ui import sidebar_auth_ui
 from ui import saved_searches_ui
 from utils.utils import find_selected_row, get_method_label, resolve_template_method
@@ -104,11 +103,6 @@ def _build_request_context_items(
 
 approach_iri = st.query_params.get("approach_iri")
 payload = st.session_state.get("last_request_payload")
-
-back_clicked = nav_ui.render_back_nav(key_prefix="details_nav")
-if back_clicked:
-    st.switch_page("home_page.py")
-    st.stop()
 
 if not approach_iri or not payload:
     st.switch_page("home_page.py")
