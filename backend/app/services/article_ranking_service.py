@@ -13,11 +13,6 @@ from app.settings import settings
 
 logger = logging.getLogger("uvicorn.error")
 
-ABSTRACT_WEIGHT = 0.7
-TITLE_WEIGHT = 0.3
-SIMILARITY_TOP_K = 50
-MAX_CROSS_ENCODER_DOC_CHARS = 6000
-
 
 @lru_cache(maxsize=1)
 def _get_embedding_model() -> SentenceTransformer:
@@ -96,7 +91,7 @@ def _score_doi(
     if title_d is None:
         return abs_d
 
-    return (ABSTRACT_WEIGHT * abs_d) + (TITLE_WEIGHT * title_d)
+    return (settings.ranking_abstract_weight * abs_d) + (settings.ranking_title_weight * title_d)
 
 
 def rank_articles_by_problem_text(
@@ -143,7 +138,7 @@ def rank_articles_by_problem_text(
 def compute_similarity_method_signals(
     article_method_rows: list[dict[str, Any]],
     problem_text: str | None,
-    top_k: int = SIMILARITY_TOP_K,
+    top_k: int | None = None,
 ) -> dict[str, Any]:
     text = (problem_text or "").strip()
     if not text or not article_method_rows:
@@ -165,8 +160,9 @@ def compute_similarity_method_signals(
             "label": row.get("articleLabel"),
         }
 
+    top_k_effective = top_k if top_k is not None else settings.ranking_similarity_top_k
     ranked_articles = rank_articles_by_problem_text(list(articles_by_doi.values()), text)
-    top_articles = ranked_articles[:top_k]
+    top_articles = ranked_articles[:top_k_effective]
     top_dois = {str(a.get("doi") or "") for a in top_articles}
 
     mentions: list[dict[str, Any]] = []
@@ -258,8 +254,9 @@ def rerank_articles_by_cross_encoder(
             else:
                 doc_text = doi
 
-            if len(doc_text) > MAX_CROSS_ENCODER_DOC_CHARS:
-                doc_text = doc_text[:MAX_CROSS_ENCODER_DOC_CHARS]
+            max_chars = settings.ranking_cross_encoder_max_doc_chars
+            if len(doc_text) > max_chars:
+                doc_text = doc_text[:max_chars]
 
             pairs.append((text, doc_text))
 

@@ -5,6 +5,7 @@ class Settings(BaseSettings):
     timeout_seconds: float = 30.0
     meta_cache_ttl_seconds: int = 3600
     max_results_default: int = 10
+    show_similarity_debug_tables: bool = False
 
     # GitHub API setting, have to be moved to backend later
     github_token: str | None = None
