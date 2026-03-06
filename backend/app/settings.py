@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     ranking_title_weight: float = 0.3
     ranking_similarity_top_k: int = 50
     ranking_cross_encoder_max_doc_chars: int = 6000
+    ranking_cross_encoder_cache_ttl_seconds: int = 600
+    ranking_cross_encoder_cache_max_entries: int = 256
 
     model_config = SettingsConfigDict(
         env_file="../.env",

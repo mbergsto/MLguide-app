@@ -16,7 +16,7 @@ from app.services.article_ranking_service import (
     rank_articles_by_problem_text,
     compute_similarity_method_signals,
     apply_similarity_pre_ranking,
-    rerank_articles_by_cross_encoder,
+    get_cached_cross_encoder_rerank,
 )
 from app.services.sparql_results import bindings_to_rows
 
@@ -72,7 +72,7 @@ def debug_similarity_pre_ranking(
         raw_similarity_rows = db.select(build_similarity_articles_methods_query(req))
         similarity_rows = bindings_to_rows(raw_similarity_rows)
         signals = compute_similarity_method_signals(similarity_rows, text)
-        cross_encoder_top_articles = rerank_articles_by_cross_encoder(
+        cross_encoder_top_articles = get_cached_cross_encoder_rerank(
             signals.get("top_articles", []),
             text,
         )
@@ -145,7 +145,43 @@ def details_ranked_articles(
             for a in articles
             if a.get("doi")
         ]
-        return rank_articles_by_problem_text(article_items, req.problem_text)
+        originally_ranked = rank_articles_by_problem_text(article_items, req.problem_text)
+        text = (req.problem_text or "").strip()
+        if not text:
+            return originally_ranked[:10]
+
+        try:
+            raw_similarity_rows = db.select(build_similarity_articles_methods_query(req))
+            similarity_rows = bindings_to_rows(raw_similarity_rows)
+            signals = compute_similarity_method_signals(similarity_rows, text)
+            cross_reranked_top50 = get_cached_cross_encoder_rerank(
+                signals.get("top_articles", []),
+                text,
+            )
+            cross_rank = {
+                str(row.get("doi") or ""): idx
+                for idx, row in enumerate(cross_reranked_top50)
+                if row.get("doi")
+            }
+
+            indexed = list(enumerate(originally_ranked))
+
+            def sort_key(item: tuple[int, dict[str, str | None]]) -> tuple[int, int]:
+                original_idx, article = item
+                doi = str(article.get("doi") or "")
+                if doi in cross_rank:
+                    return (0, int(cross_rank[doi]))
+                return (1, original_idx)
+
+            merged_ranked = [article for _, article in sorted(indexed, key=sort_key)]
+            return merged_ranked[:10]
+        except Exception as exc:
+            logger.warning(
+                "Failed cross-encoder merge ranking in /details/ranked-articles rid=%s: %s",
+                rid,
+                exc,
+            )
+            return originally_ranked[:10]
     except (Timeout, ReadTimeout):
         logger.exception("GraphDB timeout in /details/ranked-articles rid=%s", rid)
         raise HTTPException(status_code=504, detail="GraphDB query timed out")

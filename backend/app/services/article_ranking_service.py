@@ -4,6 +4,9 @@ from collections import Counter
 from functools import lru_cache
 from typing import Any
 import logging
+import hashlib
+import json
+import time
 
 import numpy as np
 from sentence_transformers import SentenceTransformer, CrossEncoder
@@ -12,6 +15,8 @@ from app.postgres import get_postgres_connection
 from app.settings import settings
 
 logger = logging.getLogger("uvicorn.error")
+
+_cross_encoder_rerank_cache: dict[str, tuple[float, list[dict[str, Any]]]] = {}
 
 
 @lru_cache(maxsize=1)
@@ -273,3 +278,66 @@ def rerank_articles_by_cross_encoder(
     except Exception as exc:
         logger.warning("Failed to rerank articles with cross-encoder: %s", exc)
         return articles
+
+
+def _prune_cross_encoder_cache(now_ts: float) -> None:
+    ttl = max(int(settings.ranking_cross_encoder_cache_ttl_seconds), 1)
+    max_entries = max(int(settings.ranking_cross_encoder_cache_max_entries), 1)
+
+    expired = [
+        key
+        for key, (created_ts, _value) in _cross_encoder_rerank_cache.items()
+        if (now_ts - created_ts) > ttl
+    ]
+    for key in expired:
+        _cross_encoder_rerank_cache.pop(key, None)
+
+    if len(_cross_encoder_rerank_cache) <= max_entries:
+        return
+
+    # Drop oldest entries if cache still exceeds cap.
+    ordered = sorted(_cross_encoder_rerank_cache.items(), key=lambda item: item[1][0])
+    overflow = len(_cross_encoder_rerank_cache) - max_entries
+    for idx in range(overflow):
+        _cross_encoder_rerank_cache.pop(ordered[idx][0], None)
+
+
+def _cross_encoder_cache_key(
+    articles: list[dict[str, Any]],
+    problem_text: str,
+) -> str:
+    payload = {
+        "problem_text": problem_text,
+        "articles": [
+            {
+                "doi": str(article.get("doi") or ""),
+                "label": str(article.get("label") or ""),
+            }
+            for article in articles
+        ],
+    }
+    digest = hashlib.sha256(
+        json.dumps(payload, sort_keys=True, ensure_ascii=True).encode("utf-8")
+    ).hexdigest()
+    return digest
+
+
+def get_cached_cross_encoder_rerank(
+    articles: list[dict[str, Any]],
+    problem_text: str | None,
+) -> list[dict[str, Any]]:
+    text = (problem_text or "").strip()
+    if not text or not articles:
+        return articles
+
+    now_ts = time.time()
+    _prune_cross_encoder_cache(now_ts)
+
+    cache_key = _cross_encoder_cache_key(articles, text)
+    cached = _cross_encoder_rerank_cache.get(cache_key)
+    if cached is not None:
+        return cached[1]
+
+    reranked = rerank_articles_by_cross_encoder(articles, text)
+    _cross_encoder_rerank_cache[cache_key] = (now_ts, reranked)
+    return reranked
