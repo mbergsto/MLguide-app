@@ -64,9 +64,13 @@ def main() -> None:
         try:
             with st.spinner("Fetching recommendations..."):
                 rows = recommendations_service.fetch_recommendations(cfg, req)
+                debug_data = None
+                if settings.show_similarity_debug_tables and (req.problem_text or "").strip():
+                    debug_data = recommendations_service.fetch_similarity_pre_ranking_debug(cfg, req)
 
             st.session_state["last_rows"] = rows
             st.session_state["last_request_payload"] = req.model_dump(exclude_none=True)
+            st.session_state["similarity_pre_ranking_debug"] = debug_data
         except ApiError as e:
             ui.render_error(e)
             st.stop()
@@ -77,6 +81,10 @@ def main() -> None:
     rows = st.session_state.get("last_rows", [])
     if not rows:
         return
+
+    debug_data = st.session_state.get("similarity_pre_ranking_debug")
+    if settings.show_similarity_debug_tables and isinstance(debug_data, dict):
+        ui.render_similarity_pre_ranking_debug(debug_data)
 
     last_request_payload = st.session_state.get("last_request_payload")
     if isinstance(last_request_payload, dict):

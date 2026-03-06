@@ -39,10 +39,10 @@ def render_page_header() -> None:
         st.title("MLguide 🤖")
         st.caption("All fields are optional, but each one can help improve the recommendations.")
     with how_to_col:
-        if st.button("How to", use_container_width=True):
+        if st.button("How to", width='stretch'):
             _open_how_to_dialog()
     with about_col:
-        if st.button("About", use_container_width=True):
+        if st.button("About", width='stretch'):
             _open_about_dialog()
 
 def _option_maps(options: list[Option]) -> tuple[list[str], dict[str, str]]:
@@ -206,6 +206,108 @@ def render_recommendations(
             return r.approach
 
     return None
+
+
+def render_similarity_pre_ranking_debug(debug_data: dict) -> None:
+    top_articles = debug_data.get("topArticles") or []
+    cross_encoder_top_articles = debug_data.get("crossEncoderTopArticles") or []
+    method_mentions = debug_data.get("methodMentions") or []
+    approach_mention_counts = debug_data.get("approachMentionCounts") or []
+
+    with st.expander("Temporary debug: similarity pre-ranking", expanded=False):
+        st.caption(
+            "Shows the top 50 similar articles (after optional ML-area filtering) and method mentions used for pre-ranking."
+        )
+
+        st.markdown("Method mentions in selected articles")
+        if method_mentions:
+            doi_rank = {
+                str(row.get("doi") or ""): idx
+                for idx, row in enumerate(top_articles)
+                if row.get("doi")
+            }
+            cross_encoder_rank = {
+                str(row.get("doi") or ""): idx
+                for idx, row in enumerate(cross_encoder_top_articles)
+                if row.get("doi")
+            }
+            mention_rows = [
+                {
+                    "Article": row.get("articleLabel") or "",
+                    "DOI": row.get("doi") or "",
+                    "Method": row.get("methodLabel") or "",
+                    "Approach": row.get("approachLabel") or "",
+                    "Embed Rank": doi_rank.get(str(row.get("doi") or ""), len(doi_rank) + 1) + 1,
+                    "Cross Rank": cross_encoder_rank.get(
+                        str(row.get("doi") or ""),
+                        len(cross_encoder_rank) + 1,
+                    )
+                    + 1,
+                    "Rank Delta (Cross-Embed)": (
+                        cross_encoder_rank.get(
+                            str(row.get("doi") or ""),
+                            len(cross_encoder_rank) + 1,
+                        )
+                        - doi_rank.get(str(row.get("doi") or ""), len(doi_rank) + 1)
+                    ),
+                    "_rank": doi_rank.get(str(row.get("doi") or ""), len(doi_rank) + 1),
+                }
+                for row in method_mentions
+            ]
+            mention_rows.sort(key=lambda row: (int(row.get("_rank", 0)), str(row.get("Method") or "")))
+            for row in mention_rows:
+                row.pop("_rank", None)
+            st.dataframe(mention_rows, width='stretch', hide_index=True)
+        else:
+            st.write("No method mentions found.")
+
+        st.markdown("Method mentions after cross-encoder reranking")
+        if method_mentions:
+            reranked_rows = [
+                {
+                    "Article": row.get("articleLabel") or "",
+                    "DOI": row.get("doi") or "",
+                    "Method": row.get("methodLabel") or "",
+                    "Approach": row.get("approachLabel") or "",
+                    "Embed Rank": doi_rank.get(str(row.get("doi") or ""), len(doi_rank) + 1) + 1,
+                    "Cross Rank": cross_encoder_rank.get(
+                        str(row.get("doi") or ""),
+                        len(cross_encoder_rank) + 1,
+                    )
+                    + 1,
+                    "Rank Delta (Cross-Embed)": (
+                        cross_encoder_rank.get(
+                            str(row.get("doi") or ""),
+                            len(cross_encoder_rank) + 1,
+                        )
+                        - doi_rank.get(str(row.get("doi") or ""), len(doi_rank) + 1)
+                    ),
+                    "_rank": cross_encoder_rank.get(
+                        str(row.get("doi") or ""),
+                        len(cross_encoder_rank) + 1,
+                    ),
+                }
+                for row in method_mentions
+            ]
+            reranked_rows.sort(key=lambda row: (int(row.get("_rank", 0)), str(row.get("Method") or "")))
+            for row in reranked_rows:
+                row.pop("_rank", None)
+            st.dataframe(reranked_rows, width='stretch', hide_index=True)
+        else:
+            st.write("No method mentions found.")
+
+        st.markdown("Approach mention frequency")
+        if approach_mention_counts:
+            freq_rows = [
+                {
+                    "Approach": row.get("approachLabel") or "",
+                    "Mentions": row.get("mentions") or 0,
+                }
+                for row in approach_mention_counts
+            ]
+            st.dataframe(freq_rows, width='stretch', hide_index=True)
+        else:
+            st.write("No approach mention counts found.")
 
 
 def render_error(e: Exception) -> None:

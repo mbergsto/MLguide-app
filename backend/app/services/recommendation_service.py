@@ -16,7 +16,7 @@ class RecommendationRequest(BaseModel):
 class RecommendationDetailsRequest(RecommendationRequest):
     approach_iri: str
 
-def build_recommendation_query(req: RecommendationRequest) -> str:
+def build_recommendation_query(req: RecommendationRequest, include_limit: bool = True) -> str:
     performance = ""
     task = ""
     dataset_type = ""
@@ -54,6 +54,8 @@ def build_recommendation_query(req: RecommendationRequest) -> str:
           FILTER(?datasetTypeMatch = <{req.dataset_type_iri}>)
         }}
         """
+
+    limit_clause = f"LIMIT {req.max_results}" if include_limit else ""
 
     return PREFIXES + f"""
     SELECT
@@ -103,7 +105,7 @@ def build_recommendation_query(req: RecommendationRequest) -> str:
       DESC(?performanceMatches)
       DESC(?datasetTypeMatch)
       DESC(?supportingArticles)
-    LIMIT {req.max_results}
+    {limit_clause}
     """
 
 
@@ -158,5 +160,36 @@ def build_details_matches_query(req: RecommendationDetailsRequest) -> str:
     return PREFIXES + f"""
     SELECT DISTINCT ?perf ?perfLabel ?task ?taskLabel WHERE {{
       {where}
+    }}
+    """
+
+
+def build_similarity_articles_methods_query(req: RecommendationRequest) -> str:
+    article_area_filter = ""
+    if req.area_iri:
+        article_area_filter = f"""
+        VALUES ?area {{ <{req.area_iri}> }}
+        ?article mla:ml_area ?area .
+        """
+
+    return PREFIXES + f"""
+    SELECT DISTINCT
+      ?article
+      ?doi
+      ?articleLabel
+      ?method
+      ?methodLabel
+      ?approach
+      ?approachLabel
+    WHERE {{
+      ?article a mla:Article ;
+              mla:mentionsMethod ?method ;
+              schema:doi ?doi .
+      {article_area_filter}
+
+      ?method skos:exactMatch ?approach .
+      OPTIONAL {{ ?article dct:title ?articleLabel }}
+      OPTIONAL {{ ?method rdfs:label ?methodLabel }}
+      OPTIONAL {{ ?approach skos:prefLabel ?approachLabel }}
     }}
     """

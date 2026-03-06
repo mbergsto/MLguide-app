@@ -164,6 +164,13 @@ class ApiClient:
             data = self._._post("/recommendations/details/ranked-articles", payload)
             return self._._parse_list(ArticleItem, data)
 
+        def debug_similarity_pre_ranking(self, req: RecommendationRequest) -> dict[str, Any]:
+            payload = req.model_dump(exclude_none=True)
+            data = self._._post("/recommendations/debug/similarity-pre-ranking", payload)
+            if not isinstance(data, dict):
+                raise ApiError("Expected a JSON object", body=data)
+            return data
+
     class Users:
         # Wrapper for /users endpoints
         def __init__(self, outer: "ApiClient"):

@@ -51,3 +51,11 @@ def fetch_method_ranked_articles(
 ) -> list[ArticleItem]:
     with ApiClient(cfg) as client:
         return client.recommendations.ranked_articles(req, approach_iri)
+
+
+def fetch_similarity_pre_ranking_debug(
+    cfg: ApiConfig,
+    req: RecommendationRequest,
+) -> dict:
+    with ApiClient(cfg) as client:
+        return client.recommendations.debug_similarity_pre_ranking(req)

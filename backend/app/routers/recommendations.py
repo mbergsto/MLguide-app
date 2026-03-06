@@ -10,8 +10,14 @@ from app.services.recommendation_service import (
     build_recommendation_query,
     build_details_articles_query,
     build_details_matches_query,
+    build_similarity_articles_methods_query,
 )
-from app.services.article_ranking_service import rank_articles_by_problem_text
+from app.services.article_ranking_service import (
+    rank_articles_by_problem_text,
+    compute_similarity_method_signals,
+    apply_similarity_pre_ranking,
+    get_cached_cross_encoder_rerank,
+)
 from app.services.sparql_results import bindings_to_rows
 
 import uuid
@@ -23,10 +29,59 @@ router = APIRouter()
 
 @router.post("")
 def recommend(req: RecommendationRequest, db: GraphDBClient = Depends(get_graphdb)):
-    sparql = build_recommendation_query(req)
     try:
-        raw = db.select(sparql)
-        return bindings_to_rows(raw)
+        text = (req.problem_text or "").strip()
+        recommendation_rows = bindings_to_rows(
+            db.select(build_recommendation_query(req, include_limit=not bool(text)))
+        )
+        if not text:
+            return recommendation_rows
+
+        try:
+            raw_similarity_rows = db.select(build_similarity_articles_methods_query(req))
+            similarity_rows = bindings_to_rows(raw_similarity_rows)
+            signals = compute_similarity_method_signals(similarity_rows, text)
+            pre_ranked_rows = apply_similarity_pre_ranking(
+                recommendation_rows,
+                signals.get("approach_count_map", {}),
+            )
+            return pre_ranked_rows[: req.max_results]
+        except Exception as exc:
+            logger.warning("Failed similarity pre-ranking in /recommendations: %s", exc)
+            return recommendation_rows[: req.max_results]
+    except requests.HTTPError as e:
+        raise HTTPException(status_code=502, detail=f"GraphDB error: {e.response.text}")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/debug/similarity-pre-ranking")
+def debug_similarity_pre_ranking(
+    req: RecommendationRequest, db: GraphDBClient = Depends(get_graphdb)
+):
+    try:
+        text = (req.problem_text or "").strip()
+        if not text:
+            return {
+                "topArticles": [],
+                "methodMentions": [],
+                "approachMentionCounts": [],
+                "crossEncoderTopArticles": [],
+            }
+
+        raw_similarity_rows = db.select(build_similarity_articles_methods_query(req))
+        similarity_rows = bindings_to_rows(raw_similarity_rows)
+        signals = compute_similarity_method_signals(similarity_rows, text)
+        cross_encoder_top_articles = get_cached_cross_encoder_rerank(
+            signals.get("top_articles", []),
+            text,
+        )
+        return {
+            "topArticles": signals.get("top_articles", []),
+            "methodMentions": signals.get("method_mentions", []),
+            "approachMentionCounts": signals.get("approach_counts", []),
+            "crossEncoderTopArticles": cross_encoder_top_articles,
+        }
     except requests.HTTPError as e:
         raise HTTPException(status_code=502, detail=f"GraphDB error: {e.response.text}")
     except Exception as e:
@@ -90,7 +145,43 @@ def details_ranked_articles(
             for a in articles
             if a.get("doi")
         ]
-        return rank_articles_by_problem_text(article_items, req.problem_text)
+        originally_ranked = rank_articles_by_problem_text(article_items, req.problem_text)
+        text = (req.problem_text or "").strip()
+        if not text:
+            return originally_ranked[:10]
+
+        try:
+            raw_similarity_rows = db.select(build_similarity_articles_methods_query(req))
+            similarity_rows = bindings_to_rows(raw_similarity_rows)
+            signals = compute_similarity_method_signals(similarity_rows, text)
+            cross_reranked_top50 = get_cached_cross_encoder_rerank(
+                signals.get("top_articles", []),
+                text,
+            )
+            cross_rank = {
+                str(row.get("doi") or ""): idx
+                for idx, row in enumerate(cross_reranked_top50)
+                if row.get("doi")
+            }
+
+            indexed = list(enumerate(originally_ranked))
+
+            def sort_key(item: tuple[int, dict[str, str | None]]) -> tuple[int, int]:
+                original_idx, article = item
+                doi = str(article.get("doi") or "")
+                if doi in cross_rank:
+                    return (0, int(cross_rank[doi]))
+                return (1, original_idx)
+
+            merged_ranked = [article for _, article in sorted(indexed, key=sort_key)]
+            return merged_ranked[:10]
+        except Exception as exc:
+            logger.warning(
+                "Failed cross-encoder merge ranking in /details/ranked-articles rid=%s: %s",
+                rid,
+                exc,
+            )
+            return originally_ranked[:10]
     except (Timeout, ReadTimeout):
         logger.exception("GraphDB timeout in /details/ranked-articles rid=%s", rid)
         raise HTTPException(status_code=504, detail="GraphDB query timed out")

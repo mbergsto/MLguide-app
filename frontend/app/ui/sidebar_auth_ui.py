@@ -18,7 +18,7 @@ def render_sidebar_auth(cfg: ApiConfig) -> None:
         if user:
             username = user.get("username", "")
             st.markdown(f"👤 **{username}**")
-            if st.button("Log out", key="sidebar_logout", use_container_width=True):
+            if st.button("Log out", key="sidebar_logout", width='stretch'):
                 st.session_state.pop(AUTH_USER_KEY, None)
                 st.session_state.pop(AUTH_ERROR_KEY, None)
                 st.rerun()
@@ -34,7 +34,7 @@ def render_sidebar_auth(cfg: ApiConfig) -> None:
                 key="sidebar_login_username",
                 placeholder="Enter username",
             )
-            submitted = st.form_submit_button("Log in", use_container_width=True)
+            submitted = st.form_submit_button("Log in", width='stretch')
 
         if not submitted:
             return
