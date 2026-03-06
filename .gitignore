@@ -32,3 +32,6 @@ dist-ssr
 
 # Embeddings
 embeddings/
+
+# Datasets
+ml_articles_dataset.csv 
