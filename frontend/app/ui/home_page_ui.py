@@ -226,12 +226,30 @@ def render_similarity_pre_ranking_debug(debug_data: dict) -> None:
                 for idx, row in enumerate(top_articles)
                 if row.get("doi")
             }
+            cross_encoder_rank = {
+                str(row.get("doi") or ""): idx
+                for idx, row in enumerate(cross_encoder_top_articles)
+                if row.get("doi")
+            }
             mention_rows = [
                 {
                     "Article": row.get("articleLabel") or "",
                     "DOI": row.get("doi") or "",
                     "Method": row.get("methodLabel") or "",
                     "Approach": row.get("approachLabel") or "",
+                    "Embed Rank": doi_rank.get(str(row.get("doi") or ""), len(doi_rank) + 1) + 1,
+                    "Cross Rank": cross_encoder_rank.get(
+                        str(row.get("doi") or ""),
+                        len(cross_encoder_rank) + 1,
+                    )
+                    + 1,
+                    "Rank Delta (Cross-Embed)": (
+                        cross_encoder_rank.get(
+                            str(row.get("doi") or ""),
+                            len(cross_encoder_rank) + 1,
+                        )
+                        - doi_rank.get(str(row.get("doi") or ""), len(doi_rank) + 1)
+                    ),
                     "_rank": doi_rank.get(str(row.get("doi") or ""), len(doi_rank) + 1),
                 }
                 for row in method_mentions
@@ -245,17 +263,25 @@ def render_similarity_pre_ranking_debug(debug_data: dict) -> None:
 
         st.markdown("Method mentions after cross-encoder reranking")
         if method_mentions:
-            cross_encoder_rank = {
-                str(row.get("doi") or ""): idx
-                for idx, row in enumerate(cross_encoder_top_articles)
-                if row.get("doi")
-            }
             reranked_rows = [
                 {
                     "Article": row.get("articleLabel") or "",
                     "DOI": row.get("doi") or "",
                     "Method": row.get("methodLabel") or "",
                     "Approach": row.get("approachLabel") or "",
+                    "Embed Rank": doi_rank.get(str(row.get("doi") or ""), len(doi_rank) + 1) + 1,
+                    "Cross Rank": cross_encoder_rank.get(
+                        str(row.get("doi") or ""),
+                        len(cross_encoder_rank) + 1,
+                    )
+                    + 1,
+                    "Rank Delta (Cross-Embed)": (
+                        cross_encoder_rank.get(
+                            str(row.get("doi") or ""),
+                            len(cross_encoder_rank) + 1,
+                        )
+                        - doi_rank.get(str(row.get("doi") or ""), len(doi_rank) + 1)
+                    ),
                     "_rank": cross_encoder_rank.get(
                         str(row.get("doi") or ""),
                         len(cross_encoder_rank) + 1,
