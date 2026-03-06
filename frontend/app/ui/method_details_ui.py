@@ -31,14 +31,14 @@ def render_template_actions(
             data=notebook_json,
             file_name=f"{template_method or 'method'}_template.ipynb",
             mime="application/x-ipynb+json",
-            use_container_width=True,
+            width='stretch',
         )
     with c2:
         return st.button(
             "Open in Google Colab",
             type="primary",
             disabled=not has_colab_cfg,
-            use_container_width=True,
+            width='stretch',
         )
 
 
@@ -82,7 +82,7 @@ def render_articles_search_controls(
         st.button(
             "Clear",
             key=clear_key,
-            use_container_width=True,
+            width='stretch',
             on_click=on_clear,
         )
     return query.strip()

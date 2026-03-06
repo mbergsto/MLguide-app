@@ -16,6 +16,7 @@ logger = logging.getLogger("uvicorn.error")
 ABSTRACT_WEIGHT = 0.7
 TITLE_WEIGHT = 0.3
 SIMILARITY_TOP_K = 50
+MAX_CROSS_ENCODER_DOC_CHARS = 6000
 
 
 @lru_cache(maxsize=1)
@@ -55,6 +56,28 @@ def _fetch_distances(
         str(row["doi"]): float(row["distance"])
         for row in rows
         if row.get("doi") is not None and row.get("distance") is not None
+    }
+
+
+def _fetch_abstracts(dois: list[str]) -> dict[str, str]:
+    if not dois:
+        return {}
+
+    sql = """
+    SELECT doi, abstract_text
+    FROM article_abstracts
+    WHERE doi = ANY(%s::text[])
+    """
+
+    with get_postgres_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(sql, (dois,))
+            rows = cur.fetchall() or []
+
+    return {
+        str(row["doi"]): str(row["abstract_text"])
+        for row in rows
+        if row.get("doi") is not None and row.get("abstract_text")
     }
 
 
@@ -217,12 +240,28 @@ def rerank_articles_by_cross_encoder(
         return articles
 
     try:
+        dois = [str(a.get("doi") or "").strip() for a in articles if a.get("doi")]
+        abstracts_by_doi = _fetch_abstracts(dois)
+
         pairs: list[tuple[str, str]] = []
         for article in articles:
+            doi = str(article.get("doi") or "").strip()
             title = str(article.get("label") or "").strip()
-            if not title:
-                title = str(article.get("doi") or "").strip()
-            pairs.append((text, title))
+            abstract = str(abstracts_by_doi.get(doi, "")).strip()
+
+            if title and abstract:
+                doc_text = f"{title}\n\n{abstract}"
+            elif abstract:
+                doc_text = abstract
+            elif title:
+                doc_text = title
+            else:
+                doc_text = doi
+
+            if len(doc_text) > MAX_CROSS_ENCODER_DOC_CHARS:
+                doc_text = doc_text[:MAX_CROSS_ENCODER_DOC_CHARS]
+
+            pairs.append((text, doc_text))
 
         scores = _get_cross_encoder_model().predict(pairs)
         indexed = list(enumerate(articles))

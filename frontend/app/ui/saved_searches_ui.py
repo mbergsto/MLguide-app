@@ -126,7 +126,7 @@ def render_sidebar_saved_searches(cfg: ApiConfig, *, navigate_home_on_load: bool
             label_visibility="collapsed",
         )
 
-        if st.button("Load selected", key="sidebar_load_saved_search", use_container_width=True):
+        if st.button("Load selected", key="sidebar_load_saved_search", width='stretch'):
             selected = by_id[selected_id]
             _apply_saved_search_to_home_form(selected)
             if navigate_home_on_load:
