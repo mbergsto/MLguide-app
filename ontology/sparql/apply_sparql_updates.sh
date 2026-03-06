@@ -1,7 +1,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-UPDATES_DIR="$SCRIPT_DIR/updates"
+UPDATES_DIR="$SCRIPT_DIR/update"
 BACKEND_CONTAINER="${BACKEND_CONTAINER:-mlguide-backend}"
 
 if ! command -v docker >/dev/null 2>&1; then
