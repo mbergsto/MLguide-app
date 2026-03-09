@@ -63,7 +63,7 @@ for _, row in df.iterrows():
     doi = str(row.get("doi", "")).strip()
     title = str(row.get("title", "")).strip()
     #paradigm = str(row.get("ml_category", "")).strip().lower()  # supervised|unsupervised|reinforcement
-    methods = parse_methods(row.get("ml_methods", ""))
+    methods = parse_methods(row.get("ml_methods_regex", ""))
 
     if not doi:
         continue
