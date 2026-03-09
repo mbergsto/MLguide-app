@@ -1,4 +1,4 @@
-# Run queries from queries.yaml 
+# Run queries from queries.yaml
 # Include references and abstracts
 # Less metadata for efficiency
 
@@ -7,12 +7,18 @@ import sys
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+
 from dotenv import load_dotenv
 import yaml
 from tqdm import tqdm
 from pybliometrics.scopus import ScopusSearch, AbstractRetrieval
 
-from postgres_db_service import PostgresDBService
+from db_services.postgres_db_service import PostgresDBService
+
+
+# True = do NOT write to DB, only check duplicates and report what would be inserted
+# False = check duplicates and insert new rows into DB
+DRY_RUN = True
 
 
 def load_queries(yaml_path: Path):
@@ -29,7 +35,6 @@ def ensure_api_key():
     if not api_key:
         print("Missing API_KEY in .env", file=sys.stderr)
         sys.exit(1)
-    # os.environ.setdefault("PYBLIOMETRICS_API_KEY", api_key)   # Changed to be able to extract new key
     os.environ["PYBLIOMETRICS_API_KEY"] = api_key
 
 
@@ -48,7 +53,7 @@ def write_jsonl(records, out_path: Path):
 
 
 def fetch_full_for_eid(eid: str, retries: int):
-    # Get references and abstract in one call
+    # Get full metadata for EID and abstracts with retries
     for _ in range(retries):
         try:
             return AbstractRetrieval(eid, id_type="eid", view="FULL")
@@ -69,7 +74,7 @@ def main():
         print("No queries found", file=sys.stderr)
         sys.exit(1)
 
-    retries = int(os.getenv("REF_RETRIES", "3"))
+    retries = int(os.getenv("RETRIES", "3"))
     run_ts = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     summary = []
 
@@ -89,15 +94,20 @@ def main():
             results = s.results or []
             new_records = []
             new_count = 0
+            existing_count = 0
+            skipped_missing_data_count = 0
 
             with PostgresDBService() as db_service:
                 for i, doc in enumerate(tqdm(results, desc=f"{qid}")):
                     # Collect minimal metadata
                     eid = getattr(doc, "eid", None)
+                    doi = getattr(doc, "doi", None)
+                    title = getattr(doc, "title", None)
+
                     d = {
                         "eid": eid,
-                        "doi": getattr(doc, "doi", None),
-                        "title": getattr(doc, "title", None),
+                        "doi": doi,
+                        "title": title,
                         "query_id": qid,
                         "retrieved_at": run_ts,
                     }
@@ -115,28 +125,83 @@ def main():
 
                     if i % 500 == 0 and full_doc:
                         print(f"Quota check ({i} docs): {full_doc.get_key_remaining_quota()} retrievals left")
-                        print(f"[{qid}] SEARCH quota resets at:", s.get_key_reset_time())
+                        print(f"[{qid}] SEARCH quota resets at: {s.get_key_reset_time()}")
 
-                    inserted = db_service.insert_article_if_new(
-                        doi=d.get("doi"),
-                        abstract_text=d.get("abstract"),
-                    )
+                    norm_doi = (d.get("doi") or "").strip()
+                    norm_abstract = (d.get("abstract") or "").strip()
+
+                    if not norm_doi or not norm_abstract:
+                        skipped_missing_data_count += 1
+                        print(
+                            f"[SKIP-MISSING] {qid} DOI={d.get('doi')} | "
+                            f"title={d.get('title')}"
+                        )
+                        continue
+
+                    exists = db_service.article_exists(norm_doi)
+
+                    if exists:
+                        existing_count += 1
+                        print(
+                            f"[EXISTS] {qid} DOI={norm_doi} | "
+                            f"title={d.get('title')}"
+                        )
+                        continue
+
+                    if DRY_RUN:
+                        print(
+                            f"[DRY-RUN] Would insert DOI={norm_doi} | "
+                            f"title={d.get('title')}"
+                        )
+                        inserted = True
+                    else:
+                        inserted = db_service.insert_article_if_new(
+                            doi=norm_doi,
+                            abstract_text=norm_abstract,
+                        )
+
                     if inserted:
                         new_records.append(d)
                         new_count += 1
-                        print(f"[NEW] {qid} DOI={d.get('doi')} | title={d.get('title')}")
+                        if DRY_RUN:
+                            print(f"[NEW-DRY-RUN] {qid} DOI={norm_doi} | title={d.get('title')}")
+                        else:
+                            print(f"[NEW] {qid} DOI={norm_doi} | title={d.get('title')}")
+                    else:
+                        print(
+                            f"[SKIP-INSERT] {qid} DOI={norm_doi} | "
+                            f"title={d.get('title')}"
+                        )
+
             write_jsonl(new_records, out_file)
 
             meta = {
                 "query_id": qid,
                 "query": qstr,
                 "n_returned": len(results),
-                "inserted_new_rows": new_count,
+                "new_rows": new_count,
+                "existing_rows": existing_count,
+                "skipped_missing_data_rows": skipped_missing_data_count,
                 "jsonl_rows_written": len(new_records),
                 "retrieved_at": run_ts,
+                "dry_run": DRY_RUN,
             }
             meta_file.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-            print(f"{qid}: {len(results)} results scanned, {new_count} new rows inserted")
+
+            if DRY_RUN:
+                print(
+                    f"{qid}: {len(results)} results scanned, "
+                    f"{new_count} rows would be inserted, "
+                    f"{existing_count} already existed, "
+                    f"{skipped_missing_data_count} skipped for missing DOI/abstract"
+                )
+            else:
+                print(
+                    f"{qid}: {len(results)} results scanned, "
+                    f"{new_count} new rows inserted, "
+                    f"{existing_count} already existed, "
+                    f"{skipped_missing_data_count} skipped for missing DOI/abstract"
+                )
 
             summary.append(meta)
 
@@ -144,7 +209,15 @@ def main():
             print(f"{qid}: error: {e}", file=sys.stderr)
 
     (base_out_dir / "_run_summary.json").write_text(
-        json.dumps({"run_at": run_ts, "queries": summary}, ensure_ascii=False, indent=2),
+        json.dumps(
+            {
+                "run_at": run_ts,
+                "dry_run": DRY_RUN,
+                "queries": summary,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
         encoding="utf-8",
     )
 
