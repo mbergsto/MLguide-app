@@ -10,7 +10,7 @@ from jinja2 import Environment, FileSystemLoader, TemplateNotFound
 
 from integrations.api import ApiConfig, ApiError
 from config.config import settings
-from domain.models import ArticleItem, RecommendationRequest
+from domain.models import ArticleItem, RecommendationDetailsResponse, RecommendationRequest
 from services import recommendations_service
 from services.notebook_builder_service import build_notebook_json
 from services.template_registry import resolve_template
@@ -101,6 +101,16 @@ def _build_request_context_items(
     ]
 
 
+def _build_method_context_items(details: RecommendationDetailsResponse) -> list[tuple[str, str]]:
+    description = (details.context.description or "").strip() or "-"
+    see_also = (details.context.seeAlso or "").strip()
+    see_also_value = f"[{see_also}]({see_also})" if see_also else "-"
+    return [
+        ("Description", description),
+        ("See also", see_also_value),
+    ]
+
+
 approach_iri = st.query_params.get("approach_iri")
 payload = st.session_state.get("last_request_payload")
 
@@ -162,10 +172,12 @@ except TemplateNotFound:
 req = RecommendationRequest.model_validate(payload)
 
 try:
-    _details = recommendations_service.fetch_method_details(cfg, req, approach_iri)
+    details = recommendations_service.fetch_method_details(cfg, req, approach_iri)
 except ApiError as e:
     ui.render_api_error(e)
     st.stop()
+
+request_context_items.extend(_build_method_context_items(details))
 
 left_col, right_col = st.columns([1.65, 1.0], gap="large")
 

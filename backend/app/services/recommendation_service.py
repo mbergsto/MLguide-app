@@ -164,6 +164,18 @@ def build_details_matches_query(req: RecommendationDetailsRequest) -> str:
     """
 
 
+def build_details_context_query(req: RecommendationDetailsRequest) -> str:
+    return PREFIXES + f"""
+    SELECT
+      (SAMPLE(?commentRaw) AS ?description)
+      (SAMPLE(STR(?seeAlsoRaw)) AS ?seeAlso)
+    WHERE {{
+      OPTIONAL {{ <{req.approach_iri}> rdfs:comment ?commentRaw }}
+      OPTIONAL {{ <{req.approach_iri}> rdfs:seeAlso ?seeAlsoRaw }}
+    }}
+    """
+
+
 def build_similarity_articles_methods_query(req: RecommendationRequest) -> str:
     article_area_filter = ""
     if req.area_iri:
