@@ -35,3 +35,6 @@ embeddings/
 
 # Datasets
 ml_articles_dataset.csv 
+
+# Query run output
+query-run-output/
