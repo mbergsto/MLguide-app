@@ -5,11 +5,11 @@ import streamlit as st
 
 def render_how_to_content() -> None:
     st.write(
-        "Fill in any of the fields to get recommendations. The more fields you fill in, the better the recommendations will be.\n\n"
-        "When you click the 'Get recommendations' button, a ranked list of machine learning approaches appears below. "
-        "At the moment, relevance is based on how many articles in the dataset use each approach filtered by ML area, while task, dataset type, and performance preferences also affect the ranking.\n\n"
-        "If you click a listed ML approach, you are taken to a details page. There you can view a notebook code template for that method, download it or open it in Google Colab, and see a list of dataset articles that use the approach. "
-        "These articles are ranked by similarity to your problem description.\n\n"
-        "Right now, the problem description is only used to find similar problems in the project's article dataset, not in the ranking of ML approaches.\n\n"
-        "There is also a simple login in the sidebar where users can save searches and view their saved searches."
+        "Fill in any fields and click 'Get recommendations' to see ranked ML approaches.\n\n"
+        "Recommendations use a collection of ML articles in the project dataset for similarity comparisons and support counts.\n\n"
+        "Ranking combines your filters (ML area, task, dataset type, performance) with article support "
+        "(how many filtered articles from that collection mention each approach). "
+        "If you provide a problem description, a similarity-based ranking is also applied before the standard ranking.\n\n"
+        "Click a method to open details, where you can view/download a notebook template and see up to 10 relevant articles for that method.\n\n"
+        "Use the sidebar login to save searches and load them later."
     )

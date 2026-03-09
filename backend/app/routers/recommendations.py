@@ -9,6 +9,7 @@ from app.services.recommendation_service import (
     RecommendationDetailsRequest,
     build_recommendation_query,
     build_details_articles_query,
+    build_details_context_query,
     build_details_matches_query,
     build_similarity_articles_methods_query,
 )
@@ -94,6 +95,12 @@ def details(req: RecommendationDetailsRequest, db: GraphDBClient = Depends(get_g
     try:
         logger.info("details rid=%s running matches query", rid)
 
+        raw_context = db.select(build_details_context_query(req))
+        context_rows = bindings_to_rows(raw_context)
+        context_row = context_rows[0] if context_rows else {}
+        description = context_row.get("description")
+        see_also = context_row.get("seeAlso")
+
         raw_matches = None
         if req.performance_prefs or req.task_iri:
             raw_matches = db.select(build_details_matches_query(req))
@@ -113,6 +120,10 @@ def details(req: RecommendationDetailsRequest, db: GraphDBClient = Depends(get_g
 
         return {
             "approachIri": req.approach_iri,
+            "context": {
+                "description": description,
+                "seeAlso": see_also,
+            },
             "matches": {
                 "performance": [{"iri": iri, "label": label} for iri, label in performance.items()],
                 "tasks": [{"iri": iri, "label": label} for iri, label in tasks.items()],

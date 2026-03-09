@@ -45,9 +45,15 @@ class MatchGroups(BaseModel):
     tasks: list[Option] = Field(default_factory=list)
 
 
+class MethodContext(BaseModel):
+    description: str | None = None
+    seeAlso: str | None = None
+
+
 class RecommendationDetailsResponse(BaseModel):
     approachIri: str
     articles: list[ArticleItem] = Field(default_factory=list)
+    context: MethodContext = Field(default_factory=MethodContext)
     matches: MatchGroups
 
 
