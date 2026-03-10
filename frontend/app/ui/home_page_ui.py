@@ -125,7 +125,7 @@ def render_form(
 
 
 def _match_symbol(match_count: int | None) -> str:
-    return "✓" if (match_count or 0) > 0 else "✗"
+    return ":green[✓]" if (match_count or 0) > 0 else "✗"
 
 
 def _format_label_list(value: str | None) -> str:
@@ -180,17 +180,17 @@ def render_recommendations(
         if show_performance:
             with cols[col_idx]:
                 perf_labels = _format_label_list(r.performanceLabels)
-                st.write(perf_labels or ("No match" if (r.performanceMatches or 0) <= 0 else "Match"))
+                st.write(perf_labels or ("-" if (r.performanceMatches or 0) <= 0 else "Match"))
             col_idx += 1
 
         if show_task:
             with cols[col_idx]:
-                st.write(_match_symbol(r.taskMatch))
+                st.markdown(_match_symbol(r.taskMatch))
             col_idx += 1
 
         if show_dataset:
             with cols[col_idx]:
-                st.write(_match_symbol(r.datasetTypeMatch))
+                st.markdown(_match_symbol(r.datasetTypeMatch))
             col_idx += 1
 
         with cols[col_idx]:

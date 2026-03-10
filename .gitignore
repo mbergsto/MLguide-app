@@ -35,6 +35,7 @@ embeddings/
 
 # Datasets
 ml_articles_dataset.csv 
+article-retrieval/abstracts/
 
 # Query run output
 query-run-output/
