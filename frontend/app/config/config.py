@@ -6,6 +6,7 @@ class Settings(BaseSettings):
     meta_cache_ttl_seconds: int = 3600
     max_results_default: int = 10
     show_similarity_debug_tables: bool = True
+    feedback_form_url: str = "https://forms.gle/7PhtLf4GrRsV5a5P7" 
 
     # GitHub API setting, have to be moved to backend later
     github_token: str | None = None
