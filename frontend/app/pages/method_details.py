@@ -106,7 +106,7 @@ def _build_method_context_items(details: RecommendationDetailsResponse) -> list[
     see_also = (details.context.seeAlso or "").strip()
     see_also_value = f"[{see_also}]({see_also})" if see_also else "-"
     return [
-        ("Description", description),
+        ("Method Description", description),
         ("See also", see_also_value),
     ]
 

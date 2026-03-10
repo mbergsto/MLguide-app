@@ -19,7 +19,6 @@ def load_meta_cached(cfg: ApiConfig):
     return recommendations_service.fetch_meta_options(cfg)
 
 
-@st.cache_data(ttl=settings.meta_cache_ttl_seconds, show_spinner=False)
 def load_tasks_cached(cfg: ApiConfig, area_iri: str | None):
     # Load tasks dynamically, optionally filtered by selected ML area.
     return recommendations_service.fetch_tasks(cfg, area_iri=area_iri)
