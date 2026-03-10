@@ -65,6 +65,7 @@ def _load_meta_label_lookup(cfg: ApiConfig) -> dict[str, dict[str, str]]:
     return {
         "area": {o.iri: o.label for o in areas},
         "task": {o.iri: o.label for o in tasks},
+        "task_family": {o.iri: (o.familyKey or "") for o in tasks},
         "dataset_type": {o.iri: o.label for o in dataset_types},
         "performance": {o.iri: o.label for o in performance},
     }
@@ -111,6 +112,15 @@ def _build_method_context_items(details: RecommendationDetailsResponse) -> list[
     ]
 
 
+def _normalize_family_key(value: str | None) -> str | None:
+    if not value:
+        return None
+    normalized = value.strip().lower()
+    if normalized.endswith("_family"):
+        normalized = normalized.removesuffix("_family")
+    return normalized or None
+
+
 approach_iri = st.query_params.get("approach_iri")
 payload = st.session_state.get("last_request_payload")
 
@@ -126,9 +136,13 @@ method_title = method_label or "Selected method"
 ui.render_page_title(method_title)
 
 request_context_items: list[tuple[str, str]] = []
+selected_task_family: str | None = None
 try:
     meta_lookup = _load_meta_label_lookup(cfg)
     request_context_items = _build_request_context_items(payload, meta_lookup)
+    selected_task_family = _normalize_family_key(
+        meta_lookup.get("task_family", {}).get(payload.get("task_iri") or "")
+    )
 except Exception:
     # Keep details usable even if metadata lookup fails.
     request_context_items = _build_request_context_items(payload, {})
@@ -139,7 +153,12 @@ template_method, _, _ = resolve_template_method(
     catalog_path=METHOD_CATALOG_PATH,
 )
 
-template_spec = resolve_template(template_method, TEMPLATE_ROOT)
+preferred_families = [selected_task_family] if selected_task_family else None
+template_spec = resolve_template(
+    template_method,
+    TEMPLATE_ROOT,
+    preferred_families=preferred_families,
+)
 rendered_code: str | None = None
 notebook_json: str | None = None
 has_colab_cfg = False

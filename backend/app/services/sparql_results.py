@@ -51,6 +51,15 @@ def rows_to_options(rows: List[Dict[str, Any]]) -> List[Dict[str, str]]:
         label = r.get("label")
 
         if isinstance(iri, str) and isinstance(label, str):
-            options.append({"iri": iri, "label": label})
+            option: Dict[str, str] = {"iri": iri, "label": label}
+            for source_key, target_key in (
+                ("familyIri", "familyIri"),
+                ("familyLabel", "familyLabel"),
+                ("familyKey", "familyKey"),
+            ):
+                value = r.get(source_key)
+                if isinstance(value, str) and value:
+                    option[target_key] = value
+            options.append(option)
 
     return options

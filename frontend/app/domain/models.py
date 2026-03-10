@@ -13,6 +13,9 @@ class MetaData(BaseModel):
 class Option(BaseModel):
     iri: str
     label: str
+    familyIri: str | None = None
+    familyLabel: str | None = None
+    familyKey: str | None = None
     
 class RecommendationRequest(BaseModel):
     problem_text: str | None = None
