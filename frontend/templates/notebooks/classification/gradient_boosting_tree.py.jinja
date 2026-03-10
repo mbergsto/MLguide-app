@@ -1,0 +1,17 @@
+{% extends "classification/base.py.jinja" %}
+
+{% block model_import %}
+from sklearn.ensemble import GradientBoostingClassifier
+{% endblock %}
+
+{% block model_init %}
+model = GradientBoostingClassifier(
+    random_state=42,
+)
+{% endblock %}
+
+{% block method_notes %}
+- Gradient boosting handles non-linear feature interactions effectively.
+- Tune tree depth and learning rate to avoid overfitting.
+{% endblock %}
+

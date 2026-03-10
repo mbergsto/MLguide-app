@@ -1,0 +1,18 @@
+{% extends "time_series/base.py.jinja" %}
+
+{% block model_import %}
+from statsmodels.tsa.arima.model import ARIMA
+{% endblock %}
+
+{% block model_init %}
+model = ARIMA(
+    series,
+    order=(1, 1, 1),
+)
+{% endblock %}
+
+{% block method_notes %}
+- ARIMA is suitable for univariate forecasting with moderate history lengths.
+- Consider seasonal variants for periodic series patterns.
+{% endblock %}
+
