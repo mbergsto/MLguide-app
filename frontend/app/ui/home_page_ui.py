@@ -35,7 +35,7 @@ def _open_how_to_dialog() -> None:
 
 
 def render_page_header() -> None:
-    title_col, how_to_col, about_col, feedback_col = st.columns([12, 1, 1, 2])
+    title_col, how_to_col, about_col, feedback_col = st.columns([10, 1, 1, 2])
     with title_col:
         st.title("MLguide 🤖")
         st.caption("All fields are optional, but each one can help improve the recommendations.")
