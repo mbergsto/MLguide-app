@@ -165,7 +165,7 @@ def render_recommendations(
         col_defs.append(("**Task**", 1))
     if show_dataset:
         col_defs.append(("**Dataset**", 1))
-    col_defs.append(("**Articles**", 1))
+    col_defs.append(("**Article count**", 1))
     col_defs.append(("**Note**", 4))
 
     hcols = st.columns([width for _, width in col_defs])
