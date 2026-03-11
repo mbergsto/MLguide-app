@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import streamlit as st
 
+from config.config import settings
 from domain.models import Option, RecommendationItem
 from ui import about_ui
 from ui import how_to_ui
@@ -34,7 +35,7 @@ def _open_how_to_dialog() -> None:
 
 
 def render_page_header() -> None:
-    title_col, how_to_col, about_col = st.columns([8, 1, 1])
+    title_col, how_to_col, about_col, feedback_col = st.columns([12, 1, 1, 2])
     with title_col:
         st.title("MLguide 🤖")
         st.caption("All fields are optional, but each one can help improve the recommendations.")
@@ -44,6 +45,11 @@ def render_page_header() -> None:
     with about_col:
         if st.button("About", width='stretch'):
             _open_about_dialog()
+    with feedback_col:
+        if settings.feedback_form_url:
+            st.link_button("Give feedback", settings.feedback_form_url, width="stretch")
+        else:
+            st.button("Give feedback", disabled=True, width="stretch")
 
 def _option_maps(options: list[Option]) -> tuple[list[str], dict[str, str]]:
     iris = [o.iri for o in options]
@@ -159,7 +165,7 @@ def render_recommendations(
         col_defs.append(("**Task**", 1))
     if show_dataset:
         col_defs.append(("**Dataset**", 1))
-    col_defs.append(("**Articles**", 1))
+    col_defs.append(("**Article count**", 1))
     col_defs.append(("**Note**", 4))
 
     hcols = st.columns([width for _, width in col_defs])

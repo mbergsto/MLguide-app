@@ -65,6 +65,7 @@ def _load_meta_label_lookup(cfg: ApiConfig) -> dict[str, dict[str, str]]:
     return {
         "area": {o.iri: o.label for o in areas},
         "task": {o.iri: o.label for o in tasks},
+        "task_family": {o.iri: (o.familyKey or "") for o in tasks},
         "dataset_type": {o.iri: o.label for o in dataset_types},
         "performance": {o.iri: o.label for o in performance},
     }
@@ -106,9 +107,18 @@ def _build_method_context_items(details: RecommendationDetailsResponse) -> list[
     see_also = (details.context.seeAlso or "").strip()
     see_also_value = f"[{see_also}]({see_also})" if see_also else "-"
     return [
-        ("Description", description),
+        ("Method Description", description),
         ("See also", see_also_value),
     ]
+
+
+def _normalize_family_key(value: str | None) -> str | None:
+    if not value:
+        return None
+    normalized = value.strip().lower()
+    if normalized.endswith("_family"):
+        normalized = normalized.removesuffix("_family")
+    return normalized or None
 
 
 approach_iri = st.query_params.get("approach_iri")
@@ -126,9 +136,13 @@ method_title = method_label or "Selected method"
 ui.render_page_title(method_title)
 
 request_context_items: list[tuple[str, str]] = []
+selected_task_family: str | None = None
 try:
     meta_lookup = _load_meta_label_lookup(cfg)
     request_context_items = _build_request_context_items(payload, meta_lookup)
+    selected_task_family = _normalize_family_key(
+        meta_lookup.get("task_family", {}).get(payload.get("task_iri") or "")
+    )
 except Exception:
     # Keep details usable even if metadata lookup fails.
     request_context_items = _build_request_context_items(payload, {})
@@ -139,35 +153,38 @@ template_method, _, _ = resolve_template_method(
     catalog_path=METHOD_CATALOG_PATH,
 )
 
-template_spec = resolve_template(template_method, TEMPLATE_ROOT)
-if template_spec is None:
-    ui.render_template_not_found(TEMPLATE_ROOT / "methods")
-    st.stop()
-
-template_path = TEMPLATE_ROOT / template_spec.template_path
-env = Environment(
-    loader=FileSystemLoader(str(TEMPLATE_ROOT)),
-    autoescape=False,
-    trim_blocks=True,
-    lstrip_blocks=True,
+preferred_families = [selected_task_family] if selected_task_family else None
+template_spec = resolve_template(
+    template_method,
+    TEMPLATE_ROOT,
+    preferred_families=preferred_families,
 )
+rendered_code: str | None = None
+notebook_json: str | None = None
+has_colab_cfg = False
+colab_key = f"colab_url_{approach_iri}"
 
-try:
-    template = env.get_template(template_spec.template_path)
-    rendered_code = template.render(
-        method_key=template_method,
-        method_title=method_title,
-        problem_text=payload.get("problem_text"),
-        target_column="target",
-        family=template_spec.family,
+if template_spec is not None:
+    env = Environment(
+        loader=FileSystemLoader(str(TEMPLATE_ROOT)),
+        autoescape=False,
+        trim_blocks=True,
+        lstrip_blocks=True,
     )
-    notebook_json = build_notebook_json(method_title, rendered_code)
-    has_colab_cfg = bool(settings.github_token and settings.notebooks_repo_name)
-
-    colab_key = f"colab_url_{approach_iri}"
-except TemplateNotFound:
-    ui.render_template_not_found(template_path)
-    st.stop()
+    try:
+        template = env.get_template(template_spec.template_path)
+        rendered_code = template.render(
+            method_key=template_method,
+            method_title=method_title,
+            problem_text=payload.get("problem_text"),
+            target_column="target",
+            family=template_spec.family,
+        )
+        notebook_json = build_notebook_json(method_title, rendered_code)
+        has_colab_cfg = bool(settings.github_token and settings.notebooks_repo_name)
+    except TemplateNotFound:
+        rendered_code = None
+        notebook_json = None
 
 req = RecommendationRequest.model_validate(payload)
 
@@ -179,35 +196,7 @@ except ApiError as e:
 
 request_context_items.extend(_build_method_context_items(details))
 
-left_col, right_col = st.columns([1.65, 1.0], gap="large")
-
-with left_col:
-    ui.render_notebook_preview(rendered_code)
-    open_colab_clicked = ui.render_template_actions(
-        template_method=template_method,
-        notebook_json=notebook_json,
-        has_colab_cfg=has_colab_cfg,
-    )
-    if open_colab_clicked:
-        try:
-            with st.spinner("Uploading notebook to GitHub..."):
-                colab_url = github_notebook_client.upload_notebook_and_get_colab_url(
-                    notebook_json=notebook_json,
-                    method_key=template_method or "method",
-                    token=settings.github_token,
-                    repo_name=settings.notebooks_repo_name,
-                    branch=settings.notebooks_repo_branch,
-                )
-                st.session_state[colab_key] = colab_url
-                _open_in_new_tab(colab_url)
-        except Exception as e:
-            ui.render_colab_error(e)
-
-    if not has_colab_cfg:
-        ui.render_colab_config_hint()
-
-with right_col:
-    ui.render_context_panel(request_context_items)
+def _render_articles_panel() -> None:
     ui.render_supporting_articles_header(method_label)
     article_query = ui.render_articles_search_controls(
         search_key=ARTICLE_SEARCH_KEY,
@@ -229,3 +218,41 @@ with right_col:
     ranked_articles = st.session_state.get(cache_key, [])
     filtered_articles = _filter_articles(ranked_articles, article_query)
     ui.render_supporting_articles(filtered_articles)
+
+
+if rendered_code is None or notebook_json is None:
+    ui.render_template_not_found(method_title)
+    context_col, articles_col = st.columns(2, gap="large")
+    with context_col:
+        ui.render_context_panel(request_context_items)
+    with articles_col:
+        _render_articles_panel()
+else:
+    left_col, right_col = st.columns([1.65, 1.0], gap="large")
+    with left_col:
+        ui.render_notebook_preview(rendered_code)
+        open_colab_clicked = ui.render_template_actions(
+            template_method=template_method,
+            notebook_json=notebook_json,
+            has_colab_cfg=has_colab_cfg,
+        )
+        if open_colab_clicked:
+            try:
+                with st.spinner("Uploading notebook to GitHub..."):
+                    colab_url = github_notebook_client.upload_notebook_and_get_colab_url(
+                        notebook_json=notebook_json,
+                        method_key=template_method or "method",
+                        token=settings.github_token,
+                        repo_name=settings.notebooks_repo_name,
+                        branch=settings.notebooks_repo_branch,
+                    )
+                    st.session_state[colab_key] = colab_url
+                    _open_in_new_tab(colab_url)
+            except Exception as e:
+                ui.render_colab_error(e)
+
+        if not has_colab_cfg:
+            ui.render_colab_config_hint()
+    with right_col:
+        ui.render_context_panel(request_context_items)
+        _render_articles_panel()

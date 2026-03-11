@@ -1,8 +1,6 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from pathlib import Path
-
 import streamlit as st
 
 from integrations.api import ApiError
@@ -60,8 +58,8 @@ def render_colab_error(error: Exception) -> None:
     st.error(f"Could not create Colab link: {error}")
 
 
-def render_template_not_found(template_path: Path) -> None:
-    st.warning(f"Template file not found: {template_path}")
+def render_template_not_found(method_name: str) -> None:
+    st.info(f"No template for {method_name}. More methods will be added soon.")
 
 
 def render_articles_search_controls(

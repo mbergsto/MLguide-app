@@ -1,0 +1,19 @@
+{% extends "regression/base.py.jinja" %}
+
+{% block model_import %}
+from sklearn.kernel_ridge import KernelRidge
+{% endblock %}
+
+{% block model_init %}
+model = KernelRidge(
+    alpha=1.0,
+    kernel="rbf",
+    gamma=0.1,
+)
+{% endblock %}
+
+{% block method_notes %}
+- Kernel ridge handles non-linear structure via kernel functions.
+- Tune kernel and gamma jointly with alpha.
+{% endblock %}
+

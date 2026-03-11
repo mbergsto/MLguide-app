@@ -1,0 +1,21 @@
+{% extends "regression/base.py.jinja" %}
+
+{% block model_import %}
+# If required in your environment: %pip install -q xgboost
+from xgboost import XGBRegressor
+{% endblock %}
+
+{% block model_init %}
+model = XGBRegressor(
+    n_estimators=300,
+    learning_rate=0.05,
+    max_depth=6,
+    random_state=42,
+    eval_metric="rmse",
+)
+{% endblock %}
+
+{% block method_notes %}
+- XGBoost is often strong for tabular regression with careful tuning.
+- Use a validation set and early stopping for stable generalization.
+{% endblock %}

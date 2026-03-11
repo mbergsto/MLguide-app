@@ -120,3 +120,10 @@ http://h-da.de/ml-ontology/variational_bayesian_gaussian_mixture_model,variation
 http://h-da.de/ml-ontology/word_extraction_for_time_series_classification,Word Extraction for Time Series Classification
 http://h-da.de/ml-ontology/word2vector,word2vector
 http://h-da.de/ml-ontology/xgboost,xgboost
+http://h-da.de/ml-ontology/kernel_approximation,kernel approximation
+http://h-da.de/ml-ontology/principal_component_analysis,principal component analysis
+http://h-da.de/ml-ontology/kernel_principal_component_analysis,kernel principal component analysis
+http://h-da.de/ml-ontology/nystroem_kernel_approximation,Nystroem kernel approximation
+http://h-da.de/ml-ontology/radial_basis_function_kernel,radial basis function kernel
+http://h-da.de/ml-ontology/rocket,ROCKET
+http://h-da.de/ml-ontology/minirocket,MiniROCKET

@@ -39,9 +39,16 @@ def get_tasks(db: GraphDBClient, area_iri: str | None = None):
         """
 
     q = PREFIXES + f"""
-    SELECT ?iri ?label WHERE {{
+    SELECT DISTINCT ?iri ?label ?familyIri ?familyLabel ?familyKey WHERE {{
       ?iri a :ML_task ;
            skos:prefLabel ?label .
+      ?approach a :ML_approach ;
+                :used_for ?iri .
+      OPTIONAL {{
+        ?iri :has_family ?familyIri .
+        OPTIONAL {{ ?familyIri skos:prefLabel ?familyLabel . }}
+        BIND(REPLACE(REPLACE(STR(?familyIri), "^.*/", ""), "_family$", "") AS ?familyKey)
+      }}
       {area_filter}
     }} ORDER BY LCASE(STR(?label))
     """
@@ -53,6 +60,8 @@ def get_dataset_types(db: GraphDBClient):
     SELECT DISTINCT ?iri ?label WHERE {
       ?task a :ML_task ;
             :has_dataset_type ?iri .
+      ?approach a :ML_approach ;
+                :used_for ?task .
       ?iri a :Enum ;
            skos:prefLabel ?label .
     } ORDER BY LCASE(STR(?label))

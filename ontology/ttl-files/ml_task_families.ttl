@@ -1,0 +1,103 @@
+@prefix : <http://h-da.de/ml-ontology/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Generated from mapping file for base IRI http://h-da.de/ml-ontology/
+
+:ML_task_family a rdfs:Class ;
+    skos:prefLabel "ML task family" ;
+    rdfs:comment "Group of closely related ML tasks used for higher-level categorization." .
+
+:has_family a rdf:Property ;
+    skos:prefLabel "has family" ;
+    rdfs:comment "Assigns an ML task to an ML task family. Domain / range: :ML_task -> :ML_task_family" .
+
+# ML_task_family instances
+:classification_family a :ML_task_family ;
+    skos:prefLabel "classification" ;
+    rdfs:comment "Family of ML tasks: classification." .
+
+:clustering_unsupervised_discovery_family a :ML_task_family ;
+    skos:prefLabel "clustering unsupervised discovery" ;
+    rdfs:comment "Family of ML tasks: clustering unsupervised discovery." .
+
+:detection_localization_family a :ML_task_family ;
+    skos:prefLabel "detection localization" ;
+    rdfs:comment "Family of ML tasks: detection localization." .
+
+:feature_engineering_family a :ML_task_family ;
+    skos:prefLabel "feature engineering" ;
+    rdfs:comment "Family of ML tasks: feature engineering." .
+
+:graph_tasks_family a :ML_task_family ;
+    skos:prefLabel "graph tasks" ;
+    rdfs:comment "Family of ML tasks: graph tasks." .
+
+:nlp_analysis_family a :ML_task_family ;
+    skos:prefLabel "nlp analysis" ;
+    rdfs:comment "Family of ML tasks: nlp analysis." .
+
+:ranking_recommendation_similarity_family a :ML_task_family ;
+    skos:prefLabel "ranking recommendation similarity" ;
+    rdfs:comment "Family of ML tasks: ranking recommendation similarity." .
+
+:regression_family a :ML_task_family ;
+    skos:prefLabel "regression" ;
+    rdfs:comment "Family of ML tasks: regression." .
+
+:structured_prediction_family a :ML_task_family ;
+    skos:prefLabel "structured prediction" ;
+    rdfs:comment "Family of ML tasks: structured prediction." .
+
+:time_series_family a :ML_task_family ;
+    skos:prefLabel "time series" ;
+    rdfs:comment "Family of ML tasks: time series." .
+
+:tracking_family a :ML_task_family ;
+    skos:prefLabel "tracking" ;
+    rdfs:comment "Family of ML tasks: tracking." .
+
+# ML_task -> ML_task_family relations
+:action_recognition :has_family :detection_localization_family .
+:anomaly_detection :has_family :detection_localization_family .
+:association_rule_learning :has_family :clustering_unsupervised_discovery_family .
+:audio_classification :has_family :classification_family .
+:audio_regression :has_family :regression_family .
+:binary_classification :has_family :classification_family .
+:classification :has_family :classification_family .
+:clustering :has_family :clustering_unsupervised_discovery_family .
+:community_detection :has_family :clustering_unsupervised_discovery_family .
+:feature_extraction :has_family :feature_engineering_family .
+:feature_reduction :has_family :feature_engineering_family .
+:feature_selection :has_family :feature_engineering_family .
+:graph_matching :has_family :graph_tasks_family .
+:image_classification :has_family :classification_family .
+:image_regression :has_family :regression_family .
+:image_segmentation :has_family :structured_prediction_family .
+:link_prediction :has_family :graph_tasks_family .
+:multiclass_classification :has_family :classification_family .
+:named_entity_recognition :has_family :structured_prediction_family .
+:object_detection :has_family :detection_localization_family .
+:ranking :has_family :ranking_recommendation_similarity_family .
+:recommendation :has_family :ranking_recommendation_similarity_family .
+:regression :has_family :regression_family .
+:sentence_similarity :has_family :ranking_recommendation_similarity_family .
+:sentiment_analysis :has_family :nlp_analysis_family .
+:tabular_classification :has_family :classification_family .
+:tabular_clustering :has_family :clustering_unsupervised_discovery_family .
+:tabular_regression :has_family :regression_family .
+:text_analytics :has_family :nlp_analysis_family .
+:text_classification :has_family :classification_family .
+:text_regression :has_family :regression_family .
+:time_series_analysis :has_family :time_series_family .
+:time_series_classification :has_family :classification_family .
+:time_series_classification :has_family :time_series_family .
+:time_series_forecasting :has_family :time_series_family .
+:topic_modeling :has_family :clustering_unsupervised_discovery_family .
+:translation :has_family :structured_prediction_family .
+:vertex_classification :has_family :classification_family .
+:vertex_classification :has_family :graph_tasks_family .
+:video_classification :has_family :classification_family .
+:video_object_tracking :has_family :tracking_family .
+:video_regression :has_family :regression_family .
