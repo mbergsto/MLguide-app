@@ -44,6 +44,7 @@ def recommend(req: RecommendationRequest, db: GraphDBClient = Depends(get_graphd
             signals = compute_similarity_method_signals(similarity_rows, text)
             pre_ranked_rows = apply_similarity_pre_ranking(
                 recommendation_rows,
+                signals.get("approach_score_map", {}),
                 signals.get("approach_count_map", {}),
             )
             return pre_ranked_rows[: req.max_results]
