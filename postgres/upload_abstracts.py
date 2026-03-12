@@ -8,8 +8,8 @@ from pathlib import Path
 import psycopg
 
 ROOT = Path(__file__).resolve().parent.parent
-POSTGRES_DIR = ROOT / "postgres"
-DATASET_PATH = POSTGRES_DIR / "ml_articles_dataset.csv"
+DATA_DIR = ROOT / "data"
+DATASET_PATH = DATA_DIR / "ml_articles_dataset.csv"
 ENV_FILE = ROOT / ".env"
 
 UPSERT_SQL = """
