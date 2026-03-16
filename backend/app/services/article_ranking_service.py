@@ -152,6 +152,7 @@ def compute_similarity_method_signals(
             "method_mentions": [],
             "approach_counts": [],
             "approach_count_map": {},
+            "approach_score_map": {},
         }
 
     articles_by_doi: dict[str, dict[str, Any]] = {}
@@ -169,10 +170,32 @@ def compute_similarity_method_signals(
     ranked_articles = rank_articles_by_problem_text(list(articles_by_doi.values()), text)
     top_articles = ranked_articles[:top_k_effective]
     top_dois = {str(a.get("doi") or "") for a in top_articles}
+    doi_rank = {
+        str(article.get("doi") or ""): rank
+        for rank, article in enumerate(top_articles)
+        if article.get("doi")
+    }
+    cross_encoder_top_articles = get_cached_cross_encoder_rerank(top_articles, text)
+    cross_rank = {
+        str(article.get("doi") or ""): rank
+        for rank, article in enumerate(cross_encoder_top_articles)
+        if article.get("doi")
+    }
+    embed_rank_weight = max(float(settings.ranking_similarity_embed_rank_weight), 0.0)
+    cross_rank_weight = max(float(settings.ranking_similarity_cross_rank_weight), 0.0)
+    total_rank_weight = embed_rank_weight + cross_rank_weight
+    if total_rank_weight <= 0.0:
+        embed_rank_weight = 1.0
+        cross_rank_weight = 0.0
+    else:
+        embed_rank_weight = embed_rank_weight / total_rank_weight
+        cross_rank_weight = cross_rank_weight / total_rank_weight
 
     mentions: list[dict[str, Any]] = []
     approach_counter: Counter[str] = Counter()
+    approach_score_map: dict[str, float] = {}
     approach_labels: dict[str, str] = {}
+    seen_approach_article_pairs: set[tuple[str, str]] = set()
 
     for row in article_method_rows:
         doi = str(row.get("doi") or "").strip()
@@ -181,7 +204,23 @@ def compute_similarity_method_signals(
 
         approach = str(row.get("approach") or "").strip()
         if approach:
-            approach_counter[approach] += 1
+            pair = (doi, approach)
+            # Keep one contribution per (article, approach) to avoid inflating scores
+            # when multiple method aliases in one article map to the same approach.
+            if pair not in seen_approach_article_pairs:
+                seen_approach_article_pairs.add(pair)
+                approach_counter[approach] += 1
+                embed_rank = int(doi_rank.get(doi, len(top_articles)))
+                cross_rank_value = int(cross_rank.get(doi, len(cross_encoder_top_articles)))
+                embed_contribution = 1.0 / (embed_rank + 1.0)
+                cross_contribution = 1.0 / (cross_rank_value + 1.0)
+                blended_rank_weight = (
+                    (embed_rank_weight * embed_contribution)
+                    + (cross_rank_weight * cross_contribution)
+                )
+                approach_score_map[approach] = float(
+                    approach_score_map.get(approach, 0.0) + blended_rank_weight
+                )
             if row.get("approachLabel"):
                 approach_labels[approach] = str(row.get("approachLabel"))
 
@@ -202,8 +241,12 @@ def compute_similarity_method_signals(
             "approach": approach,
             "approachLabel": approach_labels.get(approach),
             "mentions": count,
+            "weightedScore": float(approach_score_map.get(approach, 0.0)),
         }
-        for approach, count in approach_counter.most_common()
+        for approach, count in sorted(
+            approach_counter.items(),
+            key=lambda item: (-float(approach_score_map.get(item[0], 0.0)), -item[1], item[0]),
+        )
     ]
 
     return {
@@ -211,23 +254,27 @@ def compute_similarity_method_signals(
         "method_mentions": mentions,
         "approach_counts": approach_counts,
         "approach_count_map": dict(approach_counter),
+        "approach_score_map": approach_score_map,
     }
 
 
 def apply_similarity_pre_ranking(
     recommendation_rows: list[dict[str, Any]],
-    approach_count_map: dict[str, int],
+    approach_score_map: dict[str, float],
+    approach_count_map: dict[str, int] | None = None,
 ) -> list[dict[str, Any]]:
-    if not recommendation_rows or not approach_count_map:
+    if not recommendation_rows or not approach_score_map:
         return recommendation_rows
 
     indexed = list(enumerate(recommendation_rows))
+    counts = approach_count_map or {}
 
-    def sort_key(item: tuple[int, dict[str, Any]]) -> tuple[int, int]:
+    def sort_key(item: tuple[int, dict[str, Any]]) -> tuple[float, int, int]:
         idx, row = item
         approach = str(row.get("approach") or "").strip()
-        mention_count = int(approach_count_map.get(approach, 0))
-        return (-mention_count, idx)
+        weighted_score = float(approach_score_map.get(approach, 0.0))
+        mention_count = int(counts.get(approach, 0))
+        return (-weighted_score, -mention_count, idx)
 
     return [row for _, row in sorted(indexed, key=sort_key)]
 

@@ -11,7 +11,7 @@ from jinja2 import Environment, FileSystemLoader, TemplateNotFound
 from integrations.api import ApiConfig, ApiError
 from config.config import settings
 from domain.models import ArticleItem, RecommendationDetailsResponse, RecommendationRequest
-from services import recommendations_service
+from services import analytics_service, recommendations_service
 from services.notebook_builder_service import build_notebook_json
 from services.template_registry import resolve_template
 from ui import method_details_ui as ui
@@ -23,6 +23,7 @@ from utils.utils import find_selected_row, get_method_label, resolve_template_me
 st.set_page_config(page_title="MLguide 🤖 - Method details", layout="wide")
 
 cfg = ApiConfig()
+analytics_service.track_app_open_once(cfg)
 sidebar_auth_ui.render_sidebar_auth(cfg)
 saved_searches_ui.render_sidebar_saved_searches(cfg, navigate_home_on_load=True)
 TEMPLATE_ROOT = Path(__file__).resolve().parents[2] / "templates" / "notebooks"
@@ -235,6 +236,16 @@ else:
             template_method=template_method,
             notebook_json=notebook_json,
             has_colab_cfg=has_colab_cfg,
+            on_download=lambda: analytics_service.track_event(
+                cfg,
+                event_type="action",
+                event_name="download",
+            ),
+            on_open_colab=lambda: analytics_service.track_event(
+                cfg,
+                event_type="action",
+                event_name="open_in_colab",
+            ),
         )
         if open_colab_clicked:
             try:

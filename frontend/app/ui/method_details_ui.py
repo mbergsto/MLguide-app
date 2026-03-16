@@ -21,6 +21,8 @@ def render_template_actions(
     template_method: str,
     notebook_json: str,
     has_colab_cfg: bool,
+    on_download: Callable[[], None] | None = None,
+    on_open_colab: Callable[[], None] | None = None,
 ) -> bool:
     c1, c2 = st.columns([1.1, 1.0], gap="small", vertical_alignment="center")
     with c1:
@@ -30,6 +32,7 @@ def render_template_actions(
             file_name=f"{template_method or 'method'}_template.ipynb",
             mime="application/x-ipynb+json",
             width='stretch',
+            on_click=on_download,
         )
     with c2:
         return st.button(
@@ -37,6 +40,7 @@ def render_template_actions(
             type="primary",
             disabled=not has_colab_cfg,
             width='stretch',
+            on_click=on_open_colab,
         )
 
 

@@ -43,6 +43,17 @@ class ArticleItem(BaseModel):
     label: str | None = None
 
 
+class ActivityEventCreate(BaseModel):
+    session_id: str
+    event_type: str
+    event_name: str
+
+
+class ActivityEvent(ActivityEventCreate):
+    id: int
+    created_at: str
+
+
 class MatchGroups(BaseModel):
     performance: list[Option] = Field(default_factory=list)
     tasks: list[Option] = Field(default_factory=list)

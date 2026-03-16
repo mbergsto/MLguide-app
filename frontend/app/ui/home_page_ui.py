@@ -308,6 +308,7 @@ def render_similarity_pre_ranking_debug(debug_data: dict) -> None:
                 {
                     "Approach": row.get("approachLabel") or "",
                     "Mentions": row.get("mentions") or 0,
+                    "Weighted Score": round(float(row.get("weightedScore") or 0.0), 4),
                 }
                 for row in approach_mention_counts
             ]

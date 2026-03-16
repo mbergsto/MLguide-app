@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routers import sparql, meta, recommendations, users
+from app.routers import events, sparql, meta, recommendations, users
 
 app = FastAPI(title="GraphDB API")
 
@@ -17,3 +17,4 @@ app.include_router(sparql.router, prefix="/sparql", tags=["sparql"])
 app.include_router(meta.router, prefix="/meta", tags=["meta"])
 app.include_router(recommendations.router, prefix="/recommendations", tags=["recommendations"])
 app.include_router(users.router, prefix="/users", tags=["users"])
+app.include_router(events.router, prefix="/events", tags=["events"])
