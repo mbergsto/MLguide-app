@@ -5,7 +5,7 @@ import streamlit as st
 from integrations.api import ApiConfig, ApiError
 from config.config import settings
 from domain.models import RecommendationRequest
-from services import recommendations_service
+from services import analytics_service, recommendations_service
 import utils.state_helpers as state
 from ui import home_page_ui as ui
 from ui import sidebar_auth_ui
@@ -28,6 +28,7 @@ def main() -> None:
     st.set_page_config(page_title="MLguide 🤖", layout="wide")
 
     cfg = ApiConfig()
+    analytics_service.track_app_open_once(cfg)
     sidebar_auth_ui.render_sidebar_auth(cfg)
     saved_searches_ui.render_sidebar_saved_searches(cfg)
     ui.render_page_header()
@@ -60,6 +61,12 @@ def main() -> None:
     )
 
     if submitted or auto_fetch_after_saved_load:
+        if submitted:
+            analytics_service.track_event(
+                cfg,
+                event_type="action",
+                event_name="get_recommendations",
+            )
         try:
             with st.spinner("Fetching recommendations..."):
                 rows = recommendations_service.fetch_recommendations(cfg, req)

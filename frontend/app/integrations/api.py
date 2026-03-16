@@ -9,6 +9,8 @@ import httpx
 from pydantic import BaseModel
 
 from domain.models import (
+    ActivityEvent,
+    ActivityEventCreate,
     ArticleItem,
     Option,
     RecommendationDetailsResponse,
@@ -191,6 +193,19 @@ class ApiClient:
             )
             return SavedSearch.model_validate(data)
 
+    class Events:
+        # Wrapper for /events endpoints
+        def __init__(self, outer: "ApiClient"):
+            self._ = outer
+
+        def create(self, payload: ActivityEventCreate | dict[str, Any]) -> ActivityEvent:
+            if isinstance(payload, ActivityEventCreate):
+                request_payload = payload.model_dump(exclude_none=True)
+            else:
+                request_payload = payload
+            data = self._._post("/events", request_payload)
+            return ActivityEvent.model_validate(data)
+
     @property
     def meta(self) -> "ApiClient.Meta":
         # Access meta API
@@ -205,3 +220,8 @@ class ApiClient:
     def users(self) -> "ApiClient.Users":
         # Access users API
         return ApiClient.Users(self)
+
+    @property
+    def events(self) -> "ApiClient.Events":
+        # Access events API
+        return ApiClient.Events(self)
