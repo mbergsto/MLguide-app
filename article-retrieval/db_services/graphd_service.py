@@ -1,12 +1,12 @@
 from __future__ import annotations
 
 import ast
+import os
 import re
+from pathlib import Path
 from typing import Iterable
 
 import requests
-
-GRAPHDB_UPDATE = "http://127.0.0.1:7200/repositories/ML-Ontology/statements"
 
 BASE = "http://example.com/ml-articles/"
 ML = "http://h-da.de/ml-ontology/"
@@ -16,6 +16,11 @@ AREA_MAP = {
     "unsupervised": f"<{ML}unsupervised_learning>",
     "reinforcement": f"<{ML}reinforcement_learning>",
 }
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+ENV_FILES = [
+    ROOT / ".env",
+]
 
 
 def normalize_text(value: str | None) -> str:
@@ -53,9 +58,35 @@ def parse_list_cell(cell: object) -> list[str]:
     return [normalize_text(str(item)) for item in parsed if normalize_text(str(item))]
 
 
+def load_graphdb_update_url() -> str:
+    base_url = os.getenv("GRAPHDB_BASE_URL")
+    repo_id = os.getenv("GRAPHDB_REPO_ID")
+
+    if not base_url or not repo_id:
+        for env_file in ENV_FILES:
+            if not env_file.exists():
+                continue
+            for raw in env_file.read_text(encoding="utf-8").splitlines():
+                line = raw.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, env_value = line.split("=", 1)
+                clean_value = env_value.strip().strip('"').strip("'")
+                if key.strip() == "GRAPHDB_BASE_URL" and not base_url:
+                    base_url = clean_value
+                elif key.strip() == "GRAPHDB_REPO_ID" and not repo_id:
+                    repo_id = clean_value
+
+    if not base_url or not repo_id:
+        raise ValueError("GRAPHDB_BASE_URL or GRAPHDB_REPO_ID not found in environment or .env")
+
+    base_url = base_url.rstrip("/")
+    return f"{base_url}/repositories/{repo_id}/statements"
+
+
 class GraphDBService:
-    def __init__(self, graphdb_update_url: str = GRAPHDB_UPDATE) -> None:
-        self._graphdb_update_url = graphdb_update_url
+    def __init__(self, graphdb_update_url: str | None = None) -> None:
+        self._graphdb_update_url = graphdb_update_url or load_graphdb_update_url()
         self._session: requests.Session | None = None
 
     def __enter__(self) -> "GraphDBService":
