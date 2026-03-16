@@ -1,0 +1,130 @@
+from __future__ import annotations
+
+import ast
+import re
+from typing import Iterable
+
+import requests
+
+GRAPHDB_UPDATE = "http://127.0.0.1:7200/repositories/ML-Ontology/statements"
+
+BASE = "http://example.com/ml-articles/"
+ML = "http://h-da.de/ml-ontology/"
+
+AREA_MAP = {
+    "supervised": f"<{ML}supervised_learning>",
+    "unsupervised": f"<{ML}unsupervised_learning>",
+    "reinforcement": f"<{ML}reinforcement_learning>",
+}
+
+
+def normalize_text(value: str | None) -> str:
+    return (value or "").strip()
+
+
+def sanitize(text: str) -> str:
+    text = str(text).replace("/", "_")
+    text = re.sub(r"[^A-Za-z0-9_]", "_", text)
+    return text
+
+
+def escape_literal(text: str) -> str:
+    return str(text).replace("\\", "\\\\").replace('"', '\\"')
+
+
+def parse_list_cell(cell: object) -> list[str]:
+    if cell is None:
+        return []
+    if isinstance(cell, list):
+        return [normalize_text(str(item)) for item in cell if normalize_text(str(item))]
+
+    raw = normalize_text(str(cell))
+    if not raw:
+        return []
+
+    try:
+        parsed = ast.literal_eval(raw)
+    except Exception:
+        return []
+
+    if not isinstance(parsed, list):
+        return []
+
+    return [normalize_text(str(item)) for item in parsed if normalize_text(str(item))]
+
+
+class GraphDBService:
+    def __init__(self, graphdb_update_url: str = GRAPHDB_UPDATE) -> None:
+        self._graphdb_update_url = graphdb_update_url
+        self._session: requests.Session | None = None
+
+    def __enter__(self) -> "GraphDBService":
+        self._session = requests.Session()
+        return self
+
+    def __exit__(self, exc_type, exc, tb) -> None:
+        if self._session is None:
+            return
+        self._session.close()
+        self._session = None
+
+    def build_turtle(
+        self,
+        article_rows: Iterable[dict[str, object]],
+    ) -> str:
+        triples: list[str] = []
+
+        for row in article_rows:
+            doi = normalize_text(row.get("doi"))  # type: ignore[arg-type]
+            title = normalize_text(row.get("title"))  # type: ignore[arg-type]
+            methods = parse_list_cell(row.get("ml_methods_regex"))
+            paradigms = parse_list_cell(row.get("ml_paradigm"))
+
+            if not doi:
+                continue
+
+            article_uri = BASE + "doi_" + sanitize(doi)
+            title_escaped = escape_literal(title)
+            doi_escaped = escape_literal(doi)
+
+            article_block = [
+                f"<{article_uri}>",
+                f"  a <{BASE}Article> ;",
+                f'  <https://schema.org/doi> "{doi_escaped}" ;',
+                f'  <http://purl.org/dc/terms/title> "{title_escaped}" ;',
+            ]
+            article_block[-1] = article_block[-1].rstrip(" ;") + " ."
+            triples.append("\n".join(article_block))
+
+            for method in methods:
+                method_uri = BASE + "Method_" + sanitize(method)
+                triples.append(f"<{article_uri}> <{BASE}mentionsMethod> <{method_uri}> .")
+                triples.append(
+                    f"<{method_uri}> a <{BASE}Method> ; "
+                    f'<http://www.w3.org/2000/01/rdf-schema#label> "{escape_literal(method)}" .'
+                )
+
+            for paradigm in paradigms:
+                ml_area = AREA_MAP.get(paradigm.lower())
+                if not ml_area:
+                    continue
+                triples.append(f"<{article_uri}> <{BASE}ml_area> {ml_area} .")
+
+        return (
+            f"@prefix mla: <{BASE}> .\n"
+            f"@prefix ml: <{ML}> .\n\n"
+            + "\n\n".join(triples)
+            + "\n"
+        )
+
+    def upload_turtle(self, ttl: str) -> requests.Response:
+        if self._session is None:
+            raise RuntimeError("GraphDBService must be used as a context manager")
+
+        response = self._session.post(
+            self._graphdb_update_url,
+            data=ttl.encode("utf-8"),
+            headers={"Content-Type": "text/turtle"},
+        )
+        response.raise_for_status()
+        return response

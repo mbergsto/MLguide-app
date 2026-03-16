@@ -1,128 +1,130 @@
-import pandas as pd
-import re
-import requests
-import ast
+from __future__ import annotations
+
+import csv
+import sys
 from pathlib import Path
 
-GRAPHDB_UPDATE = "http://127.0.0.1:7200/repositories/ML-Ontology/statements"
-
-BASE = "http://example.com/ml-articles/"
-ML = "http://h-da.de/ml-ontology/"
-
-AREA_MAP = {
-    "supervised": f"<{ML}supervised_learning>",
-    "unsupervised": f"<{ML}unsupervised_learning>",
-    "reinforcement": f"<{ML}reinforcement_learning>",
-}
-
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
-def sanitize(text: str) -> str:
-    text = str(text).replace("/", "_")
-    text = re.sub(r"[^A-Za-z0-9_]", "_", text)
-    return text
+from db_services.graphd_service import GraphDBService, normalize_text
 
-def escape_literal(text: str) -> str:
-    return str(text).replace("\\", "\\\\").replace('"', '\\"')
+# Config
 
-def parse_methods(cell):
-    """Safely parse a list-like string such as "['SVM','RF']"."""
-    if not isinstance(cell, str) or not cell.strip():
-        return []
-    try:
-        v = ast.literal_eval(cell)
-        return v if isinstance(v, list) else []
-    except Exception:
-        return []
-    
-def resolve_latest_csv() -> Path:
+# True -> build TTL and write local file, but do not upload
+# False -> upload to GraphDB
+DRY_RUN = False
+
+# If None, automatically pick the latest abstracts/<timestamp>/ directory
+METHODS_CSV_PATH = None
+PARADIGM_CSV_PATH = None
+
+
+def resolve_latest_csv(filename: str) -> Path:
     abstracts_dir = ROOT / "abstracts"
 
     if not abstracts_dir.exists():
         raise FileNotFoundError(f"Abstracts directory not found: {abstracts_dir}")
 
     candidates = sorted(
-        abstracts_dir.glob("*/abstracts_with_ml_methods.csv"),
+        abstracts_dir.glob(f"*/{filename}"),
         key=lambda p: p.parent.name,
     )
 
     if not candidates:
-        raise FileNotFoundError(
-            f"No abstracts_with_ml_methods.csv found under {abstracts_dir}"
-        )
+        raise FileNotFoundError(f"No {filename} found under {abstracts_dir}")
 
     return candidates[-1]
 
 
-csv_path = resolve_latest_csv()
-df = pd.read_csv(csv_path)
+def load_rows_by_doi(csv_path: Path, required_columns: set[str]) -> dict[str, dict[str, str]]:
+    with csv_path.open("r", encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
 
-triples = []
+        if not reader.fieldnames or not required_columns.issubset(set(reader.fieldnames)):
+            raise ValueError(
+                f"CSV must contain columns {sorted(required_columns)}. "
+                f"Found: {reader.fieldnames}"
+            )
 
-for _, row in df.iterrows():
-    doi = str(row.get("doi", "")).strip()
-    title = str(row.get("title", "")).strip()
-    #paradigm = str(row.get("ml_category", "")).strip().lower()  # supervised|unsupervised|reinforcement
-    methods = parse_methods(row.get("ml_methods_regex", ""))
+        rows_by_doi: dict[str, dict[str, str]] = {}
+        for row in reader:
+            doi = normalize_text(row.get("doi"))
+            if not doi:
+                continue
+            rows_by_doi[doi] = row
 
-    if not doi:
-        continue
+    return rows_by_doi
 
-    article_uri = BASE + "doi_" + sanitize(doi)
 
-    title_escaped = escape_literal(title)
-    doi_escaped = escape_literal(doi)
+def merge_article_rows(
+    methods_rows: dict[str, dict[str, str]],
+    paradigm_rows: dict[str, dict[str, str]],
+) -> list[dict[str, str]]:
+    merged_rows: list[dict[str, str]] = []
 
-    #ml_area = AREA_MAP.get(paradigm)  # already wrapped in <...>
+    for doi, method_row in methods_rows.items():
+        merged = dict(method_row)
+        paradigm_row = paradigm_rows.get(doi, {})
+        if paradigm_row:
+            merged["ml_paradigm"] = paradigm_row.get("ml_paradigm", "")
+        else:
+            merged["ml_paradigm"] = ""
+        merged_rows.append(merged)
 
-    # Article triples (NO phase/cluster/paradigm resources)
-    block = [
-        f"<{article_uri}>",
-        f"  a <{BASE}Article> ;",
-        f'  <https://schema.org/doi> "{doi_escaped}" ;',
-        f'  <http://purl.org/dc/terms/title> "{title_escaped}" ;',
-    ]
+    return merged_rows
 
-    # Direct link to ML Ontology area if recognized
-    # if ml_area:
-    #     block.append(f"  <{BASE}ml_area> {ml_area} ;")
 
-    # End the subject with "."
-    block[-1] = block[-1].rstrip(" ;") + " ."
-    triples.append("\n".join(block))
+def main() -> None:
+    methods_csv_path = (
+        Path(METHODS_CSV_PATH).resolve()
+        if METHODS_CSV_PATH
+        else resolve_latest_csv("abstracts_with_ml_methods.csv")
+    )
+    paradigm_csv_path = (
+        Path(PARADIGM_CSV_PATH).resolve()
+        if PARADIGM_CSV_PATH
+        else resolve_latest_csv("abstracts_with_ml_paradigm.csv")
+    )
 
-    # Methods
-    for m in methods:
-        if m is None:
-            continue
-        m = str(m).strip()
-        if not m:
-            continue
-
-        method_uri = BASE + "Method_" + sanitize(m)
-        triples.append(f"<{article_uri}> <{BASE}mentionsMethod> <{method_uri}> .")
-        triples.append(
-            f"<{method_uri}> a <{BASE}Method> ; "
-            f'<http://www.w3.org/2000/01/rdf-schema#label> "{escape_literal(m)}" .'
+    if methods_csv_path.parent != paradigm_csv_path.parent:
+        raise ValueError(
+            "Methods and paradigm CSV files must come from the same abstracts batch directory. "
+            f"Got: {methods_csv_path.parent} and {paradigm_csv_path.parent}"
         )
 
-ttl = (
-    f"@prefix mla: <{BASE}> .\n"
-    f"@prefix ml: <{ML}> .\n\n"
-    + "\n\n".join(triples)
-    + "\n"
-)
+    methods_rows = load_rows_by_doi(
+        methods_csv_path,
+        required_columns={"doi", "title", "ml_methods_regex"},
+    )
+    paradigm_rows = load_rows_by_doi(
+        paradigm_csv_path,
+        required_columns={"doi", "ml_paradigm"},
+    )
 
-out_ttl_path = csv_path.parent / "out.ttl"
-with out_ttl_path.open("w", encoding="utf-8") as f:
-    f.write(ttl)
-print(f"Wrote {out_ttl_path}")
+    merged_rows = merge_article_rows(methods_rows, paradigm_rows)
 
-r = requests.post(
-    GRAPHDB_UPDATE,
-    data=ttl.encode("utf-8"),
-    headers={"Content-Type": "text/turtle"},
-)
+    with GraphDBService() as db_service:
+        ttl = db_service.build_turtle(merged_rows)
 
-print("Upload status:", r.status_code)
-print(r.text)
+        out_ttl_path = methods_csv_path.parent / "out.ttl"
+        out_ttl_path.write_text(ttl, encoding="utf-8")
+
+        print(f"Methods CSV used: {methods_csv_path}")
+        print(f"Paradigm CSV used: {paradigm_csv_path}")
+        print(f"Articles prepared: {len(merged_rows)}")
+        print(f"Wrote {out_ttl_path}")
+
+        if DRY_RUN:
+            print("Dry-run mode enabled: no data was uploaded to GraphDB.")
+            return
+
+        response = db_service.upload_turtle(ttl)
+        print("Upload status:", response.status_code)
+        if response.text.strip():
+            print(response.text)
+
+
+if __name__ == "__main__":
+    main()
