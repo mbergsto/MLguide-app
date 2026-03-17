@@ -1,0 +1,228 @@
+# PREFIXES
+
+@prefix : <http://h-da.de/ml-ontology/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# ML_approach additions
+
+:gradient_boosting a :ML_approach ;
+    skos:prefLabel "gradient boosting" .
+
+:particle_swarm_optimization a :ML_approach ;
+    skos:prefLabel "particle swarm optimization" .
+
+:multi_layer_perceptron a :ML_approach ;
+    skos:prefLabel "multi-layer perceptron" .
+
+:naive_bayes a :ML_approach ;
+    skos:prefLabel "naive bayes" .
+
+:deep_reinforcement_learning a :ML_approach ;
+    skos:prefLabel "deep reinforcement learning" .
+
+:k_nearest_neighbors a :ML_approach ;
+    skos:prefLabel "k-nearest neighbors" .
+
+:attention_mechanism a :ML_approach ;
+    skos:prefLabel "attention mechanism" .
+
+:recurrent_neural_network a :ML_approach ;
+    skos:prefLabel "recurrent neural network" .
+
+:partial_least_squares a :ML_approach ;
+    skos:prefLabel "partial least squares" .
+
+:deep_neural_network a :ML_approach ;
+    skos:prefLabel "deep neural network" .
+
+:genetic_algorithm a :ML_approach ;
+    skos:prefLabel "genetic algorithm" .
+
+:bayesian_method a :ML_approach ;
+    skos:prefLabel "bayesian method" .
+
+:gaussian_process_regression a :ML_approach ;
+    skos:prefLabel "gaussian process regression" .
+
+:extra_trees a :ML_approach ;
+    skos:prefLabel "extra trees" .
+
+:residual_network a :ML_approach ;
+    skos:prefLabel "residual network" .
+
+:transformers a :ML_approach ;
+    skos:prefLabel "transformers" .
+
+:reinforce a :ML_approach ;
+    skos:prefLabel "REINFORCE" .
+
+:explainable_ai a :ML_approach ;
+    skos:prefLabel "explainable AI" .
+
+:shap a :ML_approach ;
+    skos:prefLabel "SHAP" .
+
+:graph_attention_network a :ML_approach ;
+    skos:prefLabel "graph attention network" .
+
+:lightgbm a :ML_approach ;
+    skos:prefLabel "LightGBM" .
+
+:kalman_filter a :ML_approach ;
+    skos:prefLabel "kalman filter" .
+
+:isolation_forest a :ML_approach ;
+    skos:prefLabel "isolation forest" .
+
+:local_outlier_factor a :ML_approach ;
+    skos:prefLabel "local outlier factor" .
+
+:graph_neural_network a :ML_approach ;
+    skos:prefLabel "graph neural network" .
+
+:elastic_net a :ML_approach ;
+    skos:prefLabel "elastic net" .
+
+:q_learning a :ML_approach ;
+    skos:prefLabel "Q-learning" .
+
+:simulated_annealing a :ML_approach ;
+    skos:prefLabel "simulated annealing" .
+
+:deep_deterministic_policy_gradient a :ML_approach ;
+    skos:prefLabel "deep deterministic policy gradient" .
+
+:policy_gradient a :ML_approach ;
+    skos:prefLabel "policy gradient" .
+
+:proximal_policy_optimization a :ML_approach ;
+    skos:prefLabel "proximal policy optimization" .
+
+:soft_actor_critic a :ML_approach ;
+    skos:prefLabel "soft actor-critic" .
+
+:actor_critic a :ML_approach ;
+    skos:prefLabel "actor-critic" .
+
+:temporal_convolutional_network a :ML_approach ;
+    skos:prefLabel "temporal convolutional network" .
+
+:n_beats a :ML_approach ;
+    skos:prefLabel "N-BEATS" .
+
+:t_distributed_stochastic_neighbor_embedding a :ML_approach ;
+    skos:prefLabel "t-SNE" .
+
+:graph_convolutional_network a :ML_approach ;
+    skos:prefLabel "graph convolutional network" .
+
+:differential_evolution a :ML_approach ;
+    skos:prefLabel "differential evolution" .
+
+:variational_autoencoder a :ML_approach ;
+    skos:prefLabel "variational autoencoder" .
+
+:normalizing_flow a :ML_approach ;
+    skos:prefLabel "normalizing flow" .
+
+:u_net a :ML_approach ;
+    skos:prefLabel "U-Net" .
+
+:one_class_support_vector_machine a :ML_approach ;
+    skos:prefLabel "one-class support vector machine" .
+
+:diffusion_model a :ML_approach ;
+    skos:prefLabel "diffusion model" .
+
+:transformer_encoder a :ML_approach ;
+    skos:prefLabel "transformer encoder" .
+
+:seasonal_autoregressive_integrated_moving_average a :ML_approach ;
+    skos:prefLabel "seasonal autoregressive integrated moving average" .
+
+:deep_q_network a :ML_approach ;
+    skos:prefLabel "deep Q-network" .
+
+:histogram_based_outlier_score a :ML_approach ;
+    skos:prefLabel "HBOS" .
+
+:k_medoids a :ML_approach ;
+    skos:prefLabel "k-medoids" .
+
+:matrix_profile a :ML_approach ;
+    skos:prefLabel "matrix profile" .
+
+:mean_shift a :ML_approach ;
+    skos:prefLabel "mean shift" .
+
+:hotelling_t2 a :ML_approach ;
+    skos:prefLabel "Hotelling T2" .
+
+:squared_prediction_error a :ML_approach ;
+    skos:prefLabel "squared prediction error" .
+
+:state_space_model a :ML_approach ;
+    skos:prefLabel "state space model" .
+
+:ant_colony_optimization a :ML_approach ;
+    skos:prefLabel "ant colony optimization" .
+
+:twin_delayed_deep_deterministic_policy_gradient a :ML_approach ;
+    skos:prefLabel "twin delayed DDPG" .
+
+:firefly_algorithm a :ML_approach ;
+    skos:prefLabel "firefly algorithm" .
+
+:asynchronous_advantage_actor_critic a :ML_approach ;
+    skos:prefLabel "A3C" .
+
+:granger_causality a :ML_approach ;
+    skos:prefLabel "Granger causality" .
+
+:harmony_search a :ML_approach ;
+    skos:prefLabel "harmony search" .
+
+:uniform_manifold_approximation_and_projection a :ML_approach ;
+    skos:prefLabel "UMAP" .
+
+:robust_regression a :ML_approach ;
+    skos:prefLabel "robust regression" .
+
+:vector_autoregression a :ML_approach ;
+    skos:prefLabel "VAR" .
+
+:holt_winters a :ML_approach ;
+    skos:prefLabel "Holt-Winters" .
+
+:dowhy a :ML_approach ;
+    skos:prefLabel "DoWhy" .
+
+:bagging a :ML_approach ;
+    skos:prefLabel "bagging" .
+
+:graphsage a :ML_approach ;
+    skos:prefLabel "GraphSAGE" .
+
+:minimum_covariance_determinant a :ML_approach ;
+    skos:prefLabel "minimum covariance determinant" .
+
+:deep_ar a :ML_approach ;
+    skos:prefLabel "DeepAR" .
+
+:causal_impact a :ML_approach ;
+    skos:prefLabel "CausalImpact" .
+
+:evolutionary_strategy a :ML_approach ;
+    skos:prefLabel "evolutionary strategy" .
+
+:covariance_matrix_adaptation_evolution_strategy a :ML_approach ;
+    skos:prefLabel "CMA-ES" .
+
+:elliptic_envelope a :ML_approach ;
+    skos:prefLabel "elliptic envelope" .
+
+:gaussian_mixture_model_clustering a :ML_approach ;
+    skos:prefLabel "gaussian mixture model clustering" .
+
+:causal_forest a :ML_approach ;
+    skos:prefLabel "causal forest" .
