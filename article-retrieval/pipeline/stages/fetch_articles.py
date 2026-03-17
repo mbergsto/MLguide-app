@@ -65,6 +65,7 @@ def run(config: PipelineConfig, paths: BatchPaths) -> StageSummary:
     scanned_results = 0
     skipped_missing = 0
     skipped_existing = 0
+    progress_interval = 500
 
     with PostgresDBService() as db_service:
         for query in queries:
@@ -74,8 +75,17 @@ def run(config: PipelineConfig, paths: BatchPaths) -> StageSummary:
                 continue
 
             search = ScopusSearch(query_text, view="STANDARD")
-            for doc in search.results or []:
+            query_results = search.results or []
+            print(f"[fetch_articles] query={query_id} results={len(query_results)}")
+            for doc in query_results:
                 scanned_results += 1
+
+                if scanned_results % progress_interval == 0:
+                    print(
+                        f"[fetch_articles] progress scanned={scanned_results}, "
+                        f"new={len(records)}, skipped_existing={skipped_existing}, "
+                        f"skipped_missing={skipped_missing}"
+                    )
 
                 doi = str(getattr(doc, "doi", "") or "").strip()
                 eid = str(getattr(doc, "eid", "") or "").strip()
