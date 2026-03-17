@@ -65,6 +65,7 @@ def run(config: PipelineConfig, paths: BatchPaths) -> StageSummary:
     scanned_results = 0
     skipped_missing = 0
     skipped_existing = 0
+    skipped_previously_skipped = 0
     progress_interval = 500
 
     with PostgresDBService() as db_service:
@@ -84,7 +85,8 @@ def run(config: PipelineConfig, paths: BatchPaths) -> StageSummary:
                     print(
                         f"[fetch_articles] progress scanned={scanned_results}, "
                         f"new={len(records)}, skipped_existing={skipped_existing}, "
-                        f"skipped_missing={skipped_missing}"
+                        f"skipped_missing={skipped_missing}, "
+                        f"skipped_previously_skipped={skipped_previously_skipped}"
                     )
 
                 doi = str(getattr(doc, "doi", "") or "").strip()
@@ -98,6 +100,9 @@ def run(config: PipelineConfig, paths: BatchPaths) -> StageSummary:
                     continue
                 if db_service.article_exists(doi):
                     skipped_existing += 1
+                    continue
+                if db_service.skipped_article_exists(doi):
+                    skipped_previously_skipped += 1
                     continue
 
                 abstract = fetch_full_abstract(eid)
@@ -132,6 +137,7 @@ def run(config: PipelineConfig, paths: BatchPaths) -> StageSummary:
                 "new_articles_found": len(records),
                 "skipped_missing": skipped_missing,
                 "skipped_existing": skipped_existing,
+                "skipped_previously_skipped": skipped_previously_skipped,
                 "dry_run": config.dry_run,
             },
             indent=2,
@@ -145,12 +151,14 @@ def run(config: PipelineConfig, paths: BatchPaths) -> StageSummary:
             f"scanned={scanned_results}, "
             f"new={len(records)}, "
             f"skipped_existing={skipped_existing}, "
-            f"skipped_missing={skipped_missing}"
+            f"skipped_missing={skipped_missing}, "
+            f"skipped_previously_skipped={skipped_previously_skipped}"
         ),
         data={
             "scanned_results": scanned_results,
             "new_articles_found": len(records),
             "skipped_existing": skipped_existing,
             "skipped_missing": skipped_missing,
+            "skipped_previously_skipped": skipped_previously_skipped,
         },
     )

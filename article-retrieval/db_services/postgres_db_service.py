@@ -25,6 +25,29 @@ WHERE doi = %s
 LIMIT 1;
 """
 
+CREATE_SKIPPED_ARTICLES_TABLE_SQL = """
+CREATE TABLE IF NOT EXISTS skipped_articles (
+    doi TEXT PRIMARY KEY,
+    query_id TEXT,
+    reason TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+"""
+
+SKIPPED_ARTICLE_EXISTS_SQL = """
+SELECT 1
+FROM skipped_articles
+WHERE doi = %s
+LIMIT 1;
+"""
+
+INSERT_SKIPPED_ARTICLE_IF_NEW_SQL = """
+INSERT INTO skipped_articles (doi, query_id, reason)
+VALUES (%s, %s, %s)
+ON CONFLICT (doi) DO NOTHING
+RETURNING doi;
+"""
+
 UPSERT_TITLE_EMBEDDING_SQL = """
 INSERT INTO title_embeddings (doi, embedding)
 VALUES (%s, %s::vector)
@@ -97,6 +120,7 @@ class PostgresDBService:
 
     def __enter__(self) -> "PostgresDBService":
         self._conn = psycopg.connect(self._database_url, autocommit=True)
+        self._ensure_supporting_tables()
         return self
 
     def __exit__(self, exc_type, exc, tb) -> None:
@@ -104,6 +128,13 @@ class PostgresDBService:
             return
         self._conn.close()
         self._conn = None
+
+    def _ensure_supporting_tables(self) -> None:
+        if self._conn is None:
+            raise RuntimeError("PostgresDBService must be used as a context manager")
+
+        with self._conn.cursor() as cur:
+            cur.execute(CREATE_SKIPPED_ARTICLES_TABLE_SQL)
 
     def article_exists(self, doi: Optional[str]) -> bool:
         if self._conn is None:
@@ -130,6 +161,44 @@ class PostgresDBService:
 
         with self._conn.cursor() as cur:
             cur.execute(INSERT_IF_NEW_SQL, (norm_doi, norm_abstract))
+            row = cur.fetchone()
+
+        return row is not None
+
+    def skipped_article_exists(self, doi: Optional[str]) -> bool:
+        if self._conn is None:
+            raise RuntimeError("PostgresDBService must be used as a context manager")
+
+        norm_doi = normalize_text(doi)
+        if not norm_doi:
+            return False
+
+        with self._conn.cursor() as cur:
+            cur.execute(SKIPPED_ARTICLE_EXISTS_SQL, (norm_doi,))
+            row = cur.fetchone()
+
+        return row is not None
+
+    def insert_skipped_article_if_new(
+        self,
+        doi: Optional[str],
+        query_id: Optional[str],
+        reason: Optional[str],
+    ) -> bool:
+        if self._conn is None:
+            raise RuntimeError("PostgresDBService must be used as a context manager")
+
+        norm_doi = normalize_text(doi)
+        norm_query_id = normalize_text(query_id)
+        norm_reason = normalize_text(reason)
+        if not norm_doi or not norm_reason:
+            return False
+
+        with self._conn.cursor() as cur:
+            cur.execute(
+                INSERT_SKIPPED_ARTICLE_IF_NEW_SQL,
+                (norm_doi, norm_query_id or None, norm_reason),
+            )
             row = cur.fetchone()
 
         return row is not None

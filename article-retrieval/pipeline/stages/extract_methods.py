@@ -4,8 +4,8 @@ import csv
 import json
 import re
 import unicodedata
-from pathlib import Path
 
+from db_services.postgres_db_service import PostgresDBService
 from pipeline.models import BatchPaths, PipelineConfig, StageSummary
 
 
@@ -71,25 +71,35 @@ def run(config: PipelineConfig, paths: BatchPaths) -> StageSummary:
 
     output_rows: list[dict[str, str]] = []
     dropped_without_methods = 0
-    for row in rows:
-        abstract = row.get("abstract", "")
-        clean_abs = clean_text(abstract)
-        methods = extract_methods(clean_abs, methods_dict)
-        if not methods:
-            dropped_without_methods += 1
-            continue
+    skipped_articles_written = 0
+    with PostgresDBService() as db_service:
+        for row in rows:
+            abstract = row.get("abstract", "")
+            clean_abs = clean_text(abstract)
+            methods = extract_methods(clean_abs, methods_dict)
+            if not methods:
+                dropped_without_methods += 1
+                if not config.dry_run:
+                    inserted = db_service.insert_skipped_article_if_new(
+                        doi=row.get("doi", ""),
+                        query_id=row.get("query_id", ""),
+                        reason="no_ml_methods",
+                    )
+                    if inserted:
+                        skipped_articles_written += 1
+                continue
 
-        output_rows.append(
-            {
-                "query_id": row.get("query_id", ""),
-                "eid": row.get("eid", ""),
-                "doi": row.get("doi", ""),
-                "title": row.get("title", ""),
-                "abstract": abstract,
-                "clean_abs": clean_abs,
-                "ml_methods_regex": json.dumps(methods, ensure_ascii=True),
-            }
-        )
+            output_rows.append(
+                {
+                    "query_id": row.get("query_id", ""),
+                    "eid": row.get("eid", ""),
+                    "doi": row.get("doi", ""),
+                    "title": row.get("title", ""),
+                    "abstract": abstract,
+                    "clean_abs": clean_abs,
+                    "ml_methods_regex": json.dumps(methods, ensure_ascii=True),
+                }
+            )
 
     with paths.methods_csv.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(
@@ -113,5 +123,6 @@ def run(config: PipelineConfig, paths: BatchPaths) -> StageSummary:
         data={
             "kept": len(output_rows),
             "dropped_without_methods": dropped_without_methods,
+            "skipped_articles_written": skipped_articles_written,
         },
     )
