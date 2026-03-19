@@ -25,6 +25,43 @@ WHERE doi = %s
 LIMIT 1;
 """
 
+CREATE_SKIPPED_ARTICLES_TABLE_SQL = """
+CREATE TABLE IF NOT EXISTS skipped_articles (
+    doi TEXT PRIMARY KEY,
+    query_id TEXT,
+    reason TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+"""
+
+SKIPPED_ARTICLE_EXISTS_SQL = """
+SELECT 1
+FROM skipped_articles
+WHERE doi = %s
+LIMIT 1;
+"""
+
+INSERT_SKIPPED_ARTICLE_IF_NEW_SQL = """
+INSERT INTO skipped_articles (doi, query_id, reason)
+VALUES (%s, %s, %s)
+ON CONFLICT (doi) DO NOTHING
+RETURNING doi;
+"""
+
+UPSERT_TITLE_EMBEDDING_SQL = """
+INSERT INTO title_embeddings (doi, embedding)
+VALUES (%s, %s::vector)
+ON CONFLICT (doi) DO UPDATE
+SET embedding = EXCLUDED.embedding;
+"""
+
+UPSERT_ABSTRACT_EMBEDDING_SQL = """
+INSERT INTO abstract_embeddings (doi, embedding)
+VALUES (%s, %s::vector)
+ON CONFLICT (doi) DO UPDATE
+SET embedding = EXCLUDED.embedding;
+"""
+
 
 def load_database_url() -> str:
     value = os.getenv("DATABASE_URL")
@@ -51,6 +88,31 @@ def normalize_text(value: Optional[str]) -> str:
     return (value or "").strip()
 
 
+def load_embedding_model_name() -> str:
+    value = os.getenv("EMBEDDING_MODEL_NAME")
+    if value:
+        return value
+
+    for env_file in ENV_FILES:
+        if not env_file.exists():
+            continue
+        for raw in env_file.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, env_value = line.split("=", 1)
+            if key.strip() == "EMBEDDING_MODEL_NAME":
+                clean = env_value.strip().strip('"').strip("'")
+                if clean:
+                    return clean
+
+    return "sentence-transformers/all-mpnet-base-v2"
+
+
+def to_pgvector_literal(values: list[float]) -> str:
+    return "[" + ",".join(format(float(value), ".8g") for value in values) + "]"
+
+
 class PostgresDBService:
     def __init__(self, database_url: str | None = None) -> None:
         self._database_url = database_url or load_database_url()
@@ -58,6 +120,7 @@ class PostgresDBService:
 
     def __enter__(self) -> "PostgresDBService":
         self._conn = psycopg.connect(self._database_url, autocommit=True)
+        self._ensure_supporting_tables()
         return self
 
     def __exit__(self, exc_type, exc, tb) -> None:
@@ -65,6 +128,13 @@ class PostgresDBService:
             return
         self._conn.close()
         self._conn = None
+
+    def _ensure_supporting_tables(self) -> None:
+        if self._conn is None:
+            raise RuntimeError("PostgresDBService must be used as a context manager")
+
+        with self._conn.cursor() as cur:
+            cur.execute(CREATE_SKIPPED_ARTICLES_TABLE_SQL)
 
     def article_exists(self, doi: Optional[str]) -> bool:
         if self._conn is None:
@@ -94,3 +164,63 @@ class PostgresDBService:
             row = cur.fetchone()
 
         return row is not None
+
+    def skipped_article_exists(self, doi: Optional[str]) -> bool:
+        if self._conn is None:
+            raise RuntimeError("PostgresDBService must be used as a context manager")
+
+        norm_doi = normalize_text(doi)
+        if not norm_doi:
+            return False
+
+        with self._conn.cursor() as cur:
+            cur.execute(SKIPPED_ARTICLE_EXISTS_SQL, (norm_doi,))
+            row = cur.fetchone()
+
+        return row is not None
+
+    def insert_skipped_article_if_new(
+        self,
+        doi: Optional[str],
+        query_id: Optional[str],
+        reason: Optional[str],
+    ) -> bool:
+        if self._conn is None:
+            raise RuntimeError("PostgresDBService must be used as a context manager")
+
+        norm_doi = normalize_text(doi)
+        norm_query_id = normalize_text(query_id)
+        norm_reason = normalize_text(reason)
+        if not norm_doi or not norm_reason:
+            return False
+
+        with self._conn.cursor() as cur:
+            cur.execute(
+                INSERT_SKIPPED_ARTICLE_IF_NEW_SQL,
+                (norm_doi, norm_query_id or None, norm_reason),
+            )
+            row = cur.fetchone()
+
+        return row is not None
+
+    def upsert_title_embedding(self, doi: Optional[str], embedding: list[float]) -> None:
+        if self._conn is None:
+            raise RuntimeError("PostgresDBService must be used as a context manager")
+
+        norm_doi = normalize_text(doi)
+        if not norm_doi or not embedding:
+            return
+
+        with self._conn.cursor() as cur:
+            cur.execute(UPSERT_TITLE_EMBEDDING_SQL, (norm_doi, to_pgvector_literal(embedding)))
+
+    def upsert_abstract_embedding(self, doi: Optional[str], embedding: list[float]) -> None:
+        if self._conn is None:
+            raise RuntimeError("PostgresDBService must be used as a context manager")
+
+        norm_doi = normalize_text(doi)
+        if not norm_doi or not embedding:
+            return
+
+        with self._conn.cursor() as cur:
+            cur.execute(UPSERT_ABSTRACT_EMBEDDING_SQL, (norm_doi, to_pgvector_literal(embedding)))
