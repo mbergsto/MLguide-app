@@ -1,0 +1,642 @@
+[
+  {
+    "local_uri": ":gradient_boosting",
+    "prefLabel": "gradient boosting",
+    "selected_candidates": [
+      {
+        "label": "gradient boosting",
+        "description": "machine learning technique",
+        "uri": "https://www.wikidata.org/entity/Q5591907"
+      }
+    ]
+  },
+  {
+    "local_uri": ":particle_swarm_optimization",
+    "prefLabel": "particle swarm optimization",
+    "selected_candidates": [
+      {
+        "label": "particle swarm optimization",
+        "description": "optimization method using a set of candidate solutions moving around in the search-space",
+        "uri": "https://www.wikidata.org/entity/Q2072794"
+      }
+    ]
+  },
+  {
+    "local_uri": ":multi_layer_perceptron",
+    "prefLabel": "multi-layer perceptron",
+    "selected_candidates": [
+      {
+        "label": "multilayer perceptron",
+        "description": "type of feedforward neural network with multiple fully connected layers",
+        "uri": "https://www.wikidata.org/entity/Q2991667"
+      }
+    ]
+  },
+  {
+    "local_uri": ":naive_bayes",
+    "prefLabel": "naive bayes",
+    "selected_candidates": [
+      {
+        "label": "naive Bayes classifier",
+        "description": "classification algorithm",
+        "uri": "https://www.wikidata.org/entity/Q812530"
+      }
+    ]
+  },
+  {
+    "local_uri": ":deep_reinforcement_learning",
+    "prefLabel": "deep reinforcement learning",
+    "selected_candidates": [
+      {
+        "label": "deep reinforcement learning",
+        "description": "techniques combining deep learning and reinforcement learning principles to create efficient machine learning algorithms",
+        "uri": "https://www.wikidata.org/entity/Q65079156"
+      }
+    ]
+  },
+  {
+    "local_uri": ":k_nearest_neighbors",
+    "prefLabel": "k-nearest neighbors",
+    "selected_candidates": [
+      {
+        "label": "k-nearest neighbors algorithm",
+        "description": "classification algorithm",
+        "uri": "https://www.wikidata.org/entity/Q1071612"
+      }
+    ]
+  },
+  {
+    "local_uri": ":attention_mechanism",
+    "prefLabel": "attention mechanism",
+    "selected_candidates": [
+      {
+        "label": "attention",
+        "description": "machine learning technique",
+        "uri": "https://www.wikidata.org/entity/Q103701642"
+      }
+    ]
+  },
+  {
+    "local_uri": ":recurrent_neural_network",
+    "prefLabel": "recurrent neural network",
+    "selected_candidates": [
+      {
+        "label": "recurrent neural network",
+        "description": "class of artificial neural network where connections between units form a directed graph along a temporal sequence",
+        "uri": "https://www.wikidata.org/entity/Q1457734"
+      }
+    ]
+  },
+  {
+    "local_uri": ":partial_least_squares",
+    "prefLabel": "partial least squares",
+    "selected_candidates": [
+      {
+        "label": "partial least squares regression",
+        "description": "statistical method",
+        "uri": "https://www.wikidata.org/entity/Q422009"
+      }
+    ]
+  },
+  {
+    "local_uri": ":deep_neural_network",
+    "prefLabel": "deep neural network",
+    "selected_candidates": [
+      {
+        "label": "deep neural network",
+        "description": "artificial neural network with more than one hidden layer",
+        "uri": "https://www.wikidata.org/entity/Q51289900"
+      }
+    ]
+  },
+  {
+    "local_uri": ":genetic_algorithm",
+    "prefLabel": "genetic algorithm",
+    "selected_candidates": [
+      {
+        "label": "genetic algorithm",
+        "description": "competitive algorithm for searching a problem space",
+        "uri": "https://www.wikidata.org/entity/Q187787"
+      }
+    ]
+  },
+  {
+    "local_uri": ":bayesian_method",
+    "prefLabel": "bayesian method",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":gaussian_process_regression",
+    "prefLabel": "gaussian process regression",
+    "selected_candidates": [
+      {
+        "label": "gaussian process regression (kriging)",
+        "description": "method of interpolation based on Gaussian process governed by prior covariances",
+        "uri": "https://www.wikidata.org/entity/Q225926"
+      }
+    ]
+  },
+  {
+    "local_uri": ":extra_trees",
+    "prefLabel": "extra trees",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":residual_network",
+    "prefLabel": "residual network",
+    "selected_candidates": [
+      {
+        "label": "residual neural network",
+        "description": "type of artificial neural network",
+        "uri": "https://www.wikidata.org/wiki/Q43744058"
+      }
+    ]
+  },
+  {
+    "local_uri": ":transformers",
+    "prefLabel": "transformers",
+    "selected_candidates": [
+      {
+        "label": "transformer",
+        "description": "machine-learning model architecture first developed by Google Brain",
+        "uri": "https://www.wikidata.org/entity/Q85810444"
+      }
+    ]
+  },
+  {
+    "local_uri": ":reinforce",
+    "prefLabel": "REINFORCE",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":explainable_ai",
+    "prefLabel": "explainable AI",
+    "selected_candidates": [
+      {
+        "label": "explainable AI",
+        "description": "AI whose processes can be understood by humans",
+        "uri": "https://www.wikidata.org/entity/Q40890078"
+      }
+    ]
+  },
+  {
+    "local_uri": ":shap",
+    "prefLabel": "SHAP",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":graph_attention_network",
+    "prefLabel": "graph attention network",
+    "selected_candidates": [
+      {
+        "label": "graph attention network",
+        "description": "graph neural network with attention",
+        "uri": "https://www.wikidata.org/entity/Q111725450"
+      }
+    ]
+  },
+  {
+    "local_uri": ":lightgbm",
+    "prefLabel": "LightGBM",
+    "selected_candidates": [
+      {
+        "label": "LightGBM",
+        "description": "machine learning software",
+        "uri": "https://www.wikidata.org/entity/Q57267665"
+      }
+    ]
+  },
+  {
+    "local_uri": ":kalman_filter",
+    "prefLabel": "kalman filter",
+    "selected_candidates": [
+      {
+        "label": "Kalman filter",
+        "description": "algorithm that estimates unknowns from a series of measurements over time",
+        "uri": "https://www.wikidata.org/entity/Q846780"
+      }
+    ]
+  },
+  {
+    "local_uri": ":isolation_forest",
+    "prefLabel": "isolation forest",
+    "selected_candidates": [
+      {
+        "label": "Isolation forest",
+        "description": "algorithm for anomaly detection",
+        "uri": "https://www.wikidata.org/entity/Q85770174"
+      }
+    ]
+  },
+  {
+    "local_uri": ":local_outlier_factor",
+    "prefLabel": "local outlier factor",
+    "selected_candidates": [
+      {
+        "label": "local outlier factor",
+        "description": "algorithm",
+        "uri": "https://www.wikidata.org/entity/Q387942"
+      }
+    ]
+  },
+  {
+    "local_uri": ":graph_neural_network",
+    "prefLabel": "graph neural network",
+    "selected_candidates": [
+      {
+        "label": "graph neural network",
+        "description": "specialized artificial neural networks that are designed for tasks whose inputs are graphs",
+        "uri": "https://www.wikidata.org/entity/Q107750691"
+      }
+    ]
+  },
+  {
+    "local_uri": ":elastic_net",
+    "prefLabel": "elastic net",
+    "selected_candidates": [
+      {
+        "label": "elastic net regularization",
+        "description": "stastical regression method",
+        "uri": "https://www.wikidata.org/entity/Q5353562"
+      }
+    ]
+  },
+  {
+    "local_uri": ":q_learning",
+    "prefLabel": "Q-learning",
+    "selected_candidates": [
+      {
+        "label": "Q-learning",
+        "description": "model-free reinforcement learning algorithm",
+        "uri": "https://www.wikidata.org/entity/Q2664563"
+      }
+    ]
+  },
+  {
+    "local_uri": ":simulated_annealing",
+    "prefLabel": "simulated annealing",
+    "selected_candidates": [
+      {
+        "label": "simulated annealing",
+        "description": "numerical optimization technique for searching for a solution in a space otherwise too large for ordinary search methods to yield results",
+        "uri": "https://www.wikidata.org/entity/Q863783"
+      }
+    ]
+  },
+  {
+    "local_uri": ":deep_deterministic_policy_gradient",
+    "prefLabel": "deep deterministic policy gradient",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":policy_gradient",
+    "prefLabel": "policy gradient",
+    "selected_candidates": [
+      {
+        "label": "policy-gradient method",
+        "description": "class of reinforcement learning algorithms",
+        "uri": "https://www.wikidata.org/entity/Q113840014"
+      }
+    ]
+  },
+  {
+    "local_uri": ":proximal_policy_optimization",
+    "prefLabel": "proximal policy optimization",
+    "selected_candidates": [
+      {
+        "label": "Proximal Policy Optimization",
+        "description": "model-free reinforcement learning algorithm",
+        "uri": "https://www.wikidata.org/entity/Q112150238"
+      }
+    ]
+  },
+  {
+    "local_uri": ":soft_actor_critic",
+    "prefLabel": "soft actor-critic",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":actor_critic",
+    "prefLabel": "actor-critic",
+    "selected_candidates": [
+      {
+        "label": "Actor-critic algorithm",
+        "description": "reinforcement learning algorithms that combine policy and value estimation",
+        "uri": "https://www.wikidata.org/entity/Q113833343"
+      }
+    ]
+  },
+  {
+    "local_uri": ":temporal_convolutional_network",
+    "prefLabel": "temporal convolutional network",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":n_beats",
+    "prefLabel": "N-BEATS",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":t_distributed_stochastic_neighbor_embedding",
+    "prefLabel": "t-SNE",
+    "selected_candidates": [
+      {
+        "label": "t-Distributed Stochastic Neighbor Embedding",
+        "description": "technique for dimensionality reduction",
+        "uri": "https://www.wikidata.org/entity/Q18387205"
+      }
+    ]
+  },
+  {
+    "local_uri": ":graph_convolutional_network",
+    "prefLabel": "graph convolutional network",
+    "selected_candidates": [
+      {
+        "label": "graph convolutional network",
+        "description": "special artificial neural network that can handle graphs",
+        "uri": "https://www.wikidata.org/entity/Q54811238"
+      }
+    ]
+  },
+  {
+    "local_uri": ":differential_evolution",
+    "prefLabel": "differential evolution",
+    "selected_candidates": [
+      {
+        "label": "differential evolution",
+        "description": "method of mathematical optimization",
+        "uri": "https://www.wikidata.org/entity/Q2662197"
+      }
+    ]
+  },
+  {
+    "local_uri": ":variational_autoencoder",
+    "prefLabel": "variational autoencoder",
+    "selected_candidates": [
+      {
+        "label": "variational auto-encoder",
+        "description": "deep learning generative model to encode data representation",
+        "uri": "https://www.wikidata.org/entity/Q97311562"
+      }
+    ]
+  },
+  {
+    "local_uri": ":normalizing_flow",
+    "prefLabel": "normalizing flow",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":u_net",
+    "prefLabel": "U-Net",
+    "selected_candidates": [
+      {
+        "label": "U-Net",
+        "description": "convolutional neural network developed at University of Freiburg",
+        "uri": "https://www.wikidata.org/entity/Q55636383"
+      }
+    ]
+  },
+  {
+    "local_uri": ":one_class_support_vector_machine",
+    "prefLabel": "one-class support vector machine",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":diffusion_model",
+    "prefLabel": "diffusion model",
+    "selected_candidates": [
+      {
+        "label": "diffusion model",
+        "description": "deep learning algorithm",
+        "uri": "https://www.wikidata.org/entity/Q114617315"
+      }
+    ]
+  },
+  {
+    "local_uri": ":transformer_encoder",
+    "prefLabel": "transformer encoder",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":seasonal_autoregressive_integrated_moving_average",
+    "prefLabel": "seasonal autoregressive integrated moving average",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":deep_q_network",
+    "prefLabel": "deep Q-network",
+    "selected_candidates": [
+      {
+        "label": "Deep Q-Network",
+        "description": "artificial intelligence algorithm made by Google_Deepmind in London",
+        "uri": "https://www.wikidata.org/entity/Q20722857"
+      }
+    ]
+  },
+  {
+    "local_uri": ":histogram_based_outlier_score",
+    "prefLabel": "HBOS",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":k_medoids",
+    "prefLabel": "k-medoids",
+    "selected_candidates": [
+      {
+        "label": "k-medoids",
+        "description": "clustering algorithm minimizing the sum of distances to k representatives",
+        "uri": "https://www.wikidata.org/entity/Q3191282"
+      }
+    ]
+  },
+  {
+    "local_uri": ":matrix_profile",
+    "prefLabel": "matrix profile",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":mean_shift",
+    "prefLabel": "mean shift",
+    "selected_candidates": [
+      {
+        "label": "Mean-shift",
+        "description": "algorithm used to determine the modes of distribution of probability of a dataset",
+        "uri": "https://www.wikidata.org/entity/Q6803557"
+      }
+    ]
+  },
+  {
+    "local_uri": ":hotelling_t2",
+    "prefLabel": "Hotelling T2",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":squared_prediction_error",
+    "prefLabel": "squared prediction error",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":state_space_model",
+    "prefLabel": "state space model",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":ant_colony_optimization",
+    "prefLabel": "ant colony optimization",
+    "selected_candidates": [
+      {
+        "label": "ant colony optimization algorithms",
+        "description": "probabilistic techniques for solving computational problems that can be reduced to finding good paths through graphs",
+        "uri": "https://www.wikidata.org/entity/Q460851"
+      }
+    ]
+  },
+  {
+    "local_uri": ":twin_delayed_deep_deterministic_policy_gradient",
+    "prefLabel": "twin delayed DDPG",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":firefly_algorithm",
+    "prefLabel": "firefly algorithm",
+    "selected_candidates": [
+      {
+        "label": "Firefly algorithm",
+        "description": "in mathematical optimization, a metaheuristic proposed by Xin-She Yang",
+        "uri": "https://www.wikidata.org/entity/Q5451844"
+      }
+    ]
+  },
+  {
+    "local_uri": ":asynchronous_advantage_actor_critic",
+    "prefLabel": "A3C",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":granger_causality",
+    "prefLabel": "Granger causality",
+    "selected_candidates": [
+      {
+        "label": "Granger causality",
+        "description": "statistical hypothesis test for forecasting",
+        "uri": "https://www.wikidata.org/entity/Q2630107"
+      }
+    ]
+  },
+  {
+    "local_uri": ":harmony_search",
+    "prefLabel": "harmony search",
+    "selected_candidates": [
+      {
+        "label": "Harmony search",
+        "description": "evolutionary algorithm used in optimization problems",
+        "uri": "https://www.wikidata.org/entity/Q5659649"
+      }
+    ]
+  },
+  {
+    "local_uri": ":uniform_manifold_approximation_and_projection",
+    "prefLabel": "UMAP",
+    "selected_candidates": [
+      {
+        "label": "UMAP",
+        "description": "technique for dimensionality reduction",
+        "uri": "https://www.wikidata.org/entity/Q56239609"
+      }
+    ]
+  },
+  {
+    "local_uri": ":robust_regression",
+    "prefLabel": "robust regression",
+    "selected_candidates": [
+      {
+        "label": "Robust regression",
+        "description": "Specialized form of regression analysis, in statistics",
+        "uri": "https://www.wikidata.org/entity/Q1847839"
+      }
+    ]
+  },
+  {
+    "local_uri": ":vector_autoregression",
+    "prefLabel": "VAR",
+    "selected_candidates": [
+      {
+        "label": "vector autoregression",
+        "description": "econometric method of analysis",
+        "uri": "https://www.wikidata.org/wiki/Q385593"
+      }
+    ]
+  },
+  {
+    "local_uri": ":holt_winters",
+    "prefLabel": "Holt-Winters",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":dowhy",
+    "prefLabel": "DoWhy",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":bagging",
+    "prefLabel": "bagging",
+    "selected_candidates": [
+      {
+        "label": "bootstrap aggregating",
+        "description": "ensemble method within machine learning",
+        "uri": "https://www.wikidata.org/entity/Q799897"
+      }
+    ]
+  },
+  {
+    "local_uri": ":graphsage",
+    "prefLabel": "GraphSAGE",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":minimum_covariance_determinant",
+    "prefLabel": "minimum covariance determinant",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":deep_ar",
+    "prefLabel": "DeepAR",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":causal_impact",
+    "prefLabel": "CausalImpact",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":evolutionary_strategy",
+    "prefLabel": "evolutionary strategy",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":covariance_matrix_adaptation_evolution_strategy",
+    "prefLabel": "CMA-ES",
+    "selected_candidates": [
+      {
+        "label": "CMA-ES",
+        "description": "algorithm",
+        "uri": "https://www.wikidata.org/entity/Q505588"
+      }
+    ]
+  },
+  {
+    "local_uri": ":elliptic_envelope",
+    "prefLabel": "elliptic envelope",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":gaussian_mixture_model_clustering",
+    "prefLabel": "gaussian mixture model clustering",
+    "selected_candidates": []
+  },
+  {
+    "local_uri": ":causal_forest",
+    "prefLabel": "causal forest",
+    "selected_candidates": []
+  }
+]
