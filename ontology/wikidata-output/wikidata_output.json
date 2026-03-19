@@ -1,0 +1,2914 @@
+{
+  "source_file": "ontology/ttl-files/ml-ontology-missing-methods-ml_approach.ttl",
+  "output_file": "ontology/wikidata-output/wikidata_output_5.json",
+  "selected_output_file": "ontology/wikidata-output/wikidata_selected_5.json",
+  "method_count": 74,
+  "unmatched_methods": [
+    ":extra_trees",
+    ":residual_network",
+    ":deep_deterministic_policy_gradient",
+    ":soft_actor_critic",
+    ":temporal_convolutional_network",
+    ":n_beats",
+    ":normalizing_flow",
+    ":one_class_support_vector_machine",
+    ":seasonal_autoregressive_integrated_moving_average",
+    ":matrix_profile",
+    ":hotelling_t2",
+    ":squared_prediction_error",
+    ":twin_delayed_deep_deterministic_policy_gradient",
+    ":holt_winters",
+    ":graphsage",
+    ":minimum_covariance_determinant",
+    ":causal_impact",
+    ":evolutionary_strategy",
+    ":elliptic_envelope",
+    ":gaussian_mixture_model_clustering",
+    ":causal_forest"
+  ],
+  "low_confidence_methods": [
+    ":partial_least_squares",
+    ":bayesian_method",
+    ":gaussian_process_regression",
+    ":extra_trees",
+    ":residual_network",
+    ":deep_deterministic_policy_gradient",
+    ":soft_actor_critic",
+    ":temporal_convolutional_network",
+    ":n_beats",
+    ":t_distributed_stochastic_neighbor_embedding",
+    ":normalizing_flow",
+    ":one_class_support_vector_machine",
+    ":transformer_encoder",
+    ":seasonal_autoregressive_integrated_moving_average",
+    ":histogram_based_outlier_score",
+    ":matrix_profile",
+    ":hotelling_t2",
+    ":squared_prediction_error",
+    ":state_space_model",
+    ":twin_delayed_deep_deterministic_policy_gradient",
+    ":holt_winters",
+    ":dowhy",
+    ":graphsage",
+    ":minimum_covariance_determinant",
+    ":deep_ar",
+    ":causal_impact",
+    ":evolutionary_strategy",
+    ":elliptic_envelope",
+    ":gaussian_mixture_model_clustering",
+    ":causal_forest"
+  ],
+  "results": [
+    {
+      "local_uri": ":gradient_boosting",
+      "prefLabel": "gradient boosting",
+      "selected_candidates": [
+        {
+          "qid": "Q5591907",
+          "uri": "https://www.wikidata.org/entity/Q5591907",
+          "label": "gradient boosting",
+          "description": "machine learning technique",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q5591907",
+          "uri": "https://www.wikidata.org/entity/Q5591907",
+          "label": "gradient boosting",
+          "description": "machine learning technique",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":particle_swarm_optimization",
+      "prefLabel": "particle swarm optimization",
+      "selected_candidates": [
+        {
+          "qid": "Q2072794",
+          "uri": "https://www.wikidata.org/entity/Q2072794",
+          "label": "particle swarm optimization",
+          "description": "optimization method using a set of candidate solutions moving around in the search-space",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q2072794",
+          "uri": "https://www.wikidata.org/entity/Q2072794",
+          "label": "particle swarm optimization",
+          "description": "optimization method using a set of candidate solutions moving around in the search-space",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q24841273",
+          "uri": "https://www.wikidata.org/entity/Q24841273",
+          "label": "Particle Swarm Optimization",
+          "description": "",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q112932543",
+          "uri": "https://www.wikidata.org/entity/Q112932543",
+          "label": "Particle Swarm Optimization and Fuzzy C-means for Domain-independent Noisy Image Segmentation",
+          "description": "2017 doctoral thesis by Saeed Mirghasemi at Victoria University of Wellington",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q120004589",
+          "uri": "https://www.wikidata.org/entity/Q120004589",
+          "label": "Particle Swarm Optimization Algorithm in LISA Data Analysis",
+          "description": "master's thesis by Chuchu Xiang, 2012",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":multi_layer_perceptron",
+      "prefLabel": "multi-layer perceptron",
+      "selected_candidates": [
+        {
+          "qid": "Q2991667",
+          "uri": "https://www.wikidata.org/entity/Q2991667",
+          "label": "multilayer perceptron",
+          "description": "type of feedforward neural network with multiple fully connected layers",
+          "matching_score": 0.976,
+          "label_similarity": 0.96,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q2991667",
+          "uri": "https://www.wikidata.org/entity/Q2991667",
+          "label": "multilayer perceptron",
+          "description": "type of feedforward neural network with multiple fully connected layers",
+          "matching_score": 0.976,
+          "label_similarity": 0.96,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":naive_bayes",
+      "prefLabel": "naive bayes",
+      "selected_candidates": [
+        {
+          "qid": "Q812530",
+          "uri": "https://www.wikidata.org/entity/Q812530",
+          "label": "naive Bayes classifier",
+          "description": "classification algorithm",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q131293418",
+          "uri": "https://www.wikidata.org/entity/Q131293418",
+          "label": "Naive Bayes game",
+          "description": "Interactive game demonstrating Naive Bayes classification through manual code execution and playful model creation.",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q812530",
+          "uri": "https://www.wikidata.org/entity/Q812530",
+          "label": "naive Bayes classifier",
+          "description": "classification algorithm",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q131293418",
+          "uri": "https://www.wikidata.org/entity/Q131293418",
+          "label": "Naive Bayes game",
+          "description": "Interactive game demonstrating Naive Bayes classification through manual code execution and playful model creation.",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q124656879",
+          "uri": "https://www.wikidata.org/entity/Q124656879",
+          "label": "naïve Bayesian classifier",
+          "description": "",
+          "matching_score": 0.3333,
+          "label_similarity": 0.5556,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q812531",
+          "uri": "https://www.wikidata.org/entity/Q812531",
+          "label": "Bayesian spam filtering",
+          "description": "technique for filtering spam e-mail",
+          "matching_score": 0.1765,
+          "label_similarity": 0.2941,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":deep_reinforcement_learning",
+      "prefLabel": "deep reinforcement learning",
+      "selected_candidates": [
+        {
+          "qid": "Q65079156",
+          "uri": "https://www.wikidata.org/entity/Q65079156",
+          "label": "deep reinforcement learning",
+          "description": "techniques combining deep learning and reinforcement learning principles to create efficient machine learning algorithms",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q65079156",
+          "uri": "https://www.wikidata.org/entity/Q65079156",
+          "label": "deep reinforcement learning",
+          "description": "techniques combining deep learning and reinforcement learning principles to create efficient machine learning algorithms",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q123251247",
+          "uri": "https://www.wikidata.org/entity/Q123251247",
+          "label": "Deep reinforcement learning for personalized screen content optimization",
+          "description": "US patent 11265609",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q119068297",
+          "uri": "https://www.wikidata.org/entity/Q119068297",
+          "label": "Deep reinforcement learning for robotic manipulation",
+          "description": "US patent 11400587",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q121890736",
+          "uri": "https://www.wikidata.org/entity/Q121890736",
+          "label": "Deep reinforcement learning-based captioning with embedding reward",
+          "description": "US patent 11341177",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q122763262",
+          "uri": "https://www.wikidata.org/entity/Q122763262",
+          "label": "Deep reinforcement learning framework for characterizing video content",
+          "description": "US patent 11386657",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":k_nearest_neighbors",
+      "prefLabel": "k-nearest neighbors",
+      "selected_candidates": [
+        {
+          "qid": "Q1071612",
+          "uri": "https://www.wikidata.org/entity/Q1071612",
+          "label": "k-nearest neighbors algorithm",
+          "description": "classification algorithm",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q1071612",
+          "uri": "https://www.wikidata.org/entity/Q1071612",
+          "label": "k-nearest neighbors algorithm",
+          "description": "classification algorithm",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":attention_mechanism",
+      "prefLabel": "attention mechanism",
+      "selected_candidates": [
+        {
+          "qid": "Q103701642",
+          "uri": "https://www.wikidata.org/entity/Q103701642",
+          "label": "attention",
+          "description": "machine learning technique",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q103701642",
+          "uri": "https://www.wikidata.org/entity/Q103701642",
+          "label": "attention",
+          "description": "machine learning technique",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q120618568",
+          "uri": "https://www.wikidata.org/entity/Q120618568",
+          "label": "Attention mechanism for natural language processing",
+          "description": "US patent 11373120",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":recurrent_neural_network",
+      "prefLabel": "recurrent neural network",
+      "selected_candidates": [
+        {
+          "qid": "Q1457734",
+          "uri": "https://www.wikidata.org/entity/Q1457734",
+          "label": "recurrent neural network",
+          "description": "class of artificial neural network where connections between units form a directed graph along a temporal sequence",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q1457734",
+          "uri": "https://www.wikidata.org/entity/Q1457734",
+          "label": "recurrent neural network",
+          "description": "class of artificial neural network where connections between units form a directed graph along a temporal sequence",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q108429744",
+          "uri": "https://www.wikidata.org/entity/Q108429744",
+          "label": "Recurrent Neural Networks for Fuzz Testing Web Browsers",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q123574103",
+          "uri": "https://www.wikidata.org/entity/Q123574103",
+          "label": "Recurrent neural network model for bottomhole pressure and temperature in stepdown analysis",
+          "description": "US patent 11441404",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q123136340",
+          "uri": "https://www.wikidata.org/entity/Q123136340",
+          "label": "Recurrent neural network-based variant pathogenicity classifier",
+          "description": "US patent 11386324",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q118003756",
+          "uri": "https://www.wikidata.org/entity/Q118003756",
+          "label": "Recurrent neural network based anomaly detection",
+          "description": "US patent 11301563",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":partial_least_squares",
+      "prefLabel": "partial least squares",
+      "selected_candidates": [
+        {
+          "qid": "Q422009",
+          "uri": "https://www.wikidata.org/entity/Q422009",
+          "label": "partial least squares regression",
+          "description": "statistical method",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q2858899",
+          "uri": "https://www.wikidata.org/entity/Q2858899",
+          "label": "Partial least squares path modeling",
+          "description": "Partial least squares path modeling",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q64807121",
+          "uri": "https://www.wikidata.org/entity/Q64807121",
+          "label": "Partial Least Squares Regression Modelling for Glaucoma Detection",
+          "description": "clinical trial",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q130278266",
+          "uri": "https://www.wikidata.org/entity/Q130278266",
+          "label": "partial least squares structural equation modeling",
+          "description": "technique",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q422009",
+          "uri": "https://www.wikidata.org/entity/Q422009",
+          "label": "partial least squares regression",
+          "description": "statistical method",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q2858899",
+          "uri": "https://www.wikidata.org/entity/Q2858899",
+          "label": "Partial least squares path modeling",
+          "description": "Partial least squares path modeling",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q64807121",
+          "uri": "https://www.wikidata.org/entity/Q64807121",
+          "label": "Partial Least Squares Regression Modelling for Glaucoma Detection",
+          "description": "clinical trial",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q130278266",
+          "uri": "https://www.wikidata.org/entity/Q130278266",
+          "label": "partial least squares structural equation modeling",
+          "description": "technique",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": true,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":deep_neural_network",
+      "prefLabel": "deep neural network",
+      "selected_candidates": [
+        {
+          "qid": "Q51289900",
+          "uri": "https://www.wikidata.org/entity/Q51289900",
+          "label": "deep neural network",
+          "description": "artificial neural network with more than one hidden layer",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q51289900",
+          "uri": "https://www.wikidata.org/entity/Q51289900",
+          "label": "deep neural network",
+          "description": "artificial neural network with more than one hidden layer",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q125860122",
+          "uri": "https://www.wikidata.org/entity/Q125860122",
+          "label": "Deep neural network",
+          "description": "US patent 11521047",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q121764530",
+          "uri": "https://www.wikidata.org/entity/Q121764530",
+          "label": "Deep neural network model for processing data through multiple linguistic task hierarchies",
+          "description": "US patent 11222253",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q102154003",
+          "uri": "https://www.wikidata.org/entity/Q102154003",
+          "label": "Deep Neural Networks on the Accuracy of Skin Disease Diagnosis in Non-Dermatologists",
+          "description": "clinical trial",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q121750443",
+          "uri": "https://www.wikidata.org/entity/Q121750443",
+          "label": "Deep neural network-based decision network",
+          "description": "US patent 11250311",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":genetic_algorithm",
+      "prefLabel": "genetic algorithm",
+      "selected_candidates": [
+        {
+          "qid": "Q187787",
+          "uri": "https://www.wikidata.org/entity/Q187787",
+          "label": "genetic algorithm",
+          "description": "competitive algorithm for searching a problem space",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q187787",
+          "uri": "https://www.wikidata.org/entity/Q187787",
+          "label": "genetic algorithm",
+          "description": "competitive algorithm for searching a problem space",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q18614325",
+          "uri": "https://www.wikidata.org/entity/Q18614325",
+          "label": "Genetic Algorithms",
+          "description": "534th strip of the webcomic xkcd",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q111026399",
+          "uri": "https://www.wikidata.org/entity/Q111026399",
+          "label": "Genetic Algorithms for Optimization of Machine-learning Models and their Applications in Bioinformatics",
+          "description": "thesis",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q5532874",
+          "uri": "https://www.wikidata.org/entity/Q5532874",
+          "label": "genetic algorithm scheduling",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q5532859",
+          "uri": "https://www.wikidata.org/entity/Q5532859",
+          "label": "Genetic Algorithm for Rule Set Production",
+          "description": "to determine ecological niches",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":bayesian_method",
+      "prefLabel": "bayesian method",
+      "selected_candidates": [
+        {
+          "qid": "Q56929816",
+          "uri": "https://www.wikidata.org/entity/Q56929816",
+          "label": "Bayesian Methods for Ecology",
+          "description": "scientific book",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q56385489",
+          "uri": "https://www.wikidata.org/entity/Q56385489",
+          "label": "Bayesian Methods: General Background",
+          "description": "scholarly chapter",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q45183777",
+          "uri": "https://www.wikidata.org/entity/Q45183777",
+          "label": "Bayesian Methods for Mixtures of Normal Distributions",
+          "description": "DPhil Thesis of Matthew Stephens",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q60186298",
+          "uri": "https://www.wikidata.org/entity/Q60186298",
+          "label": "Bayesian Methods for Statistical Analysis",
+          "description": "non-fiction book",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q56929816",
+          "uri": "https://www.wikidata.org/entity/Q56929816",
+          "label": "Bayesian Methods for Ecology",
+          "description": "scientific book",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q56385489",
+          "uri": "https://www.wikidata.org/entity/Q56385489",
+          "label": "Bayesian Methods: General Background",
+          "description": "scholarly chapter",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q45183777",
+          "uri": "https://www.wikidata.org/entity/Q45183777",
+          "label": "Bayesian Methods for Mixtures of Normal Distributions",
+          "description": "DPhil Thesis of Matthew Stephens",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q60186298",
+          "uri": "https://www.wikidata.org/entity/Q60186298",
+          "label": "Bayesian Methods for Statistical Analysis",
+          "description": "non-fiction book",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q812535",
+          "uri": "https://www.wikidata.org/entity/Q812535",
+          "label": "Bayesian inference",
+          "description": "method of statistical inference in which Bayes' theorem is used to update the probability for a hypothesis as more evidence or information becomes available",
+          "matching_score": 0.3636,
+          "label_similarity": 0.6061,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": true,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":gaussian_process_regression",
+      "prefLabel": "gaussian process regression",
+      "selected_candidates": [
+        {
+          "qid": "Q225926",
+          "uri": "https://www.wikidata.org/entity/Q225926",
+          "label": "kriging",
+          "description": "method of interpolation based on Gaussian process governed by prior covariances",
+          "matching_score": 0.1412,
+          "label_similarity": 0.2353,
+          "description_relevance": 0.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q225926",
+          "uri": "https://www.wikidata.org/entity/Q225926",
+          "label": "kriging",
+          "description": "method of interpolation based on Gaussian process governed by prior covariances",
+          "matching_score": 0.1412,
+          "label_similarity": 0.2353,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": true,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":extra_trees",
+      "prefLabel": "extra trees",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":residual_network",
+      "prefLabel": "residual network",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":transformers",
+      "prefLabel": "transformers",
+      "selected_candidates": [
+        {
+          "qid": "Q85810444",
+          "uri": "https://www.wikidata.org/entity/Q85810444",
+          "label": "transformer",
+          "description": "machine-learning model architecture first developed by Google Brain",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q85810444",
+          "uri": "https://www.wikidata.org/entity/Q85810444",
+          "label": "transformer",
+          "description": "machine-learning model architecture first developed by Google Brain",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q1323565",
+          "uri": "https://www.wikidata.org/entity/Q1323565",
+          "label": "Transformers",
+          "description": "Japanese–American media franchise",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q171453",
+          "uri": "https://www.wikidata.org/entity/Q171453",
+          "label": "Transformers",
+          "description": "2007 film directed by Michael Bay",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q16531516",
+          "uri": "https://www.wikidata.org/entity/Q16531516",
+          "label": "Transformers",
+          "description": "video game series",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q602883",
+          "uri": "https://www.wikidata.org/entity/Q602883",
+          "label": "The Transformers",
+          "description": "1980s American animated television series",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":reinforce",
+      "prefLabel": "REINFORCE",
+      "selected_candidates": [
+        {
+          "qid": "Q830687",
+          "uri": "https://www.wikidata.org/entity/Q830687",
+          "label": "reinforcement learning",
+          "description": "type of machine learning where an agent learns how to behave in an environment by performing actions and receiving rewards or penalties in return, aiming to maximize the cumulative reward over time",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q830687",
+          "uri": "https://www.wikidata.org/entity/Q830687",
+          "label": "reinforcement learning",
+          "description": "type of machine learning where an agent learns how to behave in an environment by performing actions and receiving rewards or penalties in return, aiming to maximize the cumulative reward over time",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q184190",
+          "uri": "https://www.wikidata.org/entity/Q184190",
+          "label": "reinforced concrete",
+          "description": "composite building material",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q1321905",
+          "uri": "https://www.wikidata.org/entity/Q1321905",
+          "label": "reinforcement",
+          "description": "consequence that will strengthen an organism's future behavior whenever that behavior is preceded by a specific antecedent stimulus",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q69887035",
+          "uri": "https://www.wikidata.org/entity/Q69887035",
+          "label": "reinforcement schedule",
+          "description": "in psychological experiments, a schedule prescribing when the subject is to be reinforced or rewarded",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q6432723",
+          "uri": "https://www.wikidata.org/entity/Q6432723",
+          "label": "card stock",
+          "description": "paper, thicker and more durable than normal writing or printing paper",
+          "matching_score": 0.1895,
+          "label_similarity": 0.3158,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":explainable_ai",
+      "prefLabel": "explainable AI",
+      "selected_candidates": [
+        {
+          "qid": "Q40890078",
+          "uri": "https://www.wikidata.org/entity/Q40890078",
+          "label": "explainable AI",
+          "description": "AI whose processes can be understood by humans",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q113583314",
+          "uri": "https://www.wikidata.org/entity/Q113583314",
+          "label": "EXplainable AI in Law Workshop (XAILA 2018)",
+          "description": "academic workshop",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q131754967",
+          "uri": "https://www.wikidata.org/entity/Q131754967",
+          "label": "Explainable AI for Mixed Data Clustering",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q40890078",
+          "uri": "https://www.wikidata.org/entity/Q40890078",
+          "label": "explainable AI",
+          "description": "AI whose processes can be understood by humans",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q113583314",
+          "uri": "https://www.wikidata.org/entity/Q113583314",
+          "label": "EXplainable AI in Law Workshop (XAILA 2018)",
+          "description": "academic workshop",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q131754967",
+          "uri": "https://www.wikidata.org/entity/Q131754967",
+          "label": "Explainable AI for Mixed Data Clustering",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":shap",
+      "prefLabel": "SHAP",
+      "selected_candidates": [
+        {
+          "qid": "Q1023939",
+          "uri": "https://www.wikidata.org/entity/Q1023939",
+          "label": "Shap",
+          "description": "village in Cumbria, United Kingdom",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q21448747",
+          "uri": "https://www.wikidata.org/entity/Q21448747",
+          "label": "Shapiro",
+          "description": "family name",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q2427125",
+          "uri": "https://www.wikidata.org/entity/Q2427125",
+          "label": "Shapwick",
+          "description": "village and civil parish in east Dorset, England",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q1023939",
+          "uri": "https://www.wikidata.org/entity/Q1023939",
+          "label": "Shap",
+          "description": "village in Cumbria, United Kingdom",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q21448747",
+          "uri": "https://www.wikidata.org/entity/Q21448747",
+          "label": "Shapiro",
+          "description": "family name",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q2427125",
+          "uri": "https://www.wikidata.org/entity/Q2427125",
+          "label": "Shapwick",
+          "description": "village and civil parish in east Dorset, England",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q18043067",
+          "uri": "https://www.wikidata.org/entity/Q18043067",
+          "label": "SHROOM4",
+          "description": "protein-coding gene in the species Homo sapiens",
+          "matching_score": 0.2182,
+          "label_similarity": 0.3636,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q6581072",
+          "uri": "https://www.wikidata.org/entity/Q6581072",
+          "label": "female",
+          "description": "to be used in \"sex or gender\" (P21) to indicate that the human subject is a female or \"semantic gender\" (P10339) to indicate that a word refers to a female person",
+          "matching_score": 0.12,
+          "label_similarity": 0.2,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":graph_attention_network",
+      "prefLabel": "graph attention network",
+      "selected_candidates": [
+        {
+          "qid": "Q111725450",
+          "uri": "https://www.wikidata.org/entity/Q111725450",
+          "label": "graph attention network",
+          "description": "graph neural network with attention",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q111725450",
+          "uri": "https://www.wikidata.org/entity/Q111725450",
+          "label": "graph attention network",
+          "description": "graph neural network with attention",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":lightgbm",
+      "prefLabel": "LightGBM",
+      "selected_candidates": [
+        {
+          "qid": "Q57267665",
+          "uri": "https://www.wikidata.org/entity/Q57267665",
+          "label": "LightGBM",
+          "description": "machine learning software",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q57267665",
+          "uri": "https://www.wikidata.org/entity/Q57267665",
+          "label": "LightGBM",
+          "description": "machine learning software",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q107381654",
+          "uri": "https://www.wikidata.org/entity/Q107381654",
+          "label": "lightgbm",
+          "description": "Python library",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":kalman_filter",
+      "prefLabel": "kalman filter",
+      "selected_candidates": [
+        {
+          "qid": "Q846780",
+          "uri": "https://www.wikidata.org/entity/Q846780",
+          "label": "Kalman filter",
+          "description": "algorithm that estimates unknowns from a series of measurements over time",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q846780",
+          "uri": "https://www.wikidata.org/entity/Q846780",
+          "label": "Kalman filter",
+          "description": "algorithm that estimates unknowns from a series of measurements over time",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q57619099",
+          "uri": "https://www.wikidata.org/entity/Q57619099",
+          "label": "Kalman filtering and the estimation of systems of consumer demand equations with time-varying coefficients",
+          "description": "doctoral thesis",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q125957948",
+          "uri": "https://www.wikidata.org/entity/Q125957948",
+          "label": "Kalman filtering for flash artifact suppression in ultrasound imaging",
+          "description": "US patent 11141138",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q123457864",
+          "uri": "https://www.wikidata.org/entity/Q123457864",
+          "label": "Kalman filter based road grade estimation method using accelerometer, gyroscope, and vehicle velocity",
+          "description": "US patent 11420634",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":isolation_forest",
+      "prefLabel": "isolation forest",
+      "selected_candidates": [
+        {
+          "qid": "Q85770174",
+          "uri": "https://www.wikidata.org/entity/Q85770174",
+          "label": "Isolation forest",
+          "description": "algorithm for anomaly detection",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q85770174",
+          "uri": "https://www.wikidata.org/entity/Q85770174",
+          "label": "Isolation forest",
+          "description": "algorithm for anomaly detection",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":local_outlier_factor",
+      "prefLabel": "local outlier factor",
+      "selected_candidates": [
+        {
+          "qid": "Q387942",
+          "uri": "https://www.wikidata.org/entity/Q387942",
+          "label": "local outlier factor",
+          "description": "algorithm",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q387942",
+          "uri": "https://www.wikidata.org/entity/Q387942",
+          "label": "local outlier factor",
+          "description": "algorithm",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":graph_neural_network",
+      "prefLabel": "graph neural network",
+      "selected_candidates": [
+        {
+          "qid": "Q107750691",
+          "uri": "https://www.wikidata.org/entity/Q107750691",
+          "label": "graph neural network",
+          "description": "specialized artificial neural networks that are designed for tasks whose inputs are graphs",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q107750691",
+          "uri": "https://www.wikidata.org/entity/Q107750691",
+          "label": "graph neural network",
+          "description": "specialized artificial neural networks that are designed for tasks whose inputs are graphs",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q123270770",
+          "uri": "https://www.wikidata.org/entity/Q123270770",
+          "label": "Graph neural network training methods and systems",
+          "description": "US patent 11227190",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q137359035",
+          "uri": "https://www.wikidata.org/entity/Q137359035",
+          "label": "Graph Neural Networks for Drug–Drug Interaction Prediction—Predicting Safe Drug Pairings with AI",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":elastic_net",
+      "prefLabel": "elastic net",
+      "selected_candidates": [
+        {
+          "qid": "Q5353562",
+          "uri": "https://www.wikidata.org/entity/Q5353562",
+          "label": "elastic net regularization",
+          "description": "stastical regression method",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q5353562",
+          "uri": "https://www.wikidata.org/entity/Q5353562",
+          "label": "elastic net regularization",
+          "description": "stastical regression method",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q123996928",
+          "uri": "https://www.wikidata.org/entity/Q123996928",
+          "label": "Elastic network structure with excellent quietness and hardness",
+          "description": "US patent 11168421",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":q_learning",
+      "prefLabel": "Q-learning",
+      "selected_candidates": [
+        {
+          "qid": "Q2664563",
+          "uri": "https://www.wikidata.org/entity/Q2664563",
+          "label": "Q-learning",
+          "description": "model-free reinforcement learning algorithm",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q2664563",
+          "uri": "https://www.wikidata.org/entity/Q2664563",
+          "label": "Q-learning",
+          "description": "model-free reinforcement learning algorithm",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":simulated_annealing",
+      "prefLabel": "simulated annealing",
+      "selected_candidates": [
+        {
+          "qid": "Q863783",
+          "uri": "https://www.wikidata.org/entity/Q863783",
+          "label": "simulated annealing",
+          "description": "numerical optimization technique for searching for a solution in a space otherwise too large for ordinary search methods to yield results",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q863783",
+          "uri": "https://www.wikidata.org/entity/Q863783",
+          "label": "simulated annealing",
+          "description": "numerical optimization technique for searching for a solution in a space otherwise too large for ordinary search methods to yield results",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q120066863",
+          "uri": "https://www.wikidata.org/entity/Q120066863",
+          "label": "Simulated annealing optimization of well production forecasts",
+          "description": "US patent 11236604",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q113484290",
+          "uri": "https://www.wikidata.org/entity/Q113484290",
+          "label": "Simulated annealing - advances, applications and hybridizations",
+          "description": "book published in 2012",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q118133669",
+          "uri": "https://www.wikidata.org/entity/Q118133669",
+          "label": "Simulated-annealing based memory allocations",
+          "description": "US patent 11249683",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":deep_deterministic_policy_gradient",
+      "prefLabel": "deep deterministic policy gradient",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":policy_gradient",
+      "prefLabel": "policy gradient",
+      "selected_candidates": [
+        {
+          "qid": "Q113840014",
+          "uri": "https://www.wikidata.org/entity/Q113840014",
+          "label": "policy-gradient method",
+          "description": "class of reinforcement learning algorithms",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q113840014",
+          "uri": "https://www.wikidata.org/entity/Q113840014",
+          "label": "policy-gradient method",
+          "description": "class of reinforcement learning algorithms",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":proximal_policy_optimization",
+      "prefLabel": "proximal policy optimization",
+      "selected_candidates": [
+        {
+          "qid": "Q112150238",
+          "uri": "https://www.wikidata.org/entity/Q112150238",
+          "label": "Proximal Policy Optimization",
+          "description": "model-free reinforcement learning algorithm",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q112150238",
+          "uri": "https://www.wikidata.org/entity/Q112150238",
+          "label": "Proximal Policy Optimization",
+          "description": "model-free reinforcement learning algorithm",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":soft_actor_critic",
+      "prefLabel": "soft actor-critic",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":actor_critic",
+      "prefLabel": "actor-critic",
+      "selected_candidates": [
+        {
+          "qid": "Q113833343",
+          "uri": "https://www.wikidata.org/entity/Q113833343",
+          "label": "Actor-critic algorithm",
+          "description": "reinforcement learning algorithms that combine policy and value estimation",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q113833343",
+          "uri": "https://www.wikidata.org/entity/Q113833343",
+          "label": "Actor-critic algorithm",
+          "description": "reinforcement learning algorithms that combine policy and value estimation",
+          "matching_score": 0.94,
+          "label_similarity": 0.9,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":temporal_convolutional_network",
+      "prefLabel": "temporal convolutional network",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":n_beats",
+      "prefLabel": "N-BEATS",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":t_distributed_stochastic_neighbor_embedding",
+      "prefLabel": "t-SNE",
+      "selected_candidates": [
+        {
+          "qid": "Q18387205",
+          "uri": "https://www.wikidata.org/entity/Q18387205",
+          "label": "t-Distributed Stochastic Neighbor Embedding",
+          "description": "technique for dimensionality reduction",
+          "matching_score": 0.525,
+          "label_similarity": 0.2083,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q18387205",
+          "uri": "https://www.wikidata.org/entity/Q18387205",
+          "label": "t-Distributed Stochastic Neighbor Embedding",
+          "description": "technique for dimensionality reduction",
+          "matching_score": 0.525,
+          "label_similarity": 0.2083,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": true,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":graph_convolutional_network",
+      "prefLabel": "graph convolutional network",
+      "selected_candidates": [
+        {
+          "qid": "Q54811238",
+          "uri": "https://www.wikidata.org/entity/Q54811238",
+          "label": "graph convolutional network",
+          "description": "special artificial neural network that can handle graphs",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q54811238",
+          "uri": "https://www.wikidata.org/entity/Q54811238",
+          "label": "graph convolutional network",
+          "description": "special artificial neural network that can handle graphs",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q117711955",
+          "uri": "https://www.wikidata.org/entity/Q117711955",
+          "label": "Graph convolutional networks for video grounding",
+          "description": "US patent 11442986",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":differential_evolution",
+      "prefLabel": "differential evolution",
+      "selected_candidates": [
+        {
+          "qid": "Q2662197",
+          "uri": "https://www.wikidata.org/entity/Q2662197",
+          "label": "differential evolution",
+          "description": "method of mathematical optimization",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q2662197",
+          "uri": "https://www.wikidata.org/entity/Q2662197",
+          "label": "differential evolution",
+          "description": "method of mathematical optimization",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q128095704",
+          "uri": "https://www.wikidata.org/entity/Q128095704",
+          "label": "Differential evolution algorithm to allocate resources",
+          "description": "US patent 11521267",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q137184288",
+          "uri": "https://www.wikidata.org/entity/Q137184288",
+          "label": "Differential Evolution With Shadowed and General Type-2 Fuzzy Systems for Dynamic Parameter Adaptation in Optimal Design of Fuzzy Controllers",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q136783629",
+          "uri": "https://www.wikidata.org/entity/Q136783629",
+          "label": "Differential Evolutionary for Label Ordering in Multi-label Classification",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":variational_autoencoder",
+      "prefLabel": "variational autoencoder",
+      "selected_candidates": [
+        {
+          "qid": "Q97311562",
+          "uri": "https://www.wikidata.org/entity/Q97311562",
+          "label": "variational auto-encoder",
+          "description": "deep learning generative model to encode data representation",
+          "matching_score": 0.976,
+          "label_similarity": 0.96,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q97311562",
+          "uri": "https://www.wikidata.org/entity/Q97311562",
+          "label": "variational auto-encoder",
+          "description": "deep learning generative model to encode data representation",
+          "matching_score": 0.976,
+          "label_similarity": 0.96,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q129738539",
+          "uri": "https://www.wikidata.org/entity/Q129738539",
+          "label": "Variational Autoencoder for 3D Voxel Compression",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":normalizing_flow",
+      "prefLabel": "normalizing flow",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":u_net",
+      "prefLabel": "U-Net",
+      "selected_candidates": [
+        {
+          "qid": "Q55636383",
+          "uri": "https://www.wikidata.org/entity/Q55636383",
+          "label": "U-Net",
+          "description": "convolutional neural network developed at University of Freiburg",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q55636383",
+          "uri": "https://www.wikidata.org/entity/Q55636383",
+          "label": "U-Net",
+          "description": "convolutional neural network developed at University of Freiburg",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q110719562",
+          "uri": "https://www.wikidata.org/entity/Q110719562",
+          "label": "U-net for Cerebral Cortical Mr Image Segmentation",
+          "description": "master's thesis by Chenchao Xu, University of Washington, 2018",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":one_class_support_vector_machine",
+      "prefLabel": "one-class support vector machine",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":diffusion_model",
+      "prefLabel": "diffusion model",
+      "selected_candidates": [
+        {
+          "qid": "Q114617315",
+          "uri": "https://www.wikidata.org/entity/Q114617315",
+          "label": "diffusion model",
+          "description": "deep learning algorithm",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q114617315",
+          "uri": "https://www.wikidata.org/entity/Q114617315",
+          "label": "diffusion model",
+          "description": "deep learning algorithm",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":transformer_encoder",
+      "prefLabel": "transformer encoder",
+      "selected_candidates": [
+        {
+          "qid": "Q137358891",
+          "uri": "https://www.wikidata.org/entity/Q137358891",
+          "label": "Transformer-Encoder-Based Mathematical Information Retrieval",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q137358891",
+          "uri": "https://www.wikidata.org/entity/Q137358891",
+          "label": "Transformer-Encoder-Based Mathematical Information Retrieval",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": true,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":seasonal_autoregressive_integrated_moving_average",
+      "prefLabel": "seasonal autoregressive integrated moving average",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":deep_q_network",
+      "prefLabel": "deep Q-network",
+      "selected_candidates": [
+        {
+          "qid": "Q20722857",
+          "uri": "https://www.wikidata.org/entity/Q20722857",
+          "label": "Deep Q-Network",
+          "description": "artificial intelligence algorithm made by Google_Deepmind in London",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q20722857",
+          "uri": "https://www.wikidata.org/entity/Q20722857",
+          "label": "Deep Q-Network",
+          "description": "artificial intelligence algorithm made by Google_Deepmind in London",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":histogram_based_outlier_score",
+      "prefLabel": "HBOS",
+      "selected_candidates": [
+        {
+          "qid": "Q1538443",
+          "uri": "https://www.wikidata.org/entity/Q1538443",
+          "label": "HBOS plc",
+          "description": "United Kingdom banking and insurance company",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q1151828",
+          "uri": "https://www.wikidata.org/entity/Q1151828",
+          "label": "HBOS Group Reorganisation Act 2006",
+          "description": "Local Act of Parliament of the United Kingdom",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q100344053",
+          "uri": "https://www.wikidata.org/entity/Q100344053",
+          "label": "HBOS PPP framework loan - health and education project",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q1538443",
+          "uri": "https://www.wikidata.org/entity/Q1538443",
+          "label": "HBOS plc",
+          "description": "United Kingdom banking and insurance company",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q1151828",
+          "uri": "https://www.wikidata.org/entity/Q1151828",
+          "label": "HBOS Group Reorganisation Act 2006",
+          "description": "Local Act of Parliament of the United Kingdom",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q100344053",
+          "uri": "https://www.wikidata.org/entity/Q100344053",
+          "label": "HBOS PPP framework loan - health and education project",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q87500874",
+          "uri": "https://www.wikidata.org/entity/Q87500874",
+          "label": "◌ܻ",
+          "description": "Syriac hbasa below (U+073B): vowel point i/y, written below the base character",
+          "matching_score": 0.0,
+          "label_similarity": 0.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q87500872",
+          "uri": "https://www.wikidata.org/entity/Q87500872",
+          "label": "◌ܺ",
+          "description": "Syriac hbasa above (U+073A): vowel point i/y, written above the base character",
+          "matching_score": 0.0,
+          "label_similarity": 0.0,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": true,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":k_medoids",
+      "prefLabel": "k-medoids",
+      "selected_candidates": [
+        {
+          "qid": "Q3191282",
+          "uri": "https://www.wikidata.org/entity/Q3191282",
+          "label": "k-medoids",
+          "description": "clustering algorithm minimizing the sum of distances to k representatives",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q3191282",
+          "uri": "https://www.wikidata.org/entity/Q3191282",
+          "label": "k-medoids",
+          "description": "clustering algorithm minimizing the sum of distances to k representatives",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":matrix_profile",
+      "prefLabel": "matrix profile",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":mean_shift",
+      "prefLabel": "mean shift",
+      "selected_candidates": [
+        {
+          "qid": "Q6803557",
+          "uri": "https://www.wikidata.org/entity/Q6803557",
+          "label": "Mean-shift",
+          "description": "algorithm used to determine the modes of distribution of probability of a dataset",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q6803557",
+          "uri": "https://www.wikidata.org/entity/Q6803557",
+          "label": "Mean-shift",
+          "description": "algorithm used to determine the modes of distribution of probability of a dataset",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":hotelling_t2",
+      "prefLabel": "Hotelling T2",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":squared_prediction_error",
+      "prefLabel": "squared prediction error",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":state_space_model",
+      "prefLabel": "state space model",
+      "selected_candidates": [
+        {
+          "qid": "Q108251548",
+          "uri": "https://www.wikidata.org/entity/Q108251548",
+          "label": "State space models: Univariate representation of a multivariate model, partial interpolation and periodic convergence",
+          "description": "doctoral thesis by Miltiadis C Mavrakakis",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q97571595",
+          "uri": "https://www.wikidata.org/entity/Q97571595",
+          "label": "State space modeling of groundwater fluctuations",
+          "description": "Doctoral Thesis from Delft University of Technology",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q108251548",
+          "uri": "https://www.wikidata.org/entity/Q108251548",
+          "label": "State space models: Univariate representation of a multivariate model, partial interpolation and periodic convergence",
+          "description": "doctoral thesis by Miltiadis C Mavrakakis",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q97571595",
+          "uri": "https://www.wikidata.org/entity/Q97571595",
+          "label": "State space modeling of groundwater fluctuations",
+          "description": "Doctoral Thesis from Delft University of Technology",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": true,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":ant_colony_optimization",
+      "prefLabel": "ant colony optimization",
+      "selected_candidates": [
+        {
+          "qid": "Q131746634",
+          "uri": "https://www.wikidata.org/entity/Q131746634",
+          "label": "Ant Colony Optimization",
+          "description": "",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q460851",
+          "uri": "https://www.wikidata.org/entity/Q460851",
+          "label": "ant colony optimization algorithms",
+          "description": "probabilistic techniques for solving computational problems that can be reduced to finding good paths through graphs",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q126367026",
+          "uri": "https://www.wikidata.org/entity/Q126367026",
+          "label": "Ant Colony Optimization Approach for Stacking Configurations",
+          "description": "dissertation submitted to Lingnan University",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q84934730",
+          "uri": "https://www.wikidata.org/entity/Q84934730",
+          "label": "Ant Colony Optimization for Control",
+          "description": "doctoral thesis",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q131746634",
+          "uri": "https://www.wikidata.org/entity/Q131746634",
+          "label": "Ant Colony Optimization",
+          "description": "",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q460851",
+          "uri": "https://www.wikidata.org/entity/Q460851",
+          "label": "ant colony optimization algorithms",
+          "description": "probabilistic techniques for solving computational problems that can be reduced to finding good paths through graphs",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q126367026",
+          "uri": "https://www.wikidata.org/entity/Q126367026",
+          "label": "Ant Colony Optimization Approach for Stacking Configurations",
+          "description": "dissertation submitted to Lingnan University",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q84934730",
+          "uri": "https://www.wikidata.org/entity/Q84934730",
+          "label": "Ant Colony Optimization for Control",
+          "description": "doctoral thesis",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":twin_delayed_deep_deterministic_policy_gradient",
+      "prefLabel": "twin delayed DDPG",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":firefly_algorithm",
+      "prefLabel": "firefly algorithm",
+      "selected_candidates": [
+        {
+          "qid": "Q5451844",
+          "uri": "https://www.wikidata.org/entity/Q5451844",
+          "label": "Firefly algorithm",
+          "description": "in mathematical optimization, a metaheuristic proposed by Xin-She Yang",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q5451844",
+          "uri": "https://www.wikidata.org/entity/Q5451844",
+          "label": "Firefly algorithm",
+          "description": "in mathematical optimization, a metaheuristic proposed by Xin-She Yang",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":asynchronous_advantage_actor_critic",
+      "prefLabel": "A3C",
+      "selected_candidates": [
+        {
+          "qid": "Q93311766",
+          "uri": "https://www.wikidata.org/entity/Q93311766",
+          "label": "A3C",
+          "description": "cell line",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q131796104",
+          "uri": "https://www.wikidata.org/entity/Q131796104",
+          "label": "A3C",
+          "description": "",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q125712699",
+          "uri": "https://www.wikidata.org/entity/Q125712699",
+          "label": "A3C Festival & Conference- Music Video Competition",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q93311766",
+          "uri": "https://www.wikidata.org/entity/Q93311766",
+          "label": "A3C",
+          "description": "cell line",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q131796104",
+          "uri": "https://www.wikidata.org/entity/Q131796104",
+          "label": "A3C",
+          "description": "",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q125712699",
+          "uri": "https://www.wikidata.org/entity/Q125712699",
+          "label": "A3C Festival & Conference- Music Video Competition",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q18038804",
+          "uri": "https://www.wikidata.org/entity/Q18038804",
+          "label": "APOBEC3C",
+          "description": "protein-coding gene in the species Homo sapiens",
+          "matching_score": 0.3273,
+          "label_similarity": 0.5455,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q59503235",
+          "uri": "https://www.wikidata.org/entity/Q59503235",
+          "label": "Atrescine",
+          "description": "",
+          "matching_score": 0.2,
+          "label_similarity": 0.3333,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":granger_causality",
+      "prefLabel": "Granger causality",
+      "selected_candidates": [
+        {
+          "qid": "Q2630107",
+          "uri": "https://www.wikidata.org/entity/Q2630107",
+          "label": "Granger causality",
+          "description": "statistical hypothesis test for forecasting",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q2630107",
+          "uri": "https://www.wikidata.org/entity/Q2630107",
+          "label": "Granger causality",
+          "description": "statistical hypothesis test for forecasting",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":harmony_search",
+      "prefLabel": "harmony search",
+      "selected_candidates": [
+        {
+          "qid": "Q5659649",
+          "uri": "https://www.wikidata.org/entity/Q5659649",
+          "label": "Harmony search",
+          "description": "evolutionary algorithm used in optimization problems",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q5659649",
+          "uri": "https://www.wikidata.org/entity/Q5659649",
+          "label": "Harmony search",
+          "description": "evolutionary algorithm used in optimization problems",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q106244524",
+          "uri": "https://www.wikidata.org/entity/Q106244524",
+          "label": "Harmony Search Algorithm - 2nd International Conference on Harmony Search Algorithm, ICHSA 2015, Seoul, South Korea, 19-21 August 2015",
+          "description": "academic conference",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":uniform_manifold_approximation_and_projection",
+      "prefLabel": "UMAP",
+      "selected_candidates": [
+        {
+          "qid": "Q12523195",
+          "uri": "https://www.wikidata.org/entity/Q12523195",
+          "label": "Umap",
+          "description": "village in Boven Digoel Regency, South Papua, Indonesia",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q28502462",
+          "uri": "https://www.wikidata.org/entity/Q28502462",
+          "label": "uMap",
+          "description": "tool for creating custom maps and publishing them online, using background layers based on OpenStreetMap data, allowing to render and modify custom user data from various sources and formats",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q28919625",
+          "uri": "https://www.wikidata.org/entity/Q28919625",
+          "label": "Umapad",
+          "description": "barangay of the Philippines in the city of Mandaue",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q107300432",
+          "uri": "https://www.wikidata.org/entity/Q107300432",
+          "label": "Umapathy Kamineni",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q12523195",
+          "uri": "https://www.wikidata.org/entity/Q12523195",
+          "label": "Umap",
+          "description": "village in Boven Digoel Regency, South Papua, Indonesia",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q28502462",
+          "uri": "https://www.wikidata.org/entity/Q28502462",
+          "label": "uMap",
+          "description": "tool for creating custom maps and publishing them online, using background layers based on OpenStreetMap data, allowing to render and modify custom user data from various sources and formats",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q28919625",
+          "uri": "https://www.wikidata.org/entity/Q28919625",
+          "label": "Umapad",
+          "description": "barangay of the Philippines in the city of Mandaue",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q107300432",
+          "uri": "https://www.wikidata.org/entity/Q107300432",
+          "label": "Umapathy Kamineni",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q56239609",
+          "uri": "https://www.wikidata.org/entity/Q56239609",
+          "label": "Uniform Manifold Approximation and Projection",
+          "description": "technique for dimensionality reduction",
+          "matching_score": 0.498,
+          "label_similarity": 0.1633,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":robust_regression",
+      "prefLabel": "robust regression",
+      "selected_candidates": [
+        {
+          "qid": "Q1847839",
+          "uri": "https://www.wikidata.org/entity/Q1847839",
+          "label": "Robust regression",
+          "description": "Specialized form of regression analysis, in statistics",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q1847839",
+          "uri": "https://www.wikidata.org/entity/Q1847839",
+          "label": "Robust regression",
+          "description": "Specialized form of regression analysis, in statistics",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q57486253",
+          "uri": "https://www.wikidata.org/entity/Q57486253",
+          "label": "Robust Regression and Outlier Detection",
+          "description": "Book; Rousseeuw and Leroy, 1987",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q127212763",
+          "uri": "https://www.wikidata.org/entity/Q127212763",
+          "label": "Robust regression and outlier detection, by P.J. Rousseeuw and A.M. Leroy",
+          "description": "Book review",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":vector_autoregression",
+      "prefLabel": "VAR",
+      "selected_candidates": [
+        {
+          "qid": "Q12789",
+          "uri": "https://www.wikidata.org/entity/Q12789",
+          "label": "Var",
+          "description": "department in Provence-Alpes-Côte d'Azur, France",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q6243",
+          "uri": "https://www.wikidata.org/entity/Q6243",
+          "label": "variable star",
+          "description": "star whose brightness as seen from Earth fluctuates",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q1423410",
+          "uri": "https://www.wikidata.org/entity/Q1423410",
+          "label": "Varna Airport",
+          "description": "commercial airport in Bulgaria",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q767728",
+          "uri": "https://www.wikidata.org/entity/Q767728",
+          "label": "variety",
+          "description": "taxonomic rank",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q6285",
+          "uri": "https://www.wikidata.org/entity/Q6285",
+          "label": "Varese",
+          "description": "Italian comune",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q12789",
+          "uri": "https://www.wikidata.org/entity/Q12789",
+          "label": "Var",
+          "description": "department in Provence-Alpes-Côte d'Azur, France",
+          "matching_score": 0.6,
+          "label_similarity": 1.0,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q6243",
+          "uri": "https://www.wikidata.org/entity/Q6243",
+          "label": "variable star",
+          "description": "star whose brightness as seen from Earth fluctuates",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q1423410",
+          "uri": "https://www.wikidata.org/entity/Q1423410",
+          "label": "Varna Airport",
+          "description": "commercial airport in Bulgaria",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q767728",
+          "uri": "https://www.wikidata.org/entity/Q767728",
+          "label": "variety",
+          "description": "taxonomic rank",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q6285",
+          "uri": "https://www.wikidata.org/entity/Q6285",
+          "label": "Varese",
+          "description": "Italian comune",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":holt_winters",
+      "prefLabel": "Holt-Winters",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":dowhy",
+      "prefLabel": "DoWhy",
+      "selected_candidates": [
+        {
+          "qid": "Q16698027",
+          "uri": "https://www.wikidata.org/entity/Q16698027",
+          "label": "Dovhyi",
+          "description": "river in Ukraine",
+          "matching_score": 0.4364,
+          "label_similarity": 0.7273,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q28707863",
+          "uri": "https://www.wikidata.org/entity/Q28707863",
+          "label": "Dovhyi",
+          "description": "botanical reserve in Cherkasy Oblast, Ukraine",
+          "matching_score": 0.4364,
+          "label_similarity": 0.7273,
+          "description_relevance": 0.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q16698027",
+          "uri": "https://www.wikidata.org/entity/Q16698027",
+          "label": "Dovhyi",
+          "description": "river in Ukraine",
+          "matching_score": 0.4364,
+          "label_similarity": 0.7273,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q28707863",
+          "uri": "https://www.wikidata.org/entity/Q28707863",
+          "label": "Dovhyi",
+          "description": "botanical reserve in Cherkasy Oblast, Ukraine",
+          "matching_score": 0.4364,
+          "label_similarity": 0.7273,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q12101643",
+          "uri": "https://www.wikidata.org/entity/Q12101643",
+          "label": "Dovhyntseve",
+          "description": "a historic district in Kryvyi Rih, one of the oldest in the city.",
+          "matching_score": 0.3,
+          "label_similarity": 0.5,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q4164517",
+          "uri": "https://www.wikidata.org/entity/Q4164517",
+          "label": "Dovhyntseve Raion",
+          "description": "subdivision of Kryvyi Rih, Ukraine",
+          "matching_score": 0.2182,
+          "label_similarity": 0.3636,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q7070346",
+          "uri": "https://www.wikidata.org/entity/Q7070346",
+          "label": "Chubei",
+          "description": "wife of Mongke Khan",
+          "matching_score": 0.1091,
+          "label_similarity": 0.1818,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": true,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":bagging",
+      "prefLabel": "bagging",
+      "selected_candidates": [
+        {
+          "qid": "Q799897",
+          "uri": "https://www.wikidata.org/entity/Q799897",
+          "label": "bootstrap aggregating",
+          "description": "ensemble method within machine learning",
+          "matching_score": 0.7,
+          "label_similarity": 0.5,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q799897",
+          "uri": "https://www.wikidata.org/entity/Q799897",
+          "label": "bootstrap aggregating",
+          "description": "ensemble method within machine learning",
+          "matching_score": 0.7,
+          "label_similarity": 0.5,
+          "description_relevance": 1.0
+        },
+        {
+          "qid": "Q4841586",
+          "uri": "https://www.wikidata.org/entity/Q4841586",
+          "label": "Bagging hook",
+          "description": "",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q122947816",
+          "uri": "https://www.wikidata.org/entity/Q122947816",
+          "label": "Bagging apparatus and method of bagging",
+          "description": "US patent 11214023",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q112699058",
+          "uri": "https://www.wikidata.org/entity/Q112699058",
+          "label": "Baggin' the Dragon",
+          "description": "1966 Honey Halfwitch short film by Howard Post",
+          "matching_score": 0.35,
+          "label_similarity": 0.5833,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":graphsage",
+      "prefLabel": "GraphSAGE",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":minimum_covariance_determinant",
+      "prefLabel": "minimum covariance determinant",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":deep_ar",
+      "prefLabel": "DeepAR",
+      "selected_candidates": [
+        {
+          "qid": "Q102337946",
+          "uri": "https://www.wikidata.org/entity/Q102337946",
+          "label": "Deeparnab Chakrabarty",
+          "description": "Ph.D. Georgia Institute of Technology 2008",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q20741730",
+          "uri": "https://www.wikidata.org/entity/Q20741730",
+          "label": "Deeparture",
+          "description": "installation by Mircea Cantor, Museum of Modern Art",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q97104295",
+          "uri": "https://www.wikidata.org/entity/Q97104295",
+          "label": "DeepArc",
+          "description": "software for transforming relational database content into XML for archiving",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q28130429",
+          "uri": "https://www.wikidata.org/entity/Q28130429",
+          "label": "DeepArt",
+          "description": "Art creation website",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q104864893",
+          "uri": "https://www.wikidata.org/entity/Q104864893",
+          "label": "Deeparadhana",
+          "description": "Indian soap opera",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q102337946",
+          "uri": "https://www.wikidata.org/entity/Q102337946",
+          "label": "Deeparnab Chakrabarty",
+          "description": "Ph.D. Georgia Institute of Technology 2008",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q20741730",
+          "uri": "https://www.wikidata.org/entity/Q20741730",
+          "label": "Deeparture",
+          "description": "installation by Mircea Cantor, Museum of Modern Art",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q97104295",
+          "uri": "https://www.wikidata.org/entity/Q97104295",
+          "label": "DeepArc",
+          "description": "software for transforming relational database content into XML for archiving",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q28130429",
+          "uri": "https://www.wikidata.org/entity/Q28130429",
+          "label": "DeepArt",
+          "description": "Art creation website",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        },
+        {
+          "qid": "Q104864893",
+          "uri": "https://www.wikidata.org/entity/Q104864893",
+          "label": "Deeparadhana",
+          "description": "Indian soap opera",
+          "matching_score": 0.54,
+          "label_similarity": 0.9,
+          "description_relevance": 0.0
+        }
+      ],
+      "low_confidence": true,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":causal_impact",
+      "prefLabel": "CausalImpact",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":evolutionary_strategy",
+      "prefLabel": "evolutionary strategy",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":covariance_matrix_adaptation_evolution_strategy",
+      "prefLabel": "CMA-ES",
+      "selected_candidates": [
+        {
+          "qid": "Q505588",
+          "uri": "https://www.wikidata.org/entity/Q505588",
+          "label": "CMA-ES",
+          "description": "algorithm",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "all_candidates": [
+        {
+          "qid": "Q505588",
+          "uri": "https://www.wikidata.org/entity/Q505588",
+          "label": "CMA-ES",
+          "description": "algorithm",
+          "matching_score": 1.0,
+          "label_similarity": 1.0,
+          "description_relevance": 1.0
+        }
+      ],
+      "low_confidence": false,
+      "unmatched": false,
+      "error": null
+    },
+    {
+      "local_uri": ":elliptic_envelope",
+      "prefLabel": "elliptic envelope",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":gaussian_mixture_model_clustering",
+      "prefLabel": "gaussian mixture model clustering",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    },
+    {
+      "local_uri": ":causal_forest",
+      "prefLabel": "causal forest",
+      "selected_candidates": [],
+      "all_candidates": [],
+      "low_confidence": true,
+      "unmatched": true,
+      "error": null
+    }
+  ]
+}
