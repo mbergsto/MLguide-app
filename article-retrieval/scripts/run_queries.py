@@ -62,6 +62,10 @@ def fetch_full_for_eid(eid: str, retries: int):
     return None
 
 
+def normalize_text(value: str | None) -> str:
+    return (value or "").strip()
+
+
 def main():
     script_dir = Path(__file__).resolve().parent
     queries_path = script_dir / "queries.yaml"
@@ -98,10 +102,14 @@ def main():
             skipped_missing_data_count = 0
 
             with PostgresDBService() as db_service:
+                existing_dois = db_service.existing_article_dois(
+                    [getattr(doc, "doi", None) for doc in results]
+                )
+
                 for i, doc in enumerate(tqdm(results, desc=f"{qid}")):
                     # Collect minimal metadata
                     eid = getattr(doc, "eid", None)
-                    doi = getattr(doc, "doi", None)
+                    doi = normalize_text(getattr(doc, "doi", None))
                     title = getattr(doc, "title", None)
 
                     d = {
@@ -111,6 +119,22 @@ def main():
                         "query_id": qid,
                         "retrieved_at": run_ts,
                     }
+
+                    if not doi:
+                        skipped_missing_data_count += 1
+                        print(
+                            f"[SKIP-MISSING] {qid} DOI={d.get('doi')} | "
+                            f"title={d.get('title')}"
+                        )
+                        continue
+
+                    if doi in existing_dois:
+                        existing_count += 1
+                        print(
+                            f"[EXISTS] {qid} DOI={doi} | "
+                            f"title={d.get('title')}"
+                        )
+                        continue
 
                     full_doc = None
                     if eid:
@@ -127,49 +151,39 @@ def main():
                         print(f"Quota check ({i} docs): {full_doc.get_key_remaining_quota()} retrievals left")
                         print(f"[{qid}] SEARCH quota resets at: {s.get_key_reset_time()}")
 
-                    norm_doi = (d.get("doi") or "").strip()
-                    norm_abstract = (d.get("abstract") or "").strip()
+                    norm_abstract = normalize_text(d.get("abstract"))
 
-                    if not norm_doi or not norm_abstract:
+                    if not norm_abstract:
                         skipped_missing_data_count += 1
                         print(
-                            f"[SKIP-MISSING] {qid} DOI={d.get('doi')} | "
-                            f"title={d.get('title')}"
-                        )
-                        continue
-
-                    exists = db_service.article_exists(norm_doi)
-
-                    if exists:
-                        existing_count += 1
-                        print(
-                            f"[EXISTS] {qid} DOI={norm_doi} | "
+                            f"[SKIP-MISSING] {qid} DOI={doi} | "
                             f"title={d.get('title')}"
                         )
                         continue
 
                     if DRY_RUN:
                         print(
-                            f"[DRY-RUN] Would insert DOI={norm_doi} | "
+                            f"[DRY-RUN] Would insert DOI={doi} | "
                             f"title={d.get('title')}"
                         )
                         inserted = True
                     else:
                         inserted = db_service.insert_article_if_new(
-                            doi=norm_doi,
+                            doi=doi,
                             abstract_text=norm_abstract,
                         )
 
                     if inserted:
                         new_records.append(d)
                         new_count += 1
+                        existing_dois.add(doi)
                         if DRY_RUN:
-                            print(f"[NEW-DRY-RUN] {qid} DOI={norm_doi} | title={d.get('title')}")
+                            print(f"[NEW-DRY-RUN] {qid} DOI={doi} | title={d.get('title')}")
                         else:
-                            print(f"[NEW] {qid} DOI={norm_doi} | title={d.get('title')}")
+                            print(f"[NEW] {qid} DOI={doi} | title={d.get('title')}")
                     else:
                         print(
-                            f"[SKIP-INSERT] {qid} DOI={norm_doi} | "
+                            f"[SKIP-INSERT] {qid} DOI={doi} | "
                             f"title={d.get('title')}"
                         )
 
