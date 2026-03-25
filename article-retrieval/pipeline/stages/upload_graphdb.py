@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import csv
 
-from db_services.graphd_service import GraphDBService, normalize_text
+from db_services.graphd_service import GraphDBConnectionError, GraphDBService, normalize_text
 from pipeline.models import BatchPaths, PipelineConfig, StageSummary
 
 
@@ -68,7 +68,21 @@ def run(config: PipelineConfig, paths: BatchPaths) -> StageSummary:
                 },
             )
 
-        response = db_service.upload_turtle(ttl)
+        try:
+            response = db_service.upload_turtle(ttl)
+        except GraphDBConnectionError as exc:
+            if not config.graphdb_optional:
+                raise
+            return StageSummary(
+                name="upload_graphdb",
+                message=f"prepared={len(merged_rows)}, upload_skipped=True, reason={exc}",
+                data={
+                    "prepared": len(merged_rows),
+                    "upload_skipped": True,
+                    "reason": str(exc),
+                },
+            )
+
         return StageSummary(
             name="upload_graphdb",
             message=f"prepared={len(merged_rows)}, status={response.status_code}",

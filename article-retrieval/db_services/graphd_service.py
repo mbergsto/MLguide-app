@@ -5,6 +5,7 @@ import os
 import re
 from pathlib import Path
 from typing import Iterable
+from urllib.parse import urlparse
 
 import requests
 
@@ -84,9 +85,24 @@ def load_graphdb_update_url() -> str:
     return f"{base_url}/repositories/{repo_id}/statements"
 
 
+def load_graphdb_timeout_seconds() -> float:
+    raw_value = normalize_text(os.getenv("GRAPHDB_TIMEOUT_SECONDS"))
+    if not raw_value:
+        return 120.0
+    try:
+        return float(raw_value)
+    except ValueError:
+        return 120.0
+
+
+class GraphDBConnectionError(RuntimeError):
+    pass
+
+
 class GraphDBService:
     def __init__(self, graphdb_update_url: str | None = None) -> None:
-        self._graphdb_update_url = graphdb_update_url or load_graphdb_update_url()
+        self._graphdb_update_url = graphdb_update_url
+        self._timeout_seconds = load_graphdb_timeout_seconds()
         self._session: requests.Session | None = None
 
     def __enter__(self) -> "GraphDBService":
@@ -152,10 +168,31 @@ class GraphDBService:
         if self._session is None:
             raise RuntimeError("GraphDBService must be used as a context manager")
 
-        response = self._session.post(
-            self._graphdb_update_url,
-            data=ttl.encode("utf-8"),
-            headers={"Content-Type": "text/turtle"},
-        )
-        response.raise_for_status()
-        return response
+        update_url = self._graphdb_update_url or load_graphdb_update_url()
+
+        try:
+            response = self._session.post(
+                update_url,
+                data=ttl.encode("utf-8"),
+                headers={"Content-Type": "text/turtle"},
+                timeout=self._timeout_seconds,
+            )
+            response.raise_for_status()
+            return response
+        except requests.RequestException as exc:
+            parsed = urlparse(update_url)
+            host = parsed.hostname or "<unknown>"
+            hint = ""
+            if isinstance(exc, requests.ReadTimeout):
+                hint = (
+                    f" GraphDB did not finish ingesting the Turtle payload before the "
+                    f"{self._timeout_seconds:g}s timeout. Increase GRAPHDB_TIMEOUT_SECONDS "
+                    f"or retry with --graphdb-optional if you want the pipeline to continue."
+                )
+            elif host == "graphdb":
+                hint = " The hostname 'graphdb' only works from the Docker network. Use http://127.0.0.1:7200 when running on the host."
+            elif host in {"127.0.0.1", "localhost"}:
+                hint = " The hostname points to the local host. If this code runs inside a container, use http://graphdb:7200 instead."
+            raise GraphDBConnectionError(
+                f"Failed to upload Turtle to GraphDB at {update_url}.{hint}"
+            ) from exc

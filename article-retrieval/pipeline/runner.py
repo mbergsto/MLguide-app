@@ -26,12 +26,26 @@ def parse_args() -> argparse.Namespace:
         "--batch-dir",
         help="Optional batch directory. Defaults to article-retrieval/abstracts/<timestamp>.",
     )
+    parser.add_argument(
+        "--env-file",
+        help="Path to the env file to load. Defaults to <repo>/.env.",
+    )
+    parser.add_argument(
+        "--skip-graphdb",
+        action="store_true",
+        help="Skip the GraphDB upload stage.",
+    )
+    parser.add_argument(
+        "--graphdb-optional",
+        action="store_true",
+        help="Continue even if GraphDB upload fails.",
+    )
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
-    env_path = PROJECT_ROOT / ".env"
+    env_path = Path(args.env_file).resolve() if args.env_file else PROJECT_ROOT / ".env"
     load_dotenv(env_path)
 
     from pipeline.stages import (
@@ -48,6 +62,8 @@ def main() -> None:
         project_root=PROJECT_ROOT,
         env_path=env_path,
         dry_run=bool(args.dry_run),
+        skip_graphdb=bool(args.skip_graphdb),
+        graphdb_optional=bool(args.graphdb_optional),
         batch_dir=batch_dir,
     )
     paths = BatchPaths.for_batch_dir(batch_dir)
@@ -57,11 +73,14 @@ def main() -> None:
         extract_methods.run,
         classify_paradigm.run,
         upload_postgres.run,
-        upload_graphdb.run,
     ]
+    if not config.skip_graphdb:
+        stages.append(upload_graphdb.run)
 
     print(f"Batch directory: {paths.batch_dir}")
+    print(f"Env file: {config.env_path}")
     print(f"Dry run: {config.dry_run}")
+    print(f"Skip GraphDB: {config.skip_graphdb}")
 
     stage_summaries = []
     for stage in stages:
