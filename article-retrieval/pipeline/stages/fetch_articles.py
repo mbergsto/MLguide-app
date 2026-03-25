@@ -12,8 +12,6 @@ from pybliometrics.scopus import AbstractRetrieval, ScopusSearch
 from db_services.postgres_db_service import PostgresDBService
 from pipeline.models import BatchPaths, PipelineConfig, StageSummary
 
-MAX_SCANNED_RESULTS = 44500
-
 
 def load_queries(queries_path: Path) -> list[dict]:
     with queries_path.open("r", encoding="utf-8") as f:
@@ -72,9 +70,6 @@ def run(config: PipelineConfig, paths: BatchPaths) -> StageSummary:
 
     with PostgresDBService() as db_service:
         for query in queries:
-            if scanned_results >= MAX_SCANNED_RESULTS:
-                break
-
             query_id = str(query.get("id", "")).strip()
             query_text = str(query.get("query", "")).strip()
             if not query_id or not query_text:
@@ -84,9 +79,6 @@ def run(config: PipelineConfig, paths: BatchPaths) -> StageSummary:
             query_results = search.results or []
             print(f"[fetch_articles] query={query_id} results={len(query_results)}")
             for doc in query_results:
-                if scanned_results >= MAX_SCANNED_RESULTS:
-                    break
-
                 scanned_results += 1
 
                 if scanned_results % progress_interval == 0:
