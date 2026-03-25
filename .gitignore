@@ -41,3 +41,6 @@ article-retrieval/abstracts/
 query-run-output/
 
 ml_type_model/
+
+.venv-deploy/
+.venv-deploy/

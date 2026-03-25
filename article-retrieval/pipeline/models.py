@@ -11,6 +11,8 @@ class PipelineConfig:
     project_root: Path
     env_path: Path
     dry_run: bool
+    skip_graphdb: bool
+    graphdb_optional: bool
     batch_dir: Path
 
 

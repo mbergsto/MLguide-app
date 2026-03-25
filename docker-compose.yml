@@ -4,6 +4,8 @@ services:
     container_name: graphdb
     volumes:
       - graphdb-data:/opt/graphdb/home
+    ports:
+      - "127.0.0.1:7200:7200"
     restart: unless-stopped
 
   db:
