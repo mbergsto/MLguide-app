@@ -88,11 +88,11 @@ def load_graphdb_update_url() -> str:
 def load_graphdb_timeout_seconds() -> float:
     raw_value = normalize_text(os.getenv("GRAPHDB_TIMEOUT_SECONDS"))
     if not raw_value:
-        return 10.0
+        return 120.0
     try:
         return float(raw_value)
     except ValueError:
-        return 10.0
+        return 120.0
 
 
 class GraphDBConnectionError(RuntimeError):
@@ -183,7 +183,13 @@ class GraphDBService:
             parsed = urlparse(update_url)
             host = parsed.hostname or "<unknown>"
             hint = ""
-            if host == "graphdb":
+            if isinstance(exc, requests.ReadTimeout):
+                hint = (
+                    f" GraphDB did not finish ingesting the Turtle payload before the "
+                    f"{self._timeout_seconds:g}s timeout. Increase GRAPHDB_TIMEOUT_SECONDS "
+                    f"or retry with --graphdb-optional if you want the pipeline to continue."
+                )
+            elif host == "graphdb":
                 hint = " The hostname 'graphdb' only works from the Docker network. Use http://127.0.0.1:7200 when running on the host."
             elif host in {"127.0.0.1", "localhost"}:
                 hint = " The hostname points to the local host. If this code runs inside a container, use http://graphdb:7200 instead."
