@@ -29,3 +29,18 @@ sequenceDiagram
     C-->>B: Render notebook in Colab
 
 ```
+
+- **Method Details UI**
+  The interface that displays the selected method and prepares the generated notebook.
+- **Template Resolver**
+  Selects the notebook template that best matches the chosen method and task family.
+- **Notebook Builder Service**
+  Converts rendered notebook source code into notebook JSON format.
+- **GitHub Notebook Client**
+  Uploads the generated notebook to GitHub and returns a Colab-compatible URL.
+- **GitHub API**
+  Stores the uploaded notebook file in the configured repository.
+- **Browser**
+  Opens the generated Colab link in a new tab.
+- **Google Colab**
+  Loads and renders the notebook from the GitHub repository.
