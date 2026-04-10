@@ -40,7 +40,8 @@ article-retrieval/abstracts/
 # Query run output
 query-run-output/
 
+# Models
 ml_type_model/
 
-.venv-deploy/
+# Deployment virtual environment
 .venv-deploy/
