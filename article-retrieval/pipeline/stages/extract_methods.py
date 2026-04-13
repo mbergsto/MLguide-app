@@ -54,7 +54,18 @@ def extract_methods(text: str, term_dict: dict[str, list[str]]) -> list[str]:
                 found.append(method)
                 break
 
-    return list(dict.fromkeys(found))
+    return suppress_generic_neural_network(list(dict.fromkeys(found)))
+
+
+def suppress_generic_neural_network(methods: list[str]) -> list[str]:
+    has_specific_neural_network = any(
+        "neural network" in method.casefold() and method.casefold() != "neural network"
+        for method in methods
+    )
+    if not has_specific_neural_network:
+        return methods
+
+    return [method for method in methods if method.casefold() != "neural network"]
 
 
 def run(config: PipelineConfig, paths: BatchPaths) -> StageSummary:
