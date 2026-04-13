@@ -11,6 +11,8 @@ from pydantic import BaseModel
 from domain.models import (
     ActivityEvent,
     ActivityEventCreate,
+    MethodFeedback,
+    MethodFeedbackCreate,
     ArticleItem,
     Option,
     RecommendationDetailsResponse,
@@ -206,6 +208,22 @@ class ApiClient:
             data = self._._post("/events", request_payload)
             return ActivityEvent.model_validate(data)
 
+    class Feedback:
+        # Wrapper for /feedback endpoints
+        def __init__(self, outer: "ApiClient"):
+            self._ = outer
+
+        def create_method_feedback(
+            self,
+            payload: MethodFeedbackCreate | dict[str, Any],
+        ) -> MethodFeedback:
+            if isinstance(payload, MethodFeedbackCreate):
+                request_payload = payload.model_dump(exclude_none=True)
+            else:
+                request_payload = payload
+            data = self._._post("/feedback/methods", request_payload)
+            return MethodFeedback.model_validate(data)
+
     @property
     def meta(self) -> "ApiClient.Meta":
         # Access meta API
@@ -225,3 +243,8 @@ class ApiClient:
     def events(self) -> "ApiClient.Events":
         # Access events API
         return ApiClient.Events(self)
+
+    @property
+    def feedback(self) -> "ApiClient.Feedback":
+        # Access feedback API
+        return ApiClient.Feedback(self)

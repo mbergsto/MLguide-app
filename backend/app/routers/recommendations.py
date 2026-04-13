@@ -19,6 +19,7 @@ from app.services.article_ranking_service import (
     apply_similarity_pre_ranking,
     get_cached_cross_encoder_rerank,
 )
+from app.services.feedback_service import apply_feedback_boost, get_smoothed_feedback_score_map
 from app.services.sparql_results import bindings_to_rows
 
 import uuid
@@ -26,6 +27,20 @@ import logging
 logger = logging.getLogger("uvicorn.error") 
 
 router = APIRouter()
+
+
+def _apply_method_feedback_boost(rows: list[dict]) -> list[dict]:
+    try:
+        approach_iris = [
+            str(row.get("approach") or "").strip()
+            for row in rows
+            if row.get("approach")
+        ]
+        feedback_scores = get_smoothed_feedback_score_map(approach_iris)
+        return apply_feedback_boost(rows, feedback_scores)
+    except Exception as exc:
+        logger.warning("Failed feedback ranking boost in /recommendations: %s", exc)
+        return rows
 
 
 @router.post("")
@@ -36,7 +51,7 @@ def recommend(req: RecommendationRequest, db: GraphDBClient = Depends(get_graphd
             db.select(build_recommendation_query(req, include_limit=not bool(text)))
         )
         if not text:
-            return recommendation_rows
+            return _apply_method_feedback_boost(recommendation_rows)
 
         try:
             raw_similarity_rows = db.select(build_similarity_articles_methods_query(req))
@@ -47,10 +62,11 @@ def recommend(req: RecommendationRequest, db: GraphDBClient = Depends(get_graphd
                 signals.get("approach_score_map", {}),
                 signals.get("approach_count_map", {}),
             )
-            return pre_ranked_rows[: req.max_results]
+            feedback_ranked_rows = _apply_method_feedback_boost(pre_ranked_rows)
+            return feedback_ranked_rows[: req.max_results]
         except Exception as exc:
             logger.warning("Failed similarity pre-ranking in /recommendations: %s", exc)
-            return recommendation_rows[: req.max_results]
+            return _apply_method_feedback_boost(recommendation_rows)[: req.max_results]
     except requests.HTTPError as e:
         raise HTTPException(status_code=502, detail=f"GraphDB error: {e.response.text}")
     except Exception as e:

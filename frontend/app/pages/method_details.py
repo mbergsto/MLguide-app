@@ -10,8 +10,8 @@ from jinja2 import Environment, FileSystemLoader, TemplateNotFound
 
 from integrations.api import ApiConfig, ApiError
 from config.config import settings
-from domain.models import ArticleItem, RecommendationDetailsResponse, RecommendationRequest
-from services import analytics_service, recommendations_service
+from domain.models import ArticleItem, MethodFeedbackCreate, RecommendationDetailsResponse, RecommendationRequest
+from services import analytics_service, feedback_service, recommendations_service
 from services.notebook_builder_service import build_notebook_json
 from services.template_registry import resolve_template
 from ui import method_details_ui as ui
@@ -30,6 +30,7 @@ TEMPLATE_ROOT = Path(__file__).resolve().parents[2] / "templates" / "notebooks"
 METHOD_CATALOG_PATH = Path(__file__).resolve().parents[2] / "templates" / "methods.txt"
 ARTICLE_SEARCH_KEY = "details_article_search"
 ARTICLE_SEARCH_CLEAR_KEY = "details_article_search_clear"
+FEEDBACK_SUBMITTED_TOAST_KEY = "method_feedback_submitted_toast"
 
 
 def _open_in_new_tab(url: str) -> None:
@@ -70,6 +71,11 @@ def _load_meta_label_lookup(cfg: ApiConfig) -> dict[str, dict[str, str]]:
         "dataset_type": {o.iri: o.label for o in dataset_types},
         "performance": {o.iri: o.label for o in performance},
     }
+
+
+@st.cache_data(ttl=settings.meta_cache_ttl_seconds, show_spinner=False)
+def _load_feedback_context_options(cfg: ApiConfig):
+    return recommendations_service.fetch_meta_options(cfg)
 
 
 def _label_or_raw(lookup: dict[str, str], iri: str | None) -> str:
@@ -133,8 +139,6 @@ rows = st.session_state.get("last_rows", [])
 selected_row = find_selected_row(rows, approach_iri)
 method_label = get_method_label(selected_row)
 method_title = method_label or "Selected method"
-
-ui.render_page_title(method_title)
 
 request_context_items: list[tuple[str, str]] = []
 selected_task_family: str | None = None
@@ -219,6 +223,59 @@ def _render_articles_panel() -> None:
     ranked_articles = st.session_state.get(cache_key, [])
     filtered_articles = _filter_articles(ranked_articles, article_query)
     ui.render_supporting_articles(filtered_articles)
+
+
+def _current_user_id() -> int | None:
+    user = st.session_state.get(sidebar_auth_ui.AUTH_USER_KEY)
+    if not isinstance(user, dict):
+        return None
+    user_id = user.get("id")
+    return user_id if isinstance(user_id, int) else None
+
+
+def _render_feedback_panel() -> None:
+    try:
+        areas, tasks, dataset_types, _performance = _load_feedback_context_options(cfg)
+    except Exception:
+        areas, tasks, dataset_types = [], [], []
+
+    submitted_feedback = ui.render_method_feedback_form(
+        request_payload=payload,
+        approach_iri=approach_iri,
+        areas=areas,
+        tasks=tasks,
+        dataset_types=dataset_types,
+    )
+    if submitted_feedback is None:
+        return
+
+    feedback_payload = MethodFeedbackCreate.model_validate(
+        submitted_feedback
+        | {
+            "session_id": analytics_service.get_or_create_session_id(),
+            "user_id": _current_user_id(),
+        }
+    )
+
+    try:
+        feedback_service.submit_method_feedback(cfg, feedback_payload)
+        analytics_service.track_event(
+            cfg,
+            event_type="feedback",
+            event_name="method_rating",
+        )
+        st.session_state[FEEDBACK_SUBMITTED_TOAST_KEY] = True
+        st.rerun()
+    except ApiError as e:
+        ui.render_api_error(e)
+    except Exception as e:
+        st.error(f"Could not submit feedback: {e}")
+
+
+ui.render_page_title(method_title, render_feedback_form=_render_feedback_panel)
+
+if st.session_state.pop(FEEDBACK_SUBMITTED_TOAST_KEY, False):
+    st.toast("Thanks, your rating will help tune future recommendations.")
 
 
 if rendered_code is None or notebook_json is None:
