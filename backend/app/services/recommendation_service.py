@@ -3,6 +3,17 @@ from pydantic import BaseModel, Field
 
 from app.services.sparql_templates import PREFIXES
 
+SUPPRESS_GENERIC_NEURAL_NETWORK_FILTER = """
+      FILTER NOT EXISTS {
+        FILTER(LCASE(STR(?methodLabel)) = "neural network")
+        ?article mla:mentionsMethod ?specificMethod .
+        ?specificMethod rdfs:label ?specificMethodLabel .
+        FILTER(?specificMethod != ?method)
+        FILTER(CONTAINS(LCASE(STR(?specificMethodLabel)), "neural network"))
+        FILTER(LCASE(STR(?specificMethodLabel)) != "neural network")
+      }
+"""
+
 
 class RecommendationRequest(BaseModel):
     problem_text: Optional[str] = None
@@ -73,6 +84,7 @@ def build_recommendation_query(req: RecommendationRequest, include_limit: bool =
       {article_area_filter}
 
       OPTIONAL {{ ?method rdfs:label ?methodLabel }}
+      {SUPPRESS_GENERIC_NEURAL_NETWORK_FILTER}
 
       ?method skos:exactMatch ?approach .
       OPTIONAL {{ ?approach skos:prefLabel ?approachLabel }}
@@ -125,6 +137,8 @@ def build_details_articles_query(req: RecommendationDetailsRequest) -> str:
       {article_area_filter}
       
       ?method skos:exactMatch <{req.approach_iri}> .
+      OPTIONAL {{ ?method rdfs:label ?methodLabel }}
+      {SUPPRESS_GENERIC_NEURAL_NETWORK_FILTER}
 
       OPTIONAL {{ ?article dct:title ?label }}
     }}
@@ -202,6 +216,7 @@ def build_similarity_articles_methods_query(req: RecommendationRequest) -> str:
       ?method skos:exactMatch ?approach .
       OPTIONAL {{ ?article dct:title ?articleLabel }}
       OPTIONAL {{ ?method rdfs:label ?methodLabel }}
+      {SUPPRESS_GENERIC_NEURAL_NETWORK_FILTER}
       OPTIONAL {{ ?approach skos:prefLabel ?approachLabel }}
     }}
     """

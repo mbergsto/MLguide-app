@@ -19,23 +19,6 @@ logger = logging.getLogger("uvicorn.error")
 _cross_encoder_rerank_cache: dict[str, tuple[float, list[dict[str, Any]]]] = {}
 
 
-def _normalize_method_label(value: Any) -> str:
-    return str(value or "").strip().casefold()
-
-
-def _is_generic_neural_network_row(
-    row: dict[str, Any],
-    specific_neural_network_dois: set[str],
-) -> bool:
-    doi = str(row.get("doi") or "").strip()
-    method_label = _normalize_method_label(row.get("methodLabel"))
-    return (
-        bool(doi)
-        and doi in specific_neural_network_dois
-        and method_label == "neural network"
-    )
-
-
 @lru_cache(maxsize=1)
 def _get_embedding_model() -> SentenceTransformer:
     return SentenceTransformer(settings.embedding_model_name)
@@ -213,19 +196,10 @@ def compute_similarity_method_signals(
     approach_score_map: dict[str, float] = {}
     approach_labels: dict[str, str] = {}
     seen_approach_article_pairs: set[tuple[str, str]] = set()
-    specific_neural_network_dois = {
-        str(row.get("doi") or "").strip()
-        for row in article_method_rows
-        if str(row.get("doi") or "").strip() in top_dois
-        and "neural network" in _normalize_method_label(row.get("methodLabel"))
-        and _normalize_method_label(row.get("methodLabel")) != "neural network"
-    }
 
     for row in article_method_rows:
         doi = str(row.get("doi") or "").strip()
         if not doi or doi not in top_dois:
-            continue
-        if _is_generic_neural_network_row(row, specific_neural_network_dois):
             continue
 
         approach = str(row.get("approach") or "").strip()
