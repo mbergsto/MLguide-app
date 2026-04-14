@@ -8,28 +8,13 @@ from domain.models import ArticleItem
 from utils.utils import build_doi_url
 
 
-@st.dialog("Give rating")
-def _open_feedback_dialog(render_feedback_form: Callable[[], None]) -> None:
-    render_feedback_form()
-
-
-def render_page_title(
-    method_title: str,
-    render_feedback_form: Callable[[], None] | None = None,
-) -> None:
-    title_col, feedback_col = st.columns([5, 1], vertical_alignment="top")
-    with title_col:
-        st.title(method_title)
-    with feedback_col:
-        st.write("")
-        if render_feedback_form is not None:
-            if st.button("Give rating", width='stretch'):
-                _open_feedback_dialog(render_feedback_form)
+def render_page_title(method_title: str) -> None:
+    st.title(method_title)
 
 
 def render_notebook_preview(rendered_code: str) -> None:
-    st.subheader("Generated ML notebook")
-    with st.container(height=520, border=True):
+    # st.subheader("Generated ML notebook")
+    with st.container(height=420, border=True):
         st.code(rendered_code, language="python")
 
 
@@ -61,7 +46,6 @@ def render_template_actions(
 
 
 def render_context_panel(items: list[tuple[str, str]]) -> None:
-    st.subheader("")
     with st.container(border=True):
         if not items:
             st.write("-")
@@ -129,9 +113,8 @@ def render_method_feedback_form(
     request_payload: dict,
     approach_iri: str,
 ) -> dict | None:
-    st.caption("Rate how useful this method was for your problem.")
-
     with st.form(f"method_feedback_form_{approach_iri}"):
+        st.markdown("**Rate how useful this method was for your problem.**")
         rating = st.radio(
             "Rating",
             options=[1, 2, 3, 4, 5],
@@ -145,6 +128,7 @@ def render_method_feedback_form(
                 5: "5",
             }[value],
             key=f"method_feedback_rating_{approach_iri}",
+            label_visibility="collapsed",
         )
 
         feedback_payload = {

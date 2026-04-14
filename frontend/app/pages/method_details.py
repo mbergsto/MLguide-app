@@ -194,7 +194,7 @@ except ApiError as e:
     ui.render_api_error(e)
     st.stop()
 
-request_context_items.extend(_build_method_context_items(details))
+request_context_items = _build_method_context_items(details) + request_context_items
 
 def _render_articles_panel() -> None:
     ui.render_supporting_articles_header(method_label)
@@ -259,7 +259,7 @@ def _render_feedback_panel() -> None:
         st.error(f"Could not submit feedback: {e}")
 
 
-ui.render_page_title(method_title, render_feedback_form=_render_feedback_panel)
+ui.render_page_title(method_title)
 
 if st.session_state.pop(FEEDBACK_SUBMITTED_TOAST_KEY, False):
     st.toast("Thanks, your rating will help tune future recommendations.")
@@ -269,6 +269,7 @@ if rendered_code is None or notebook_json is None:
     ui.render_template_not_found(method_title)
     context_col, articles_col = st.columns(2, gap="large")
     with context_col:
+        _render_feedback_panel()
         ui.render_context_panel(request_context_items)
     with articles_col:
         _render_articles_panel()
@@ -309,5 +310,6 @@ else:
         if not has_colab_cfg:
             ui.render_colab_config_hint()
     with right_col:
+        _render_feedback_panel()
         ui.render_context_panel(request_context_items)
         _render_articles_panel()
