@@ -4,7 +4,7 @@ from collections.abc import Callable
 import streamlit as st
 
 from integrations.api import ApiError
-from domain.models import ArticleItem, Option
+from domain.models import ArticleItem
 from utils.utils import build_doi_url
 
 
@@ -125,45 +125,10 @@ def render_supporting_articles(articles: list[ArticleItem]) -> None:
             st.markdown(f"- **{title}** - [{article.doi}]({doi_url})")
 
 
-def _option_maps(options: list[Option]) -> tuple[list[str], dict[str, str]]:
-    iris = [o.iri for o in options]
-    labels = {o.iri: o.label for o in options}
-    return iris, labels
-
-
-def _single_context_select(
-    label: str,
-    options: list[Option],
-    key: str,
-) -> str | None:
-    iris, labels = _option_maps(options)
-    selected = st.selectbox(
-        label,
-        options=[""] + iris,
-        format_func=lambda iri: "-" if iri == "" else labels[iri],
-        key=key,
-    )
-    return None if selected == "" else selected
-
-
 def render_method_feedback_form(
     request_payload: dict,
     approach_iri: str,
-    areas: list[Option],
-    tasks: list[Option],
-    dataset_types: list[Option],
 ) -> dict | None:
-    missing_context = [
-        label
-        for label, key in (
-            ("problem description", "problem_text"),
-            ("ML area", "area_iri"),
-            ("task", "task_iri"),
-            ("dataset type", "dataset_type_iri"),
-        )
-        if not request_payload.get(key)
-    ]
-
     st.caption("Rate how useful this method was for your problem.")
 
     with st.form(f"method_feedback_form_{approach_iri}"):
@@ -173,11 +138,11 @@ def render_method_feedback_form(
             index=2,
             horizontal=True,
             format_func=lambda value: {
-                1: "1 - Not useful",
+                1: "1",
                 2: "2",
-                3: "3 - OK",
+                3: "3",
                 4: "4",
-                5: "5 - Very useful",
+                5: "5",
             }[value],
             key=f"method_feedback_rating_{approach_iri}",
         )
@@ -191,35 +156,7 @@ def render_method_feedback_form(
             "dataset_type_iri": request_payload.get("dataset_type_iri"),
         }
 
-        if not feedback_payload["problem_text"]:
-            feedback_payload["problem_text"] = (
-                st.text_area(
-                    "Problem description",
-                    height=90,
-                    key=f"method_feedback_problem_text_{approach_iri}",
-                ).strip()
-                or None
-            )
-        if not feedback_payload["area_iri"]:
-            feedback_payload["area_iri"] = _single_context_select(
-                "ML area",
-                areas,
-                key=f"method_feedback_area_{approach_iri}",
-            )
-        if not feedback_payload["task_iri"]:
-            feedback_payload["task_iri"] = _single_context_select(
-                "Task",
-                tasks,
-                key=f"method_feedback_task_{approach_iri}",
-            )
-        if not feedback_payload["dataset_type_iri"]:
-            feedback_payload["dataset_type_iri"] = _single_context_select(
-                "Dataset type",
-                dataset_types,
-                key=f"method_feedback_dataset_type_{approach_iri}",
-            )
-
-        submitted = st.form_submit_button("Submit feedback", width='stretch')
+        submitted = st.form_submit_button("Submit feedback")
 
     return feedback_payload if submitted else None
 

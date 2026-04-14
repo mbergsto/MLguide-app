@@ -73,11 +73,6 @@ def _load_meta_label_lookup(cfg: ApiConfig) -> dict[str, dict[str, str]]:
     }
 
 
-@st.cache_data(ttl=settings.meta_cache_ttl_seconds, show_spinner=False)
-def _load_feedback_context_options(cfg: ApiConfig):
-    return recommendations_service.fetch_meta_options(cfg)
-
-
 def _label_or_raw(lookup: dict[str, str], iri: str | None) -> str:
     if not iri:
         return "-"
@@ -234,17 +229,9 @@ def _current_user_id() -> int | None:
 
 
 def _render_feedback_panel() -> None:
-    try:
-        areas, tasks, dataset_types, _performance = _load_feedback_context_options(cfg)
-    except Exception:
-        areas, tasks, dataset_types = [], [], []
-
     submitted_feedback = ui.render_method_feedback_form(
         request_payload=payload,
         approach_iri=approach_iri,
-        areas=areas,
-        tasks=tasks,
-        dataset_types=dataset_types,
     )
     if submitted_feedback is None:
         return
