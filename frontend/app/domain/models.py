@@ -54,6 +54,22 @@ class ActivityEvent(ActivityEventCreate):
     created_at: str
 
 
+class MethodFeedbackCreate(BaseModel):
+    session_id: str
+    user_id: int | None = None
+    approach_iri: str
+    rating: int = Field(ge=1, le=5)
+    problem_text: str | None = None
+    area_iri: str | None = None
+    task_iri: str | None = None
+    dataset_type_iri: str | None = None
+
+
+class MethodFeedback(MethodFeedbackCreate):
+    id: int
+    created_at: str
+
+
 class MatchGroups(BaseModel):
     performance: list[Option] = Field(default_factory=list)
     tasks: list[Option] = Field(default_factory=list)

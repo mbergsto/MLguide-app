@@ -14,6 +14,10 @@ class Settings(BaseSettings):
     ranking_cross_encoder_max_doc_chars: int = 6000
     ranking_cross_encoder_cache_ttl_seconds: int = 600
     ranking_cross_encoder_cache_max_entries: int = 256
+    ranking_feedback_weight: float = 0.15
+    ranking_feedback_prior_strength: float = 5.0
+    ranking_feedback_prior_mean: float = 3.0
+    ranking_feedback_neutral_rating: float = 3.0
 
     model_config = SettingsConfigDict(
         env_file="../.env",

@@ -10,8 +10,8 @@ from jinja2 import Environment, FileSystemLoader, TemplateNotFound
 
 from integrations.api import ApiConfig, ApiError
 from config.config import settings
-from domain.models import ArticleItem, RecommendationDetailsResponse, RecommendationRequest
-from services import analytics_service, recommendations_service
+from domain.models import ArticleItem, MethodFeedbackCreate, RecommendationDetailsResponse, RecommendationRequest
+from services import analytics_service, feedback_service, recommendations_service
 from services.notebook_builder_service import build_notebook_json
 from services.template_registry import resolve_template
 from ui import method_details_ui as ui
@@ -30,6 +30,7 @@ TEMPLATE_ROOT = Path(__file__).resolve().parents[2] / "templates" / "notebooks"
 METHOD_CATALOG_PATH = Path(__file__).resolve().parents[2] / "templates" / "methods.txt"
 ARTICLE_SEARCH_KEY = "details_article_search"
 ARTICLE_SEARCH_CLEAR_KEY = "details_article_search_clear"
+FEEDBACK_SUBMITTED_TOAST_KEY = "method_feedback_submitted_toast"
 
 
 def _open_in_new_tab(url: str) -> None:
@@ -134,8 +135,6 @@ selected_row = find_selected_row(rows, approach_iri)
 method_label = get_method_label(selected_row)
 method_title = method_label or "Selected method"
 
-ui.render_page_title(method_title)
-
 request_context_items: list[tuple[str, str]] = []
 selected_task_family: str | None = None
 try:
@@ -195,7 +194,7 @@ except ApiError as e:
     ui.render_api_error(e)
     st.stop()
 
-request_context_items.extend(_build_method_context_items(details))
+request_context_items = _build_method_context_items(details) + request_context_items
 
 def _render_articles_panel() -> None:
     ui.render_supporting_articles_header(method_label)
@@ -221,13 +220,59 @@ def _render_articles_panel() -> None:
     ui.render_supporting_articles(filtered_articles)
 
 
+def _current_user_id() -> int | None:
+    user = st.session_state.get(sidebar_auth_ui.AUTH_USER_KEY)
+    if not isinstance(user, dict):
+        return None
+    user_id = user.get("id")
+    return user_id if isinstance(user_id, int) else None
+
+
+def _render_feedback_panel() -> None:
+    submitted_feedback = ui.render_method_feedback_form(
+        request_payload=payload,
+        approach_iri=approach_iri,
+    )
+    if submitted_feedback is None:
+        return
+
+    feedback_payload = MethodFeedbackCreate.model_validate(
+        submitted_feedback
+        | {
+            "session_id": analytics_service.get_or_create_session_id(),
+            "user_id": _current_user_id(),
+        }
+    )
+
+    try:
+        feedback_service.submit_method_feedback(cfg, feedback_payload)
+        analytics_service.track_event(
+            cfg,
+            event_type="feedback",
+            event_name="method_rating",
+        )
+        st.session_state[FEEDBACK_SUBMITTED_TOAST_KEY] = True
+        st.rerun()
+    except ApiError as e:
+        ui.render_api_error(e)
+    except Exception as e:
+        st.error(f"Could not submit feedback: {e}")
+
+
+ui.render_page_title(method_title)
+
+if st.session_state.pop(FEEDBACK_SUBMITTED_TOAST_KEY, False):
+    st.toast("Thanks, your rating will help tune future recommendations.")
+
+
 if rendered_code is None or notebook_json is None:
     ui.render_template_not_found(method_title)
-    context_col, articles_col = st.columns(2, gap="large")
-    with context_col:
-        ui.render_context_panel(request_context_items)
+    articles_col, context_col = st.columns(2, gap="large")
     with articles_col:
         _render_articles_panel()
+    with context_col:
+        _render_feedback_panel()
+        ui.render_context_panel(request_context_items)
 else:
     left_col, right_col = st.columns([1.65, 1.0], gap="large")
     with left_col:
@@ -264,6 +309,7 @@ else:
 
         if not has_colab_cfg:
             ui.render_colab_config_hint()
-    with right_col:
-        ui.render_context_panel(request_context_items)
         _render_articles_panel()
+    with right_col:
+        _render_feedback_panel()
+        ui.render_context_panel(request_context_items)

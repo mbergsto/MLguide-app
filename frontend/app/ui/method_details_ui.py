@@ -7,13 +7,14 @@ from integrations.api import ApiError
 from domain.models import ArticleItem
 from utils.utils import build_doi_url
 
+
 def render_page_title(method_title: str) -> None:
     st.title(method_title)
 
 
 def render_notebook_preview(rendered_code: str) -> None:
-    st.subheader("Generated ML notebook")
-    with st.container(height=520, border=True):
+    # st.subheader("Generated ML notebook")
+    with st.container(height=420, border=True):
         st.code(rendered_code, language="python")
 
 
@@ -45,7 +46,6 @@ def render_template_actions(
 
 
 def render_context_panel(items: list[tuple[str, str]]) -> None:
-    st.subheader("")
     with st.container(border=True):
         if not items:
             st.write("-")
@@ -107,6 +107,42 @@ def render_supporting_articles(articles: list[ArticleItem]) -> None:
             title = article.label or "Untitled article"
             doi_url = build_doi_url(article.doi)
             st.markdown(f"- **{title}** - [{article.doi}]({doi_url})")
+
+
+def render_method_feedback_form(
+    request_payload: dict,
+    approach_iri: str,
+) -> dict | None:
+    with st.form(f"method_feedback_form_{approach_iri}"):
+        st.markdown("**Rate how useful this method was for your problem.**")
+        rating = st.radio(
+            "Rating",
+            options=[1, 2, 3, 4, 5],
+            index=2,
+            horizontal=True,
+            format_func=lambda value: {
+                1: "1",
+                2: "2",
+                3: "3",
+                4: "4",
+                5: "5",
+            }[value],
+            key=f"method_feedback_rating_{approach_iri}",
+            label_visibility="collapsed",
+        )
+
+        feedback_payload = {
+            "approach_iri": approach_iri,
+            "rating": rating,
+            "problem_text": request_payload.get("problem_text"),
+            "area_iri": request_payload.get("area_iri"),
+            "task_iri": request_payload.get("task_iri"),
+            "dataset_type_iri": request_payload.get("dataset_type_iri"),
+        }
+
+        submitted = st.form_submit_button("Submit feedback")
+
+    return feedback_payload if submitted else None
 
 
 def render_api_error(error: ApiError) -> None:
