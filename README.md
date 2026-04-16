@@ -1,4 +1,3 @@
-
 # MLguide
 
 MLguide is a thesis project for recommending machine learning methods.
@@ -15,6 +14,7 @@ The project combines:
 Related work is in the `ML-catalogue` repository.
 
 ## Demo Video
+
 https://github.com/user-attachments/assets/dc3b4c38-18fd-4e46-8597-667e920b1867
 
 ## Repository Structure
