@@ -4,8 +4,9 @@ from datetime import datetime
 
 import streamlit as st
 
-from domain.models import SavedSearch, SavedSearchPayload
-from integrations.api import ApiClient, ApiConfig, ApiError
+from domain.models import SavedSearch
+from services import saved_searches_service
+from services.errors import ServiceError
 from ui.sidebar_auth_ui import AUTH_USER_KEY
 
 
@@ -50,7 +51,7 @@ def _apply_saved_search_to_home_form(search: SavedSearch) -> None:
     st.session_state.pop("selected_approach_iri", None)
 
 
-def render_save_search_action(cfg: ApiConfig, search_payload: dict) -> None:
+def render_save_search_action(cfg, search_payload: dict) -> None:
     user_id = _current_user_id()
     if user_id is None:
         return
@@ -59,24 +60,17 @@ def render_save_search_action(cfg: ApiConfig, search_payload: dict) -> None:
     if not st.button("Save this search", key="save_current_search_button"):
         return
 
-    payload = SavedSearchPayload.model_validate(search_payload)
-
     try:
-        with ApiClient(cfg) as client:
-            saved = client.users.save_search(user_id=user_id, payload=payload)
+        saved = saved_searches_service.save_search(cfg, user_id, search_payload)
         st.session_state[SIDEBAR_SAVED_SEARCHES_INFO_KEY] = f"Saved search #{saved.id}"
         st.session_state.pop(SIDEBAR_SAVED_SEARCHES_ERROR_KEY, None)
         st.rerun()
-    except ApiError as exc:
-        detail = exc.body.get("detail") if isinstance(exc.body, dict) else str(exc.body or "")
-        st.session_state[SIDEBAR_SAVED_SEARCHES_ERROR_KEY] = detail or "Failed to save search"
-        st.rerun()
-    except Exception:
-        st.session_state[SIDEBAR_SAVED_SEARCHES_ERROR_KEY] = "Failed to save search"
+    except ServiceError as exc:
+        st.session_state[SIDEBAR_SAVED_SEARCHES_ERROR_KEY] = str(exc)
         st.rerun()
 
 
-def render_sidebar_saved_searches(cfg: ApiConfig, *, navigate_home_on_load: bool = False) -> None:
+def render_sidebar_saved_searches(cfg, *, navigate_home_on_load: bool = False) -> None:
     user_id = _current_user_id()
     if user_id is None:
         return
@@ -93,14 +87,9 @@ def render_sidebar_saved_searches(cfg: ApiConfig, *, navigate_home_on_load: bool
             st.error(error_message)
 
         try:
-            with ApiClient(cfg) as client:
-                searches = client.users.list_saved_searches(user_id=user_id, limit=10)
-        except ApiError as exc:
-            detail = exc.body.get("detail") if isinstance(exc.body, dict) else str(exc.body or "")
-            st.caption(detail or "Unable to load saved searches")
-            return
-        except Exception:
-            st.caption("Unable to load saved searches")
+            searches = saved_searches_service.list_saved_searches(cfg, user_id, limit=10)
+        except ServiceError as exc:
+            st.caption(str(exc))
             return
 
         if not searches:

@@ -123,6 +123,11 @@ def _normalize_family_key(value: str | None) -> str | None:
     return normalized or None
 
 
+def _api_error_message(error: ApiError) -> str:
+    status = f" ({error.status})" if error.status is not None else ""
+    return f"{error}{status}"
+
+
 approach_iri = st.query_params.get("approach_iri")
 payload = st.session_state.get("last_request_payload")
 
@@ -191,7 +196,7 @@ req = RecommendationRequest.model_validate(payload)
 try:
     details = recommendations_service.fetch_method_details(cfg, req, approach_iri)
 except ApiError as e:
-    ui.render_api_error(e)
+    ui.render_error(_api_error_message(e))
     st.stop()
 
 request_context_items = _build_method_context_items(details) + request_context_items
@@ -212,7 +217,7 @@ def _render_articles_panel() -> None:
                     cfg, req, approach_iri
                 )
             except ApiError as e:
-                ui.render_api_error(e)
+                ui.render_error(_api_error_message(e))
                 st.session_state[cache_key] = []
 
     ranked_articles = st.session_state.get(cache_key, [])
@@ -254,7 +259,7 @@ def _render_feedback_panel() -> None:
         st.session_state[FEEDBACK_SUBMITTED_TOAST_KEY] = True
         st.rerun()
     except ApiError as e:
-        ui.render_api_error(e)
+        ui.render_error(_api_error_message(e))
     except Exception as e:
         st.error(f"Could not submit feedback: {e}")
 

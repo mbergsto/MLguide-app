@@ -2,14 +2,15 @@ from __future__ import annotations
 
 import streamlit as st
 
-from integrations.api import ApiConfig, ApiClient, ApiError
+from services import auth_service
+from services.errors import ServiceError
 
 
 AUTH_USER_KEY = "auth_user"
 AUTH_ERROR_KEY = "auth_error"
 
 
-def render_sidebar_auth(cfg: ApiConfig) -> None:
+def render_sidebar_auth(cfg) -> None:
     user = st.session_state.get(AUTH_USER_KEY)
 
     with st.sidebar:
@@ -39,23 +40,13 @@ def render_sidebar_auth(cfg: ApiConfig) -> None:
         if not submitted:
             return
 
-        clean_username = (username or "").strip()
-        if not clean_username:
-            st.session_state[AUTH_ERROR_KEY] = "Please enter a username."
-            st.rerun()
-        if len(clean_username) < 4:
-            st.session_state[AUTH_ERROR_KEY] = "Username must be at least 4 characters."
-            st.rerun()
-
         try:
-            with ApiClient(cfg) as client:
-                logged_in_user = client.users.login(clean_username)
+            logged_in_user = auth_service.login_user(cfg, username or "")
             st.session_state[AUTH_USER_KEY] = logged_in_user.model_dump()
             st.rerun()
-        except ApiError as exc:
-            detail = exc.body.get("detail") if isinstance(exc.body, dict) else str(exc.body or "")
-            st.session_state[AUTH_ERROR_KEY] = detail or "Login failed"
+        except ValueError as exc:
+            st.session_state[AUTH_ERROR_KEY] = str(exc)
             st.rerun()
-        except Exception:
-            st.session_state[AUTH_ERROR_KEY] = "Login failed"
+        except ServiceError as exc:
+            st.session_state[AUTH_ERROR_KEY] = str(exc)
             st.rerun()

@@ -3,7 +3,6 @@ from __future__ import annotations
 from collections.abc import Callable
 import streamlit as st
 
-from integrations.api import ApiError
 from domain.models import ArticleItem
 from utils.utils import build_doi_url
 
@@ -145,5 +144,5 @@ def render_method_feedback_form(
     return feedback_payload if submitted else None
 
 
-def render_api_error(error: ApiError) -> None:
-    st.error(f"{error} ({error.status})")
+def render_error(message: str) -> None:
+    st.error(message)
