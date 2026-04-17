@@ -6,12 +6,12 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from integrations.api import ApiConfig, ApiError
-from config.config import settings
-from domain.models import ArticleItem, MethodFeedbackCreate, RecommendationDetailsResponse, RecommendationRequest
+from domain.models import ArticleItem, MethodFeedbackCreate, RecommendationRequest
 from services import (
     analytics_service,
     colab_service,
     feedback_service,
+    method_details_service,
     notebook_template_service,
     recommendations_service,
 )
@@ -60,68 +60,6 @@ def _filter_articles(articles: list[ArticleItem], query: str) -> list[ArticleIte
     ]
 
 
-@st.cache_data(ttl=settings.meta_cache_ttl_seconds, show_spinner=False)
-def _load_meta_label_lookup(cfg: ApiConfig) -> dict[str, dict[str, str]]:
-    areas, tasks, dataset_types, performance = recommendations_service.fetch_meta_options(cfg)
-    return {
-        "area": {o.iri: o.label for o in areas},
-        "task": {o.iri: o.label for o in tasks},
-        "task_family": {o.iri: (o.familyKey or "") for o in tasks},
-        "dataset_type": {o.iri: o.label for o in dataset_types},
-        "performance": {o.iri: o.label for o in performance},
-    }
-
-
-def _label_or_raw(lookup: dict[str, str], iri: str | None) -> str:
-    if not iri:
-        return "-"
-    return lookup.get(iri, iri)
-
-
-def _list_labels_or_raw(lookup: dict[str, str], iris: list[str] | None) -> str:
-    if not iris:
-        return "-"
-    return ", ".join(lookup.get(iri, iri) for iri in iris)
-
-
-def _build_request_context_items(
-    request_payload: dict,
-    lookup: dict[str, dict[str, str]],
-) -> list[tuple[str, str]]:
-    return [
-        ("ML area", _label_or_raw(lookup.get("area", {}), request_payload.get("area_iri"))),
-        ("Task", _label_or_raw(lookup.get("task", {}), request_payload.get("task_iri"))),
-        (
-            "Dataset type",
-            _label_or_raw(lookup.get("dataset_type", {}), request_payload.get("dataset_type_iri")),
-        ),
-        (
-            "Performance prefs",
-            _list_labels_or_raw(lookup.get("performance", {}), request_payload.get("performance_prefs")),
-        ),
-        ("Problem text", request_payload.get("problem_text") or "-"),
-    ]
-
-
-def _build_method_context_items(details: RecommendationDetailsResponse) -> list[tuple[str, str]]:
-    description = (details.context.description or "").strip() or "-"
-    see_also = (details.context.seeAlso or "").strip()
-    see_also_value = f"[{see_also}]({see_also})" if see_also else "-"
-    return [
-        ("Method Description", description),
-        ("See also", see_also_value),
-    ]
-
-
-def _normalize_family_key(value: str | None) -> str | None:
-    if not value:
-        return None
-    normalized = value.strip().lower()
-    if normalized.endswith("_family"):
-        normalized = normalized.removesuffix("_family")
-    return normalized or None
-
-
 def _api_error_message(error: ApiError) -> str:
     status = f" ({error.status})" if error.status is not None else ""
     return f"{error}{status}"
@@ -142,14 +80,10 @@ method_title = method_label or "Selected method"
 request_context_items: list[tuple[str, str]] = []
 selected_task_family: str | None = None
 try:
-    meta_lookup = _load_meta_label_lookup(cfg)
-    request_context_items = _build_request_context_items(payload, meta_lookup)
-    selected_task_family = _normalize_family_key(
-        meta_lookup.get("task_family", {}).get(payload.get("task_iri") or "")
-    )
+    request_context_items, selected_task_family = method_details_service.build_request_context(cfg, payload)
 except Exception:
     # Keep details usable even if metadata lookup fails.
-    request_context_items = _build_request_context_items(payload, {})
+    request_context_items = method_details_service.build_request_context_items(payload)
 
 notebook = notebook_template_service.prepare_notebook_template(
     approach_iri=approach_iri,
@@ -172,7 +106,7 @@ except ApiError as e:
     ui.render_error(_api_error_message(e))
     st.stop()
 
-request_context_items = _build_method_context_items(details) + request_context_items
+request_context_items = method_details_service.build_method_context_items(details) + request_context_items
 
 def _render_articles_panel() -> None:
     ui.render_supporting_articles_header(method_label)
