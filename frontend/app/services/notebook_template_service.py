@@ -7,8 +7,7 @@ from jinja2 import Environment, FileSystemLoader, TemplateNotFound
 
 from config.config import settings
 from services.notebook_builder_service import build_notebook_json
-from services.template_registry import resolve_template
-from utils.utils import resolve_template_method
+from services.template_registry import resolve_template, resolve_template_method
 
 
 TEMPLATE_ROOT = Path(__file__).resolve().parents[2] / "templates" / "notebooks"
