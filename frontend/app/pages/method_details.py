@@ -180,13 +180,16 @@ if st.session_state.pop(FEEDBACK_SUBMITTED_TOAST_KEY, False):
 if rendered_code is None or notebook_json is None:
     ui.render_template_not_found(method_title)
     articles_col, context_col = st.columns(2, gap="large")
-    with articles_col:
-        _render_articles_panel()
     with context_col:
         _render_feedback_panel()
         ui.render_context_panel(request_context_items)
+    with articles_col:
+        _render_articles_panel()
 else:
     left_col, right_col = st.columns([1.65, 1.0], gap="large")
+    with right_col:
+        _render_feedback_panel()
+        ui.render_context_panel(request_context_items)
     with left_col:
         ui.render_notebook_preview(rendered_code)
         open_colab_clicked = ui.render_template_actions(
@@ -216,6 +219,3 @@ else:
         if not has_colab_cfg:
             ui.render_colab_config_hint()
         _render_articles_panel()
-    with right_col:
-        _render_feedback_panel()
-        ui.render_context_panel(request_context_items)
