@@ -2,10 +2,11 @@ from __future__ import annotations
 
 import streamlit as st
 
-from integrations.api import ApiConfig, ApiError
+from integrations.api import ApiConfig
 from config.config import settings
 from domain.models import RecommendationRequest
-from services import analytics_service, recommendations_service
+from services import analytics_service, auth_service, recommendations_service, saved_searches_service
+from services.errors import ServiceError
 import utils.state_helpers as state
 from ui import home_page_ui as ui
 from ui import sidebar_auth_ui
@@ -24,13 +25,76 @@ def load_tasks_cached(cfg: ApiConfig, area_iri: str | None):
     return recommendations_service.fetch_tasks(cfg, area_iri=area_iri)
 
 
+def render_sidebar_auth(cfg: ApiConfig) -> None:
+    action, username = sidebar_auth_ui.render_sidebar_auth(
+        state.current_user(),
+        error_message=state.pop_auth_error(),
+    )
+    if action == "logout":
+        state.clear_auth_user()
+        st.rerun()
+    if action == "login":
+        try:
+            user = auth_service.login_user(cfg, username or "")
+            state.set_auth_user(user.model_dump())
+            st.rerun()
+        except (ValueError, ServiceError) as exc:
+            state.set_auth_error(str(exc))
+            st.rerun()
+
+
+def render_sidebar_saved_searches(cfg: ApiConfig, *, navigate_home_on_load: bool = False) -> None:
+    user_id = state.current_user_id()
+    if user_id is None:
+        return
+
+    info_message = state.pop_saved_searches_info()
+    error_message = state.pop_saved_searches_error()
+    searches = None
+    try:
+        searches = saved_searches_service.list_saved_searches(cfg, user_id, limit=10)
+    except ServiceError as exc:
+        error_message = str(exc)
+
+    selected = saved_searches_ui.render_sidebar_saved_searches(
+        searches,
+        info_message=info_message,
+        error_message=error_message,
+    )
+    if selected is None:
+        return
+
+    state.apply_saved_search_to_home_form(selected)
+    if navigate_home_on_load:
+        st.switch_page("home_page.py")
+        st.stop()
+    st.rerun()
+
+
+def render_save_search_action(cfg: ApiConfig, search_payload: dict) -> None:
+    user_id = state.current_user_id()
+    if user_id is None:
+        return
+    if not saved_searches_ui.render_save_search_action(is_logged_in=True):
+        return
+
+    try:
+        saved = saved_searches_service.save_search(cfg, user_id, search_payload)
+        state.set_saved_searches_info(f"Saved search #{saved.id}")
+        state.clear_saved_searches_error()
+        st.rerun()
+    except ServiceError as exc:
+        state.set_saved_searches_error(str(exc))
+        st.rerun()
+
+
 def main() -> None:
     st.set_page_config(page_title="MLguide 🤖", layout="wide")
 
     cfg = ApiConfig()
     analytics_service.track_app_open_once(cfg)
-    sidebar_auth_ui.render_sidebar_auth(cfg)
-    saved_searches_ui.render_sidebar_saved_searches(cfg)
+    render_sidebar_auth(cfg)
+    render_sidebar_saved_searches(cfg)
     ui.render_page_header()
 
     try:
@@ -56,9 +120,7 @@ def main() -> None:
     req_payload = dict(payload)
     req_payload.setdefault("max_results", settings.max_results_default)
     req = RecommendationRequest.model_validate(req_payload)
-    auto_fetch_after_saved_load = bool(
-        st.session_state.pop(saved_searches_ui.AUTO_FETCH_AFTER_SAVED_SEARCH_LOAD_KEY, False)
-    )
+    auto_fetch_after_saved_load = state.pop_auto_fetch_after_saved_search_load()
 
     if submitted or auto_fetch_after_saved_load:
         if submitted:
@@ -77,10 +139,7 @@ def main() -> None:
             st.session_state["last_rows"] = rows
             st.session_state["last_request_payload"] = req.model_dump(exclude_none=True)
             st.session_state["similarity_pre_ranking_debug"] = debug_data
-        except ApiError as e:
-            ui.render_error(e)
-            st.stop()
-        except Exception as e:
+        except ServiceError as e:
             ui.render_error(e)
             st.stop()
 
@@ -94,7 +153,7 @@ def main() -> None:
 
     last_request_payload = st.session_state.get("last_request_payload")
     if isinstance(last_request_payload, dict):
-        saved_searches_ui.render_save_search_action(cfg, last_request_payload)
+        render_save_search_action(cfg, last_request_payload)
 
     selected_iri = ui.render_recommendations(rows, last_request_payload)
     if selected_iri:

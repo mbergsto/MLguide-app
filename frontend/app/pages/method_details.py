@@ -5,20 +5,24 @@ import json
 import streamlit as st
 import streamlit.components.v1 as components
 
-from integrations.api import ApiConfig, ApiError
+from integrations.api import ApiConfig
 from domain.models import RecommendationRequest
 from services import (
     analytics_service,
+    auth_service,
     colab_service,
     feedback_service,
     method_articles_service,
     method_details_service,
     notebook_template_service,
     recommendations_service,
+    saved_searches_service,
 )
+from services.errors import ServiceError
 from ui import method_details_ui as ui
 from ui import sidebar_auth_ui
 from ui import saved_searches_ui
+import utils.state_helpers as state
 from utils.utils import find_selected_row, get_method_label
 
 
@@ -26,8 +30,6 @@ st.set_page_config(page_title="MLguide 🤖 - Method details", layout="wide")
 
 cfg = ApiConfig()
 analytics_service.track_app_open_once(cfg)
-sidebar_auth_ui.render_sidebar_auth(cfg)
-saved_searches_ui.render_sidebar_saved_searches(cfg, navigate_home_on_load=True)
 ARTICLE_SEARCH_KEY = "details_article_search"
 ARTICLE_SEARCH_CLEAR_KEY = "details_article_search_clear"
 FEEDBACK_SUBMITTED_TOAST_KEY = "method_feedback_submitted_toast"
@@ -46,9 +48,52 @@ def _clear_article_search() -> None:
     st.session_state[ARTICLE_SEARCH_KEY] = ""
 
 
-def _api_error_message(error: ApiError) -> str:
-    status = f" ({error.status})" if error.status is not None else ""
-    return f"{error}{status}"
+def _render_sidebar_auth() -> None:
+    action, username = sidebar_auth_ui.render_sidebar_auth(
+        state.current_user(),
+        error_message=state.pop_auth_error(),
+    )
+    if action == "logout":
+        state.clear_auth_user()
+        st.rerun()
+    if action == "login":
+        try:
+            user = auth_service.login_user(cfg, username or "")
+            state.set_auth_user(user.model_dump())
+            st.rerun()
+        except (ValueError, ServiceError) as exc:
+            state.set_auth_error(str(exc))
+            st.rerun()
+
+
+def _render_sidebar_saved_searches() -> None:
+    user_id = state.current_user_id()
+    if user_id is None:
+        return
+
+    info_message = state.pop_saved_searches_info()
+    error_message = state.pop_saved_searches_error()
+    searches = None
+    try:
+        searches = saved_searches_service.list_saved_searches(cfg, user_id, limit=10)
+    except ServiceError as exc:
+        error_message = str(exc)
+
+    selected = saved_searches_ui.render_sidebar_saved_searches(
+        searches,
+        info_message=info_message,
+        error_message=error_message,
+    )
+    if selected is None:
+        return
+
+    state.apply_saved_search_to_home_form(selected)
+    st.switch_page("home_page.py")
+    st.stop()
+
+
+_render_sidebar_auth()
+_render_sidebar_saved_searches()
 
 
 approach_iri = st.query_params.get("approach_iri")
@@ -88,8 +133,8 @@ req = RecommendationRequest.model_validate(payload)
 
 try:
     details = recommendations_service.fetch_method_details(cfg, req, approach_iri)
-except ApiError as e:
-    ui.render_error(_api_error_message(e))
+except ServiceError as e:
+    ui.render_error(str(e))
     st.stop()
 
 request_context_items = method_details_service.build_method_context_items(details) + request_context_items
@@ -112,8 +157,8 @@ def _render_articles_panel() -> None:
                 st.session_state[cache_key] = recommendations_service.fetch_method_ranked_articles(
                     cfg, req, approach_iri
                 )
-            except ApiError as e:
-                ui.render_error(_api_error_message(e))
+            except ServiceError as e:
+                ui.render_error(str(e))
                 st.session_state[cache_key] = []
 
     ranked_articles = st.session_state.get(cache_key, [])
@@ -122,11 +167,7 @@ def _render_articles_panel() -> None:
 
 
 def _current_user_id() -> int | None:
-    user = st.session_state.get(sidebar_auth_ui.AUTH_USER_KEY)
-    if not isinstance(user, dict):
-        return None
-    user_id = user.get("id")
-    return user_id if isinstance(user_id, int) else None
+    return state.current_user_id()
 
 
 def _render_feedback_panel() -> None:
@@ -151,10 +192,8 @@ def _render_feedback_panel() -> None:
         )
         st.session_state[FEEDBACK_SUBMITTED_TOAST_KEY] = True
         st.rerun()
-    except ApiError as e:
-        ui.render_error(_api_error_message(e))
-    except Exception as e:
-        st.error(f"Could not submit feedback: {e}")
+    except ServiceError as e:
+        ui.render_error(str(e))
 
 
 ui.render_page_title(method_title)
