@@ -2,14 +2,19 @@ from __future__ import annotations
 
 import json
 
-from integrations import github_notebook_client
 import streamlit as st
 import streamlit.components.v1 as components
 
 from integrations.api import ApiConfig, ApiError
 from config.config import settings
 from domain.models import ArticleItem, MethodFeedbackCreate, RecommendationDetailsResponse, RecommendationRequest
-from services import analytics_service, feedback_service, notebook_template_service, recommendations_service
+from services import (
+    analytics_service,
+    colab_service,
+    feedback_service,
+    notebook_template_service,
+    recommendations_service,
+)
 from ui import method_details_ui as ui
 from ui import sidebar_auth_ui
 from ui import saved_searches_ui
@@ -268,13 +273,7 @@ else:
         if open_colab_clicked:
             try:
                 with st.spinner("Uploading notebook to GitHub..."):
-                    colab_url = github_notebook_client.upload_notebook_and_get_colab_url(
-                        notebook_json=notebook_json,
-                        method_key=template_method or "method",
-                        token=settings.github_token,
-                        repo_name=settings.notebooks_repo_name,
-                        branch=settings.notebooks_repo_branch,
-                    )
+                    colab_url = colab_service.create_colab_url(notebook_json, template_method)
                     st.session_state[colab_key] = colab_url
                     _open_in_new_tab(colab_url)
             except Exception as e:
