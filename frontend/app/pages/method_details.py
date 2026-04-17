@@ -1,23 +1,19 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 from integrations import github_notebook_client
 import streamlit as st
 import streamlit.components.v1 as components
-from jinja2 import Environment, FileSystemLoader, TemplateNotFound
 
 from integrations.api import ApiConfig, ApiError
 from config.config import settings
 from domain.models import ArticleItem, MethodFeedbackCreate, RecommendationDetailsResponse, RecommendationRequest
-from services import analytics_service, feedback_service, recommendations_service
-from services.notebook_builder_service import build_notebook_json
-from services.template_registry import resolve_template
+from services import analytics_service, feedback_service, notebook_template_service, recommendations_service
 from ui import method_details_ui as ui
 from ui import sidebar_auth_ui
 from ui import saved_searches_ui
-from utils.utils import find_selected_row, get_method_label, resolve_template_method
+from utils.utils import find_selected_row, get_method_label
 
 
 st.set_page_config(page_title="MLguide 🤖 - Method details", layout="wide")
@@ -26,8 +22,6 @@ cfg = ApiConfig()
 analytics_service.track_app_open_once(cfg)
 sidebar_auth_ui.render_sidebar_auth(cfg)
 saved_searches_ui.render_sidebar_saved_searches(cfg, navigate_home_on_load=True)
-TEMPLATE_ROOT = Path(__file__).resolve().parents[2] / "templates" / "notebooks"
-METHOD_CATALOG_PATH = Path(__file__).resolve().parents[2] / "templates" / "methods.txt"
 ARTICLE_SEARCH_KEY = "details_article_search"
 ARTICLE_SEARCH_CLEAR_KEY = "details_article_search_clear"
 FEEDBACK_SUBMITTED_TOAST_KEY = "method_feedback_submitted_toast"
@@ -152,44 +146,18 @@ except Exception:
     # Keep details usable even if metadata lookup fails.
     request_context_items = _build_request_context_items(payload, {})
 
-template_method, _, _ = resolve_template_method(
+notebook = notebook_template_service.prepare_notebook_template(
     approach_iri=approach_iri,
     method_label=method_label,
-    catalog_path=METHOD_CATALOG_PATH,
+    method_title=method_title,
+    request_payload=payload,
+    selected_task_family=selected_task_family,
 )
-
-preferred_families = [selected_task_family] if selected_task_family else None
-template_spec = resolve_template(
-    template_method,
-    TEMPLATE_ROOT,
-    preferred_families=preferred_families,
-)
-rendered_code: str | None = None
-notebook_json: str | None = None
-has_colab_cfg = False
+template_method = notebook.template_method
+rendered_code = notebook.rendered_code
+notebook_json = notebook.notebook_json
+has_colab_cfg = notebook.has_colab_cfg
 colab_key = f"colab_url_{approach_iri}"
-
-if template_spec is not None:
-    env = Environment(
-        loader=FileSystemLoader(str(TEMPLATE_ROOT)),
-        autoescape=False,
-        trim_blocks=True,
-        lstrip_blocks=True,
-    )
-    try:
-        template = env.get_template(template_spec.template_path)
-        rendered_code = template.render(
-            method_key=template_method,
-            method_title=method_title,
-            problem_text=payload.get("problem_text"),
-            target_column="target",
-            family=template_spec.family,
-        )
-        notebook_json = build_notebook_json(method_title, rendered_code)
-        has_colab_cfg = bool(settings.github_token and settings.notebooks_repo_name)
-    except TemplateNotFound:
-        rendered_code = None
-        notebook_json = None
 
 req = RecommendationRequest.model_validate(payload)
 
