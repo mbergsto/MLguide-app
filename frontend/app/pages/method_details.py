@@ -6,7 +6,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from integrations.api import ApiConfig, ApiError
-from domain.models import MethodFeedbackCreate, RecommendationRequest
+from domain.models import RecommendationRequest
 from services import (
     analytics_service,
     colab_service,
@@ -137,16 +137,13 @@ def _render_feedback_panel() -> None:
     if submitted_feedback is None:
         return
 
-    feedback_payload = MethodFeedbackCreate.model_validate(
-        submitted_feedback
-        | {
-            "session_id": analytics_service.get_or_create_session_id(),
-            "user_id": _current_user_id(),
-        }
-    )
-
     try:
-        feedback_service.submit_method_feedback(cfg, feedback_payload)
+        feedback_service.submit_method_feedback_from_form(
+            cfg,
+            form_payload=submitted_feedback,
+            session_id=analytics_service.get_or_create_session_id(),
+            user_id=_current_user_id(),
+        )
         analytics_service.track_event(
             cfg,
             event_type="feedback",

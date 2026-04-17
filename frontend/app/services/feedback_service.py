@@ -10,3 +10,19 @@ def submit_method_feedback(
 ) -> MethodFeedback:
     with ApiClient(cfg) as client:
         return client.feedback.create_method_feedback(payload)
+
+
+def submit_method_feedback_from_form(
+    cfg: ApiConfig,
+    form_payload: dict,
+    session_id: str,
+    user_id: int | None,
+) -> MethodFeedback:
+    payload = MethodFeedbackCreate.model_validate(
+        form_payload
+        | {
+            "session_id": session_id,
+            "user_id": user_id,
+        }
+    )
+    return submit_method_feedback(cfg, payload)
