@@ -6,11 +6,12 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from integrations.api import ApiConfig, ApiError
-from domain.models import ArticleItem, MethodFeedbackCreate, RecommendationRequest
+from domain.models import MethodFeedbackCreate, RecommendationRequest
 from services import (
     analytics_service,
     colab_service,
     feedback_service,
+    method_articles_service,
     method_details_service,
     notebook_template_service,
     recommendations_service,
@@ -43,21 +44,6 @@ def _open_in_new_tab(url: str) -> None:
 
 def _clear_article_search() -> None:
     st.session_state[ARTICLE_SEARCH_KEY] = ""
-
-
-def _ranked_articles_cache_key(approach_iri: str, request_payload: dict) -> str:
-    return f"details_ranked_articles::{approach_iri}::{json.dumps(request_payload, sort_keys=True)}"
-
-
-def _filter_articles(articles: list[ArticleItem], query: str) -> list[ArticleItem]:
-    q = query.strip().lower()
-    if not q:
-        return articles
-    return [
-        article
-        for article in articles
-        if q in (article.label or "").lower() or q in (article.doi or "").lower()
-    ]
 
 
 def _api_error_message(error: ApiError) -> str:
@@ -115,7 +101,10 @@ def _render_articles_panel() -> None:
         clear_key=ARTICLE_SEARCH_CLEAR_KEY,
         on_clear=_clear_article_search,
     )
-    cache_key = _ranked_articles_cache_key(approach_iri, req.model_dump(exclude_none=True))
+    cache_key = method_articles_service.ranked_articles_cache_key(
+        approach_iri,
+        req.model_dump(exclude_none=True),
+    )
 
     if cache_key not in st.session_state:
         with st.spinner("Loading and ranking relevant articles..."):
@@ -128,7 +117,7 @@ def _render_articles_panel() -> None:
                 st.session_state[cache_key] = []
 
     ranked_articles = st.session_state.get(cache_key, [])
-    filtered_articles = _filter_articles(ranked_articles, article_query)
+    filtered_articles = method_articles_service.filter_articles(ranked_articles, article_query)
     ui.render_supporting_articles(filtered_articles)
 
 
