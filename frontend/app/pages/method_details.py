@@ -1,9 +1,6 @@
 from __future__ import annotations
 
-import json
-
 import streamlit as st
-import streamlit.components.v1 as components
 
 from integrations.api import ApiConfig
 from domain.models import RecommendationRequest
@@ -33,15 +30,6 @@ analytics_service.track_app_open_once(cfg)
 ARTICLE_SEARCH_KEY = "details_article_search"
 ARTICLE_SEARCH_CLEAR_KEY = "details_article_search_clear"
 FEEDBACK_SUBMITTED_TOAST_KEY = "method_feedback_submitted_toast"
-
-
-def _open_in_new_tab(url: str) -> None:
-    payload = json.dumps(url)
-    components.html(
-        f"<script>window.open({payload}, '_blank');</script>",
-        height=0,
-        width=0,
-    )
 
 
 def _clear_article_search() -> None:
@@ -237,7 +225,7 @@ else:
                 with st.spinner("Uploading notebook to GitHub..."):
                     colab_url = colab_service.create_colab_url(notebook_json, template_method)
                     st.session_state[colab_key] = colab_url
-                    _open_in_new_tab(colab_url)
+                    ui.open_url_in_new_tab(colab_url)
             except Exception as e:
                 ui.render_colab_error(e)
 

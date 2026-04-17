@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+import json
 import streamlit as st
+import streamlit.components.v1 as components
 
 from domain.models import ArticleItem
 from utils.utils import build_doi_url
@@ -59,6 +61,15 @@ def render_colab_config_hint() -> None:
 
 def render_colab_error(error: Exception) -> None:
     st.error(f"Could not create Colab link: {error}")
+
+
+def open_url_in_new_tab(url: str) -> None:
+    payload = json.dumps(url)
+    components.html(
+        f"<script>window.open({payload}, '_blank');</script>",
+        height=0,
+        width=0,
+    )
 
 
 def render_template_not_found(method_name: str) -> None:
