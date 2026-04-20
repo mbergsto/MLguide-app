@@ -1,3 +1,5 @@
+# Routes for metadata options used by the frontend filters.
+
 import requests
 from fastapi import APIRouter, Depends, HTTPException
 

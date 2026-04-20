@@ -1,3 +1,5 @@
+# Business logic for metadata filter options.
+
 from app.persistence.graphdb import GraphDBClient
 from app.persistence.meta_graphdb_repository import (
     select_areas,

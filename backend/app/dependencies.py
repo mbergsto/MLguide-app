@@ -1,3 +1,5 @@
+# Shared FastAPI dependencies.
+
 from app.core.settings import settings
 from app.persistence.graphdb import GraphDBClient
 

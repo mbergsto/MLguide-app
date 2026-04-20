@@ -1,3 +1,5 @@
+# Postgres queries for article embeddings and abstracts.
+
 from __future__ import annotations
 
 from app.persistence.postgres import get_postgres_connection

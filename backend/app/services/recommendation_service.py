@@ -1,3 +1,5 @@
+# Business logic for recommendations and method detail pages.
+
 from __future__ import annotations
 
 import logging

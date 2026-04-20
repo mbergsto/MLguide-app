@@ -1,3 +1,5 @@
+# Routes for recording user activity events.
+
 from __future__ import annotations
 
 import psycopg

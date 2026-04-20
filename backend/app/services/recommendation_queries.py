@@ -1,3 +1,5 @@
+# SPARQL query builders for recommendations and method details.
+
 from app.schemas.recommendations import RecommendationDetailsRequest, RecommendationRequest
 from app.services.sparql_templates import PREFIXES
 

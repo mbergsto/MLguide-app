@@ -1,3 +1,5 @@
+# Routes for recommendations and method detail data.
+
 import logging
 
 import requests

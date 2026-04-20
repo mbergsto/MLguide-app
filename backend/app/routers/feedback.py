@@ -1,3 +1,5 @@
+# Routes for storing method feedback.
+
 from __future__ import annotations
 
 import psycopg

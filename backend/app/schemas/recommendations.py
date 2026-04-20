@@ -1,3 +1,5 @@
+# Request models for recommendations and method details.
+
 from __future__ import annotations
 
 from pydantic import BaseModel, Field

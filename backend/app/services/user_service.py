@@ -1,3 +1,5 @@
+# Business logic for users and saved searches.
+
 from __future__ import annotations
 
 from typing import Any

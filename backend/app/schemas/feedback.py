@@ -1,3 +1,5 @@
+# Request and response models for method feedback.
+
 from __future__ import annotations
 
 from datetime import datetime

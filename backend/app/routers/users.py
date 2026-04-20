@@ -1,3 +1,5 @@
+# Routes for login and saved searches.
+
 from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException

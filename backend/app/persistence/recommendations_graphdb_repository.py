@@ -1,3 +1,5 @@
+# GraphDB queries for recommendations and method details.
+
 from __future__ import annotations
 
 from typing import Any

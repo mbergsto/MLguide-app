@@ -1,3 +1,5 @@
+# Article ranking and similarity scoring logic.
+
 from __future__ import annotations
 
 from collections import Counter
