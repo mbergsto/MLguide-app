@@ -96,8 +96,6 @@ Useful endpoints include:
 
 ```text
 GET  /sparql/health
-POST /sparql/select
-POST /sparql/update
 GET  /meta/areas
 GET  /meta/tasks
 POST /recommendations
