@@ -2,18 +2,12 @@
 
 import requests
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
 
 from app.dependencies import get_graphdb
 from app.graphdb import GraphDBClient
+from app.schemas.sparql import SparqlQuery, SparqlUpdate
 
 router = APIRouter()
-
-class SparqlQuery(BaseModel):
-    query: str
-
-class SparqlUpdate(BaseModel):
-    update: str
 
 @router.get("/health")
 def health(db: GraphDBClient = Depends(get_graphdb)):

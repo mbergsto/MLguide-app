@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from domain.models import SavedSearch, SavedSearchPayload
+from models.models import SavedSearch, SavedSearchPayload
 from integrations.api import ApiClient, ApiConfig, ApiError
 from services.errors import ServiceError, api_error_message
 

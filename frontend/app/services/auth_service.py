@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from domain.models import UserSession
+from models.models import UserSession
 from integrations.api import ApiClient, ApiConfig, ApiError
 from services.errors import ServiceError, api_error_message
 

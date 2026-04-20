@@ -4,7 +4,7 @@ from datetime import datetime
 
 import streamlit as st
 
-from domain.models import SavedSearch
+from models.models import SavedSearch
 
 
 SIDEBAR_SAVED_SEARCHES_LOAD_SELECT_KEY = "sidebar_saved_searches_load_select"

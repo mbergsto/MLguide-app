@@ -4,9 +4,8 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from app.dependencies import get_graphdb
 from app.graphdb import GraphDBClient
+from app.schemas.recommendations import RecommendationDetailsRequest, RecommendationRequest
 from app.services.recommendation_service import (
-    RecommendationRequest,
-    RecommendationDetailsRequest,
     build_recommendation_query,
     build_details_articles_query,
     build_details_context_query,

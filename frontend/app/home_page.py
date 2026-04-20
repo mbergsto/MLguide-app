@@ -4,7 +4,7 @@ import streamlit as st
 
 from integrations.api import ApiConfig
 from config.config import settings
-from domain.models import RecommendationRequest
+from models.models import RecommendationRequest
 from services import analytics_service, auth_service, recommendations_service, saved_searches_service
 from services.errors import ServiceError
 import utils.state_helpers as state

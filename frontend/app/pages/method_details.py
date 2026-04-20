@@ -3,7 +3,7 @@ from __future__ import annotations
 import streamlit as st
 
 from integrations.api import ApiConfig
-from domain.models import RecommendationRequest
+from models.models import RecommendationRequest
 from services import (
     analytics_service,
     auth_service,

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from domain.models import ArticleItem
+from models.models import ArticleItem
 
 
 def ranked_articles_cache_key(approach_iri: str, request_payload: dict) -> str:

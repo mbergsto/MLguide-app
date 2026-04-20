@@ -5,7 +5,7 @@ from __future__ import annotations
 from functools import lru_cache
 
 from integrations.api import ApiConfig
-from domain.models import RecommendationDetailsResponse
+from models.models import RecommendationDetailsResponse
 from services import recommendations_service
 
 

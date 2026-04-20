@@ -5,7 +5,7 @@ import json
 import streamlit as st
 import streamlit.components.v1 as components
 
-from domain.models import ArticleItem
+from models.models import ArticleItem
 from utils.utils import build_doi_url
 
 

@@ -1,6 +1,4 @@
-from typing import List, Optional
-from pydantic import BaseModel, Field
-
+from app.schemas.recommendations import RecommendationDetailsRequest, RecommendationRequest
 from app.services.sparql_templates import PREFIXES
 
 SUPPRESS_GENERIC_NEURAL_NETWORK_FILTER = """
@@ -14,18 +12,6 @@ SUPPRESS_GENERIC_NEURAL_NETWORK_FILTER = """
       }
 """
 
-
-class RecommendationRequest(BaseModel):
-    problem_text: Optional[str] = None
-    area_iri: Optional[str] = None
-    max_results: int = Field(default=15, ge=1)
-    task_iri: Optional[str] = None
-    dataset_type_iri: Optional[str] = None
-    performance_prefs: List[str] = Field(default_factory=list)
-
-
-class RecommendationDetailsRequest(RecommendationRequest):
-    approach_iri: str
 
 def build_recommendation_query(req: RecommendationRequest, include_limit: bool = True) -> str:
     performance = ""

@@ -6,7 +6,7 @@ from collections.abc import Callable
 from typing import TypeVar
 
 from integrations.api import ApiClient, ApiConfig, ApiError
-from domain.models import (
+from models.models import (
     ArticleItem,
     RecommendationDetailsResponse,
     RecommendationRequest,

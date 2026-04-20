@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from domain.models import MethodFeedback, MethodFeedbackCreate
+from models.models import MethodFeedback, MethodFeedbackCreate
 from integrations.api import ApiClient, ApiConfig, ApiError
 from services.errors import ServiceError, api_error_message
 
