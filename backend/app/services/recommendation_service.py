@@ -4,6 +4,13 @@ import logging
 from typing import Any
 
 from app.persistence.graphdb import GraphDBClient
+from app.persistence.recommendations_graphdb_repository import (
+    select_details_articles,
+    select_details_context,
+    select_details_matches,
+    select_recommendations,
+    select_similarity_articles_methods,
+)
 from app.schemas.recommendations import RecommendationDetailsRequest, RecommendationRequest
 from app.services.article_ranking_service import (
     apply_similarity_pre_ranking,
@@ -12,13 +19,6 @@ from app.services.article_ranking_service import (
     rank_articles_by_problem_text,
 )
 from app.services.feedback_service import apply_feedback_boost, get_smoothed_feedback_score_map
-from app.services.recommendation_queries import (
-    build_details_articles_query,
-    build_details_context_query,
-    build_details_matches_query,
-    build_recommendation_query,
-    build_similarity_articles_methods_query,
-)
 from app.services.sparql_results import bindings_to_rows
 
 logger = logging.getLogger("uvicorn.error")
@@ -41,13 +41,13 @@ def _apply_method_feedback_boost(rows: list[dict[str, Any]]) -> list[dict[str, A
 def get_recommendations(db: GraphDBClient, req: RecommendationRequest) -> list[dict[str, Any]]:
     text = (req.problem_text or "").strip()
     recommendation_rows = bindings_to_rows(
-        db.select(build_recommendation_query(req, include_limit=not bool(text)))
+        select_recommendations(db, req, include_limit=not bool(text))
     )
     if not text:
         return _apply_method_feedback_boost(recommendation_rows)
 
     try:
-        raw_similarity_rows = db.select(build_similarity_articles_methods_query(req))
+        raw_similarity_rows = select_similarity_articles_methods(db, req)
         similarity_rows = bindings_to_rows(raw_similarity_rows)
         signals = compute_similarity_method_signals(similarity_rows, text)
         pre_ranked_rows = apply_similarity_pre_ranking(
@@ -71,7 +71,7 @@ def get_similarity_debug(db: GraphDBClient, req: RecommendationRequest) -> dict[
             "crossEncoderTopArticles": [],
         }
 
-    raw_similarity_rows = db.select(build_similarity_articles_methods_query(req))
+    raw_similarity_rows = select_similarity_articles_methods(db, req)
     similarity_rows = bindings_to_rows(raw_similarity_rows)
     signals = compute_similarity_method_signals(similarity_rows, text)
     cross_encoder_top_articles = get_cached_cross_encoder_rerank(
@@ -87,12 +87,12 @@ def get_similarity_debug(db: GraphDBClient, req: RecommendationRequest) -> dict[
 
 
 def get_method_details(db: GraphDBClient, req: RecommendationDetailsRequest) -> dict[str, Any]:
-    raw_context = db.select(build_details_context_query(req))
+    raw_context = select_details_context(db, req)
     context_rows = bindings_to_rows(raw_context)
     context_row = context_rows[0] if context_rows else {}
 
     if req.performance_prefs or req.task_iri:
-        raw_matches = db.select(build_details_matches_query(req))
+        raw_matches = select_details_matches(db, req)
     else:
         raw_matches = {"results": {"bindings": []}}
 
@@ -118,7 +118,7 @@ def get_method_details(db: GraphDBClient, req: RecommendationDetailsRequest) -> 
 
 
 def get_ranked_articles(db: GraphDBClient, req: RecommendationDetailsRequest) -> list[dict[str, Any]]:
-    raw_articles = db.select(build_details_articles_query(req))
+    raw_articles = select_details_articles(db, req)
     articles = bindings_to_rows(raw_articles)
     article_items = [
         {"article": article.get("article"), "doi": article.get("doi"), "label": article.get("label")}
@@ -131,7 +131,7 @@ def get_ranked_articles(db: GraphDBClient, req: RecommendationDetailsRequest) ->
         return ranked_articles[:10]
 
     try:
-        raw_similarity_rows = db.select(build_similarity_articles_methods_query(req))
+        raw_similarity_rows = select_similarity_articles_methods(db, req)
         similarity_rows = bindings_to_rows(raw_similarity_rows)
         signals = compute_similarity_method_signals(similarity_rows, text)
         cross_reranked_top50 = get_cached_cross_encoder_rerank(

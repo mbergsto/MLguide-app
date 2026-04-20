@@ -5,7 +5,7 @@ from typing import Any
 import psycopg
 
 from app.persistence.postgres import get_postgres_connection
-from app.persistence.users_repository import ensure_users_table
+from app.persistence.users_pg_repository import ensure_users_table
 
 
 def _ensure_method_feedback_table(conn: psycopg.Connection) -> None:

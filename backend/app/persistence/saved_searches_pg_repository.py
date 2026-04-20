@@ -5,7 +5,7 @@ from typing import Any
 import psycopg
 
 from app.persistence.postgres import get_postgres_connection
-from app.persistence.users_repository import ensure_users_table, user_exists
+from app.persistence.users_pg_repository import ensure_users_table, user_exists
 
 
 def _ensure_saved_searches_table(conn: psycopg.Connection) -> None:

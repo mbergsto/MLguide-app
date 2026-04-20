@@ -3,11 +3,11 @@ from __future__ import annotations
 from typing import Any
 
 from app.core.settings import settings
-from app.persistence import feedback_repository
+from app.persistence import feedback_pg_repository
 
 
 def create_method_feedback(payload: dict[str, Any]) -> dict[str, Any]:
-    return feedback_repository.create_method_feedback(payload)
+    return feedback_pg_repository.create_method_feedback(payload)
 
 
 def get_smoothed_feedback_score_map(approach_iris: list[str]) -> dict[str, float]:
@@ -15,7 +15,7 @@ def get_smoothed_feedback_score_map(approach_iris: list[str]) -> dict[str, float
     if not approach_iris:
         return {}
 
-    rows = feedback_repository.get_feedback_rating_rows(approach_iris)
+    rows = feedback_pg_repository.get_feedback_rating_rows(approach_iris)
 
     prior_strength = max(float(settings.ranking_feedback_prior_strength), 0.0)
     prior_mean = float(settings.ranking_feedback_prior_mean)

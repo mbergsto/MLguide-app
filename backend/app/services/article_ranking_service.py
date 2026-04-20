@@ -12,7 +12,7 @@ import numpy as np
 from sentence_transformers import SentenceTransformer, CrossEncoder
 
 from app.core.settings import settings
-from app.persistence import article_embeddings_repository
+from app.persistence import article_embeddings_pg_repository
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -72,12 +72,12 @@ def rank_articles_by_problem_text(
         query_vector = np.asarray(query_vector, dtype=np.float32).reshape(-1)
 
         query_vector_literal = _to_pgvector_literal(query_vector)
-        abstract_distances = article_embeddings_repository.fetch_distances(
+        abstract_distances = article_embeddings_pg_repository.fetch_distances(
             "abstract_embeddings",
             dois,
             query_vector_literal,
         )
-        title_distances = article_embeddings_repository.fetch_distances(
+        title_distances = article_embeddings_pg_repository.fetch_distances(
             "title_embeddings",
             dois,
             query_vector_literal,
@@ -249,7 +249,7 @@ def rerank_articles_by_cross_encoder(
 
     try:
         dois = [str(a.get("doi") or "").strip() for a in articles if a.get("doi")]
-        abstracts_by_doi = article_embeddings_repository.fetch_abstracts(dois)
+        abstracts_by_doi = article_embeddings_pg_repository.fetch_abstracts(dois)
 
         pairs: list[tuple[str, str]] = []
         for article in articles:
