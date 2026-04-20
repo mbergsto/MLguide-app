@@ -4,7 +4,7 @@ The backend is a FastAPI application.
 
 It provides API endpoints for:
 
-- SPARQL queries and updates
+- GraphDB health checks
 - metadata used by the frontend
 - method recommendations
 - method details and ranked articles
@@ -19,11 +19,13 @@ The backend reads from GraphDB and PostgreSQL.
 ```text
 backend/
 +-- main.py                 FastAPI app entry point
-+-- app/settings.py         Environment-based settings
 +-- app/routers/            API route definitions
-+-- app/services/           Recommendation, ranking, feedback, and user logic
-+-- app/graphdb.py          GraphDB client
-+-- app/postgres.py         PostgreSQL connection helper
++-- app/services/           Business logic
++-- app/schemas/            Pydantic request/response models
++-- app/persistence/        GraphDB and PostgreSQL access
++-- app/core/settings.py    Environment-based settings
++-- app/persistence/graphdb.py   GraphDB client
++-- app/persistence/postgres.py  PostgreSQL connection helper
 +-- requirements.txt        Python dependencies
 +-- Dockerfile              Docker image for the backend
 ```
@@ -42,7 +44,7 @@ EMBEDDING_MODEL_NAME=sentence-transformers/all-mpnet-base-v2
 SECRET_KEY=change-me
 ```
 
-There are also ranking settings in `app/settings.py`, such as weights, cache size, and model names.
+There are also ranking settings in `app/core/settings.py`, such as weights, cache size, and model names.
 
 ## Local Setup
 
@@ -92,6 +94,8 @@ The app registers these route groups:
 /feedback
 ```
 
+`/sparql` only exposes a GraphDB health route. It is not a general SPARQL query API.
+
 Useful endpoints include:
 
 ```text
@@ -112,6 +116,10 @@ http://localhost:8000/docs
 
 ## Notes
 
+- Services contain business flow.
+- Persistence repositories contain GraphDB and PostgreSQL access.
+- GraphDB repository files use `_graphdb_repository.py`.
+- PostgreSQL repository files use `_pg_repository.py`.
 - The recommendation service uses GraphDB for ontology-based matching.
 - Article ranking uses PostgreSQL/pgvector embeddings.
 - Some tables are created by service code when needed, but database setup should still be kept in SQL updates where possible.
