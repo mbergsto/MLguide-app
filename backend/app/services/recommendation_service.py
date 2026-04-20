@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from app.graphdb import GraphDBClient
+from app.persistence.graphdb import GraphDBClient
 from app.schemas.recommendations import RecommendationDetailsRequest, RecommendationRequest
 from app.services.article_ranking_service import (
     apply_similarity_pre_ranking,

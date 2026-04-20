@@ -4,7 +4,7 @@ from typing import Any
 
 import psycopg
 
-from app.postgres import get_postgres_connection
+from app.persistence.postgres import get_postgres_connection
 
 
 def _ensure_activity_events_table(conn: psycopg.Connection) -> None:

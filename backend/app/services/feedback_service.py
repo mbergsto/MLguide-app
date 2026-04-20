@@ -4,8 +4,8 @@ from typing import Any
 
 import psycopg
 
-from app.postgres import get_postgres_connection
-from app.settings import settings
+from app.persistence.postgres import get_postgres_connection
+from app.core.settings import settings
 
 
 def _ensure_users_table(conn: psycopg.Connection) -> None:

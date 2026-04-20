@@ -1,4 +1,4 @@
-from app.graphdb import GraphDBClient
+from app.persistence.graphdb import GraphDBClient
 from app.services.sparql_templates import PREFIXES
 from app.services.sparql_results import bindings_to_rows, rows_to_options
 

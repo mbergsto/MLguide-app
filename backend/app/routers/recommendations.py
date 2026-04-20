@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from requests.exceptions import ReadTimeout, Timeout
 
 from app.dependencies import get_graphdb
-from app.graphdb import GraphDBClient
+from app.persistence.graphdb import GraphDBClient
 from app.schemas.recommendations import RecommendationDetailsRequest, RecommendationRequest
 from app.services import recommendation_service
 

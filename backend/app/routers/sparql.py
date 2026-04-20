@@ -4,7 +4,7 @@ import requests
 from fastapi import APIRouter, Depends, HTTPException
 
 from app.dependencies import get_graphdb
-from app.graphdb import GraphDBClient
+from app.persistence.graphdb import GraphDBClient
 from app.schemas.sparql import SparqlQuery, SparqlUpdate
 
 router = APIRouter()

@@ -2,7 +2,7 @@ import requests
 from fastapi import APIRouter, Depends, HTTPException
 
 from app.dependencies import get_graphdb
-from app.graphdb import GraphDBClient
+from app.persistence.graphdb import GraphDBClient
 from app.services import meta_service
 
 router = APIRouter()

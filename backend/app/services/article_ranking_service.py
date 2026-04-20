@@ -11,8 +11,8 @@ import time
 import numpy as np
 from sentence_transformers import SentenceTransformer, CrossEncoder
 
-from app.postgres import get_postgres_connection
-from app.settings import settings
+from app.persistence.postgres import get_postgres_connection
+from app.core.settings import settings
 
 logger = logging.getLogger("uvicorn.error")
 
