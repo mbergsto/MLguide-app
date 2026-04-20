@@ -1,19 +1,10 @@
-import requests
-from fastapi import HTTPException
-
 from app.graphdb import GraphDBClient
 from app.services.sparql_templates import PREFIXES
 from app.services.sparql_results import bindings_to_rows, rows_to_options
 
 
 def _run_select(db: GraphDBClient, sparql: str):
-    try:
-        return db.select(sparql)
-    except requests.HTTPError as e:
-        detail = getattr(getattr(e, "response", None), "text", str(e))
-        raise HTTPException(status_code=502, detail=f"GraphDB error: {detail}")
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    return db.select(sparql)
 
 
 def _select_options(db: GraphDBClient, sparql: str):
