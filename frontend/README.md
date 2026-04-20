@@ -22,9 +22,11 @@ frontend/
 +-- app/pages/method_details.py       Method details page
 +-- app/config/config.py              Frontend settings
 +-- app/integrations/api.py           Backend API client
++-- app/integrations/github_notebook_client.py  GitHub notebook upload client
 +-- app/services/                     Frontend service layer
 +-- app/ui/                           Streamlit UI rendering code
-+-- app/domain/models.py              Pydantic models
++-- app/utils/state_helpers.py        Streamlit session state helpers
++-- app/models/models.py              Pydantic frontend models
 +-- templates/                        Notebook and method templates
 +-- requirements.txt                  Python dependencies
 +-- Dockerfile                        Docker image for the frontend
@@ -108,5 +110,5 @@ The frontend uses these templates when building generated notebook content.
 
 - `app/integrations/api.py` contains the client wrapper for backend calls.
 - `app/config/config.py` is the first place to check when changing frontend settings.
-- `app/ui/` contains most of the Streamlit layout code.
-- `app/services/` contains business logic used by the UI.
+- `app/ui/` should stay focused on rendering Streamlit UI.
+- `app/services/` contains frontend logic for API calls, feedback payloads, notebooks, saved searches, and method details.

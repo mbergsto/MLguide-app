@@ -1,8 +1,10 @@
+# Helpers for converting SPARQL JSON into simple Python data.
+
 from typing import Any, Dict, List
 
 
 def parse_value(binding: Dict[str, Any]) -> Any:
-    """Convert a SPARQL binding value into a plain Python value."""
+    # Convert a SPARQL binding value into a plain Python value.
     value = binding.get("value")
     datatype = binding.get("datatype")
 
@@ -29,7 +31,7 @@ def parse_value(binding: Dict[str, Any]) -> Any:
 
 
 def bindings_to_rows(raw: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """Transform SPARQL JSON bindings into a list of plain dictionaries."""
+    # Turn SPARQL JSON bindings into plain dictionaries.
     bindings = raw.get("results", {}).get("bindings", [])
     rows: List[Dict[str, Any]] = []
 
@@ -43,7 +45,7 @@ def bindings_to_rows(raw: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 
 def rows_to_options(rows: List[Dict[str, Any]]) -> List[Dict[str, str]]:
-    """Convert rows into [{iri, label}] option objects for UI use."""
+    # Convert rows into option objects for the frontend.
     options: List[Dict[str, str]] = []
 
     for r in rows:

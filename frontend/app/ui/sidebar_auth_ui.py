@@ -2,16 +2,8 @@ from __future__ import annotations
 
 import streamlit as st
 
-from integrations.api import ApiConfig, ApiClient, ApiError
 
-
-AUTH_USER_KEY = "auth_user"
-AUTH_ERROR_KEY = "auth_error"
-
-
-def render_sidebar_auth(cfg: ApiConfig) -> None:
-    user = st.session_state.get(AUTH_USER_KEY)
-
+def render_sidebar_auth(user: dict | None, error_message: str | None = None) -> tuple[str | None, str | None]:
     with st.sidebar:
         st.markdown("### User" if user else "### Log in")
 
@@ -19,12 +11,9 @@ def render_sidebar_auth(cfg: ApiConfig) -> None:
             username = user.get("username", "")
             st.markdown(f"👤 **{username}**")
             if st.button("Log out", key="sidebar_logout", width='stretch'):
-                st.session_state.pop(AUTH_USER_KEY, None)
-                st.session_state.pop(AUTH_ERROR_KEY, None)
-                st.rerun()
-            return
+                return "logout", None
+            return None, None
 
-        error_message = st.session_state.pop(AUTH_ERROR_KEY, None)
         if error_message:
             st.error(error_message)
 
@@ -36,26 +25,7 @@ def render_sidebar_auth(cfg: ApiConfig) -> None:
             )
             submitted = st.form_submit_button("Log in", width='stretch')
 
-        if not submitted:
-            return
+        if submitted:
+            return "login", username or ""
 
-        clean_username = (username or "").strip()
-        if not clean_username:
-            st.session_state[AUTH_ERROR_KEY] = "Please enter a username."
-            st.rerun()
-        if len(clean_username) < 4:
-            st.session_state[AUTH_ERROR_KEY] = "Username must be at least 4 characters."
-            st.rerun()
-
-        try:
-            with ApiClient(cfg) as client:
-                logged_in_user = client.users.login(clean_username)
-            st.session_state[AUTH_USER_KEY] = logged_in_user.model_dump()
-            st.rerun()
-        except ApiError as exc:
-            detail = exc.body.get("detail") if isinstance(exc.body, dict) else str(exc.body or "")
-            st.session_state[AUTH_ERROR_KEY] = detail or "Login failed"
-            st.rerun()
-        except Exception:
-            st.session_state[AUTH_ERROR_KEY] = "Login failed"
-            st.rerun()
+    return None, None

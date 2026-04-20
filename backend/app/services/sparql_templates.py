@@ -1,3 +1,5 @@
+# Shared SPARQL prefixes.
+
 PREFIXES = """
 PREFIX mla:  <http://example.com/ml-articles/>
 PREFIX :     <http://h-da.de/ml-ontology/>

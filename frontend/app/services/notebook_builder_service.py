@@ -1,3 +1,5 @@
+# Convert notebook code into ipynb JSON.
+
 from __future__ import annotations
 
 from typing import Any

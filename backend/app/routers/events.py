@@ -1,26 +1,14 @@
-from __future__ import annotations
+# Routes for recording user activity events.
 
-from datetime import datetime
-from uuid import UUID
+from __future__ import annotations
 
 import psycopg
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
 
+from app.schemas.events import ActivityEventCreateRequest, ActivityEventResponse
 from app.services import activity_event_service
 
 router = APIRouter()
-
-
-class ActivityEventCreateRequest(BaseModel):
-    session_id: UUID
-    event_type: str = Field(min_length=1, max_length=64)
-    event_name: str = Field(min_length=1, max_length=128)
-
-
-class ActivityEventResponse(ActivityEventCreateRequest):
-    id: int
-    created_at: datetime
 
 
 @router.post("", response_model=ActivityEventResponse)

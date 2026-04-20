@@ -1,13 +1,29 @@
+# Fetch recommendation data from the backend.
+
 from __future__ import annotations
 
-from integrations.api import ApiClient, ApiConfig
-from domain.models import (
+from collections.abc import Callable
+from typing import TypeVar
+
+from integrations.api import ApiClient, ApiConfig, ApiError
+from models.models import (
     ArticleItem,
     RecommendationDetailsResponse,
     RecommendationRequest,
     RecommendationItem,
     Option,
 )
+from services.errors import ServiceError, api_error_message
+
+
+T = TypeVar("T")
+
+
+def _run_api(call: Callable[[], T], fallback: str) -> T:
+    try:
+        return call()
+    except ApiError as exc:
+        raise ServiceError(api_error_message(exc, fallback)) from exc
 
 
 def fetch_meta_options(cfg: ApiConfig) -> tuple[
@@ -16,23 +32,32 @@ def fetch_meta_options(cfg: ApiConfig) -> tuple[
     list[Option],
     list[Option],
 ]:
-    with ApiClient(cfg) as client:
-        return (
-            client.meta.areas(),
-            client.meta.tasks(),
-            client.meta.dataset_types(),
-            client.meta.performance(),
-        )
+    def call() -> tuple[list[Option], list[Option], list[Option], list[Option]]:
+        with ApiClient(cfg) as client:
+            return (
+                client.meta.areas(),
+                client.meta.tasks(),
+                client.meta.dataset_types(),
+                client.meta.performance(),
+            )
+
+    return _run_api(call, "Unable to load metadata")
 
 
 def fetch_tasks(cfg: ApiConfig, area_iri: str | None = None) -> list[Option]:
-    with ApiClient(cfg) as client:
-        return client.meta.tasks(area_iri=area_iri)
+    def call() -> list[Option]:
+        with ApiClient(cfg) as client:
+            return client.meta.tasks(area_iri=area_iri)
+
+    return _run_api(call, "Unable to load tasks")
 
 
 def fetch_recommendations(cfg: ApiConfig, req: RecommendationRequest) -> list[RecommendationItem]:
-    with ApiClient(cfg) as client:
-        return client.recommendations.recommend(req)
+    def call() -> list[RecommendationItem]:
+        with ApiClient(cfg) as client:
+            return client.recommendations.recommend(req)
+
+    return _run_api(call, "Unable to load recommendations")
 
 
 def fetch_method_details(
@@ -40,8 +65,11 @@ def fetch_method_details(
     req: RecommendationRequest,
     approach_iri: str,
 ) -> RecommendationDetailsResponse:
-    with ApiClient(cfg) as client:
-        return client.recommendations.details(req, approach_iri)
+    def call() -> RecommendationDetailsResponse:
+        with ApiClient(cfg) as client:
+            return client.recommendations.details(req, approach_iri)
+
+    return _run_api(call, "Unable to load method details")
 
 
 def fetch_method_ranked_articles(
@@ -49,13 +77,19 @@ def fetch_method_ranked_articles(
     req: RecommendationRequest,
     approach_iri: str,
 ) -> list[ArticleItem]:
-    with ApiClient(cfg) as client:
-        return client.recommendations.ranked_articles(req, approach_iri)
+    def call() -> list[ArticleItem]:
+        with ApiClient(cfg) as client:
+            return client.recommendations.ranked_articles(req, approach_iri)
+
+    return _run_api(call, "Unable to load ranked articles")
 
 
 def fetch_similarity_pre_ranking_debug(
     cfg: ApiConfig,
     req: RecommendationRequest,
 ) -> dict:
-    with ApiClient(cfg) as client:
-        return client.recommendations.debug_similarity_pre_ranking(req)
+    def call() -> dict:
+        with ApiClient(cfg) as client:
+            return client.recommendations.debug_similarity_pre_ranking(req)
+
+    return _run_api(call, "Unable to load debug data")

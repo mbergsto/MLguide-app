@@ -3,8 +3,8 @@ from __future__ import annotations
 import streamlit as st
 
 from config.config import settings
-from domain.models import Option, RecommendationItem
-from ui import about_ui
+from models.models import Option, RecommendationItem
+from ui import about_ui, how_to_ui
 from utils.state_helpers import ensure_multi_select_state, ensure_single_select_state
 
 

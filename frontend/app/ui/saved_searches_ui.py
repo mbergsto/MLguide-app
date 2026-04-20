@@ -4,23 +4,10 @@ from datetime import datetime
 
 import streamlit as st
 
-from domain.models import SavedSearch, SavedSearchPayload
-from integrations.api import ApiClient, ApiConfig, ApiError
-from ui.sidebar_auth_ui import AUTH_USER_KEY
+from models.models import SavedSearch
 
 
-SIDEBAR_SAVED_SEARCHES_ERROR_KEY = "sidebar_saved_searches_error"
-SIDEBAR_SAVED_SEARCHES_INFO_KEY = "sidebar_saved_searches_info"
 SIDEBAR_SAVED_SEARCHES_LOAD_SELECT_KEY = "sidebar_saved_searches_load_select"
-AUTO_FETCH_AFTER_SAVED_SEARCH_LOAD_KEY = "auto_fetch_after_saved_search_load"
-
-
-def _current_user_id() -> int | None:
-    user = st.session_state.get(AUTH_USER_KEY)
-    if not isinstance(user, dict):
-        return None
-    user_id = user.get("id")
-    return user_id if isinstance(user_id, int) else None
 
 
 def _format_saved_time(raw: str) -> str:
@@ -33,91 +20,46 @@ def _format_saved_time(raw: str) -> str:
 
 def _saved_search_label(search: SavedSearch) -> str:
     text = (search.problem_text or "").strip()
-    snippet = (text[:28] + "...") if len(text) > 28 else (text or "no-description")
-    return snippet
+    return (text[:28] + "...") if len(text) > 28 else (text or "no-description")
 
 
-def _apply_saved_search_to_home_form(search: SavedSearch) -> None:
-    st.session_state["hp_area"] = search.area_iri or ""
-    st.session_state["hp_task"] = search.task_iri or ""
-    st.session_state["hp_dataset_type"] = search.dataset_type_iri or ""
-    st.session_state["hp_performance"] = list(search.performance_prefs or [])
-    st.session_state["hp_problem_text"] = search.problem_text or ""
-    st.session_state[AUTO_FETCH_AFTER_SAVED_SEARCH_LOAD_KEY] = True
-
-    st.session_state.pop("last_rows", None)
-    st.session_state.pop("last_request_payload", None)
-    st.session_state.pop("selected_approach_iri", None)
-
-
-def render_save_search_action(cfg: ApiConfig, search_payload: dict) -> None:
-    user_id = _current_user_id()
-    if user_id is None:
-        return
-
+def render_save_search_action(is_logged_in: bool) -> bool:
+    if not is_logged_in:
+        return False
     st.caption("Logged in users can save this search for later.")
-    if not st.button("Save this search", key="save_current_search_button"):
-        return
-
-    payload = SavedSearchPayload.model_validate(search_payload)
-
-    try:
-        with ApiClient(cfg) as client:
-            saved = client.users.save_search(user_id=user_id, payload=payload)
-        st.session_state[SIDEBAR_SAVED_SEARCHES_INFO_KEY] = f"Saved search #{saved.id}"
-        st.session_state.pop(SIDEBAR_SAVED_SEARCHES_ERROR_KEY, None)
-        st.rerun()
-    except ApiError as exc:
-        detail = exc.body.get("detail") if isinstance(exc.body, dict) else str(exc.body or "")
-        st.session_state[SIDEBAR_SAVED_SEARCHES_ERROR_KEY] = detail or "Failed to save search"
-        st.rerun()
-    except Exception:
-        st.session_state[SIDEBAR_SAVED_SEARCHES_ERROR_KEY] = "Failed to save search"
-        st.rerun()
+    return st.button("Save this search", key="save_current_search_button")
 
 
-def render_sidebar_saved_searches(cfg: ApiConfig, *, navigate_home_on_load: bool = False) -> None:
-    user_id = _current_user_id()
-    if user_id is None:
-        return
-
+def render_sidebar_saved_searches(
+    searches: list[SavedSearch] | None,
+    *,
+    info_message: str | None = None,
+    error_message: str | None = None,
+) -> SavedSearch | None:
     with st.sidebar:
         st.markdown("### Saved searches")
 
-        info_message = st.session_state.pop(SIDEBAR_SAVED_SEARCHES_INFO_KEY, None)
         if info_message:
             st.success(info_message)
-
-        error_message = st.session_state.pop(SIDEBAR_SAVED_SEARCHES_ERROR_KEY, None)
         if error_message:
             st.error(error_message)
-
-        try:
-            with ApiClient(cfg) as client:
-                searches = client.users.list_saved_searches(user_id=user_id, limit=10)
-        except ApiError as exc:
-            detail = exc.body.get("detail") if isinstance(exc.body, dict) else str(exc.body or "")
-            st.caption(detail or "Unable to load saved searches")
-            return
-        except Exception:
-            st.caption("Unable to load saved searches")
-            return
-
+        if searches is None:
+            return None
         if not searches:
             st.caption("No saved searches yet.")
-            return
+            return None
 
         st.table(
             [
                 {
-                    "Saved": _format_saved_time(s.created_at),
-                    "Problem": ((s.problem_text or "").strip()[:32] or "-"),
+                    "Saved": _format_saved_time(search.created_at),
+                    "Problem": ((search.problem_text or "").strip()[:32] or "-"),
                 }
-                for s in searches
+                for search in searches
             ]
         )
 
-        by_id = {s.id: s for s in searches}
+        by_id = {search.id: search for search in searches}
         selected_id = st.selectbox(
             "Select saved search",
             options=list(by_id.keys()),
@@ -127,9 +69,6 @@ def render_sidebar_saved_searches(cfg: ApiConfig, *, navigate_home_on_load: bool
         )
 
         if st.button("Load selected", key="sidebar_load_saved_search", width='stretch'):
-            selected = by_id[selected_id]
-            _apply_saved_search_to_home_form(selected)
-            if navigate_home_on_load:
-                st.switch_page("home_page.py")
-                st.stop()
-            st.rerun()
+            return by_id[selected_id]
+
+    return None

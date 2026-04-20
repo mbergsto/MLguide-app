@@ -8,7 +8,7 @@ from urllib.parse import quote
 import httpx
 from pydantic import BaseModel
 
-from domain.models import (
+from models.models import (
     ActivityEvent,
     ActivityEventCreate,
     MethodFeedback,

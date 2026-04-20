@@ -21,7 +21,7 @@ https://github.com/user-attachments/assets/dc3b4c38-18fd-4e46-8597-667e920b1867
 
 ```text
 .
-+-- backend/             FastAPI API and recommendation services
++-- backend/             FastAPI API, services, schemas, and persistence layer
 +-- frontend/            Streamlit application
 +-- article-retrieval/   Scopus retrieval and article processing pipeline
 +-- ontology/            TTL ontology files, SPARQL updates, Wikidata matching
@@ -135,7 +135,7 @@ At a high level:
 3. The pipeline extracts ML methods and classifies ML paradigms.
 4. Article abstracts and embeddings are stored in PostgreSQL.
 5. Article and method links are uploaded to GraphDB.
-6. The backend reads from GraphDB and PostgreSQL.
+6. The backend services read from GraphDB and PostgreSQL through persistence repositories.
 7. The frontend calls the backend and displays recommendations.
 
 ## Notes

@@ -1,222 +1,161 @@
-from typing import List, Optional
-from pydantic import BaseModel, Field
+# Business logic for recommendations and method detail pages.
 
-from app.services.sparql_templates import PREFIXES
+from __future__ import annotations
 
-SUPPRESS_GENERIC_NEURAL_NETWORK_FILTER = """
-      FILTER NOT EXISTS {
-        FILTER(LCASE(STR(?methodLabel)) = "neural network")
-        ?article mla:mentionsMethod ?specificMethod .
-        ?specificMethod rdfs:label ?specificMethodLabel .
-        FILTER(?specificMethod != ?method)
-        FILTER(CONTAINS(LCASE(STR(?specificMethodLabel)), "neural network"))
-        FILTER(LCASE(STR(?specificMethodLabel)) != "neural network")
-      }
-"""
+import logging
+from typing import Any
 
+from app.persistence.graphdb import GraphDBClient
+from app.persistence.recommendations_graphdb_repository import (
+    select_details_articles,
+    select_details_context,
+    select_details_matches,
+    select_recommendations,
+    select_similarity_articles_methods,
+)
+from app.schemas.recommendations import RecommendationDetailsRequest, RecommendationRequest
+from app.services.article_ranking_service import (
+    apply_similarity_pre_ranking,
+    compute_similarity_method_signals,
+    get_cached_cross_encoder_rerank,
+    rank_articles_by_problem_text,
+)
+from app.services.feedback_service import apply_feedback_boost, get_smoothed_feedback_score_map
+from app.services.sparql_results import bindings_to_rows
 
-class RecommendationRequest(BaseModel):
-    problem_text: Optional[str] = None
-    area_iri: Optional[str] = None
-    max_results: int = Field(default=15, ge=1)
-    task_iri: Optional[str] = None
-    dataset_type_iri: Optional[str] = None
-    performance_prefs: List[str] = Field(default_factory=list)
-
-
-class RecommendationDetailsRequest(RecommendationRequest):
-    approach_iri: str
-
-def build_recommendation_query(req: RecommendationRequest, include_limit: bool = True) -> str:
-    performance = ""
-    task = ""
-    dataset_type = ""
-    article_area_filter = ""
-
-    if req.performance_prefs:
-        perf_vals = " ".join(f"<{p}>" for p in req.performance_prefs)
-        performance = f"""
-        OPTIONAL {{
-          ?approach :performance ?perfMatch .
-          VALUES ?perfMatch {{ {perf_vals} }}
-          OPTIONAL {{ ?perfMatch skos:prefLabel ?perfMatchLabel }}
-        }}
-        """
-
-    if req.task_iri:
-        task = f"""
-        OPTIONAL {{
-          ?approach :used_for ?taskMatch .
-          FILTER(?taskMatch = <{req.task_iri}>)
-        }}
-        """
-
-    if req.area_iri:
-        article_area_filter = f"""
-        VALUES ?area {{ <{req.area_iri}> }}
-        ?article mla:ml_area ?area .
-        """
-
-    if req.dataset_type_iri:
-        dataset_type = f"""
-        OPTIONAL {{
-          ?approach :used_for ?datasetTaskMatch .
-          ?datasetTaskMatch :has_dataset_type ?datasetTypeMatch .
-          FILTER(?datasetTypeMatch = <{req.dataset_type_iri}>)
-        }}
-        """
-
-    limit_clause = f"LIMIT {req.max_results}" if include_limit else ""
-
-    return PREFIXES + f"""
-    SELECT
-      ?method ?methodLabel
-      ?approach ?approachLabel
-      (COUNT(DISTINCT ?article) AS ?supportingArticles)
-      (COUNT(DISTINCT ?perfMatch) AS ?performanceMatches)
-      (GROUP_CONCAT(DISTINCT COALESCE(?perfMatchLabel, STR(?perfMatch)); separator=" || ") AS ?performanceLabels)
-      (COUNT(DISTINCT ?taskMatch) AS ?taskMatch)
-      (COUNT(DISTINCT ?datasetTaskMatch) AS ?datasetTypeMatch)
-      (SAMPLE(?noteLabels) AS ?noteLabels)
-    WHERE {{
-      ?article a mla:Article ;
-              mla:mentionsMethod ?method .
-      {article_area_filter}
-
-      OPTIONAL {{ ?method rdfs:label ?methodLabel }}
-      {SUPPRESS_GENERIC_NEURAL_NETWORK_FILTER}
-
-      ?method skos:exactMatch ?approach .
-      OPTIONAL {{ ?approach skos:prefLabel ?approachLabel }}
-
-      {performance}
-      {task}
-      {dataset_type}
-
-      OPTIONAL {{
-        SELECT ?approach
-               (GROUP_CONCAT(DISTINCT ?noteEntry; separator=" || ") AS ?noteLabels)
-        WHERE {{
-          VALUES (?rel ?relLabel) {{
-            (:possible_if "Possible if")
-            (:not_possible_if "Not possible if")
-            (:recommended_if "Recommended if")
-            (:not_recommended_if "Not recommended if")
-          }}
-          ?approach ?rel ?condAny .
-          OPTIONAL {{ ?condAny skos:prefLabel ?condAnyLabel }}
-          BIND(COALESCE(?condAnyLabel, STR(?condAny)) AS ?condText)
-          BIND(CONCAT(?relLabel, ": ", ?condText) AS ?noteEntry)
-        }}
-        GROUP BY ?approach
-      }}
-    }}
-    GROUP BY ?method ?methodLabel ?approach ?approachLabel
-    ORDER BY
-      DESC(?taskMatch)
-      DESC(?performanceMatches)
-      DESC(?datasetTypeMatch)
-      DESC(?supportingArticles)
-    {limit_clause}
-    """
+logger = logging.getLogger("uvicorn.error")
 
 
-def build_details_articles_query(req: RecommendationDetailsRequest) -> str:
-    article_area_filter = ""
-    if req.area_iri:
-        article_area_filter = f"""
-        VALUES ?area {{ <{req.area_iri}> }}
-        ?article mla:ml_area ?area .
-        """
-
-    return PREFIXES + f"""
-    SELECT DISTINCT ?article ?doi ?label WHERE {{
-      ?article a mla:Article ;
-              mla:mentionsMethod ?method ;
-              schema:doi ?doi .
-      {article_area_filter}
-      
-      ?method skos:exactMatch <{req.approach_iri}> .
-      OPTIONAL {{ ?method rdfs:label ?methodLabel }}
-      {SUPPRESS_GENERIC_NEURAL_NETWORK_FILTER}
-
-      OPTIONAL {{ ?article dct:title ?label }}
-    }}
-    ORDER BY LCASE(STR(?doi))
-    """
+def _apply_method_feedback_boost(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    try:
+        approach_iris = [
+            str(row.get("approach") or "").strip()
+            for row in rows
+            if row.get("approach")
+        ]
+        feedback_scores = get_smoothed_feedback_score_map(approach_iris)
+        return apply_feedback_boost(rows, feedback_scores)
+    except Exception as exc:
+        logger.warning("Failed feedback ranking boost: %s", exc)
+        return rows
 
 
-def build_details_matches_query(req: RecommendationDetailsRequest) -> str:
-    perf_vals = " ".join(f"<{p}>" for p in req.performance_prefs) if req.performance_prefs else ""
+def get_recommendations(db: GraphDBClient, req: RecommendationRequest) -> list[dict[str, Any]]:
+    text = (req.problem_text or "").strip()
+    recommendation_rows = bindings_to_rows(
+        select_recommendations(db, req, include_limit=not bool(text))
+    )
+    if not text:
+        return _apply_method_feedback_boost(recommendation_rows)
 
-    blocks = []
-
-    if req.performance_prefs:
-        blocks.append(f"""
-        OPTIONAL {{
-          <{req.approach_iri}> :performance ?perf .
-          VALUES ?perf {{ {perf_vals} }}
-          OPTIONAL {{ ?perf skos:prefLabel ?perfLabel }}
-        }}
-        """)
-
-    if req.task_iri:
-        blocks.append(f"""
-        OPTIONAL {{
-          <{req.approach_iri}> :used_for ?task .
-          FILTER(?task = <{req.task_iri}>)
-          OPTIONAL {{ ?task skos:prefLabel ?taskLabel }}
-        }}
-        """)
-
-    where = "\n".join(blocks) if blocks else ""
-
-    return PREFIXES + f"""
-    SELECT DISTINCT ?perf ?perfLabel ?task ?taskLabel WHERE {{
-      {where}
-    }}
-    """
+    try:
+        raw_similarity_rows = select_similarity_articles_methods(db, req)
+        similarity_rows = bindings_to_rows(raw_similarity_rows)
+        signals = compute_similarity_method_signals(similarity_rows, text)
+        pre_ranked_rows = apply_similarity_pre_ranking(
+            recommendation_rows,
+            signals.get("approach_score_map", {}),
+            signals.get("approach_count_map", {}),
+        )
+        return _apply_method_feedback_boost(pre_ranked_rows)[: req.max_results]
+    except Exception as exc:
+        logger.warning("Failed similarity pre-ranking: %s", exc)
+        return _apply_method_feedback_boost(recommendation_rows)[: req.max_results]
 
 
-def build_details_context_query(req: RecommendationDetailsRequest) -> str:
-    return PREFIXES + f"""
-    SELECT
-      (SAMPLE(?commentRaw) AS ?description)
-      (SAMPLE(STR(?seeAlsoRaw)) AS ?seeAlso)
-    WHERE {{
-      OPTIONAL {{ <{req.approach_iri}> rdfs:comment ?commentRaw }}
-      OPTIONAL {{ <{req.approach_iri}> rdfs:seeAlso ?seeAlsoRaw }}
-    }}
-    """
+def get_similarity_debug(db: GraphDBClient, req: RecommendationRequest) -> dict[str, Any]:
+    text = (req.problem_text or "").strip()
+    if not text:
+        return {
+            "topArticles": [],
+            "methodMentions": [],
+            "approachMentionCounts": [],
+            "crossEncoderTopArticles": [],
+        }
+
+    raw_similarity_rows = select_similarity_articles_methods(db, req)
+    similarity_rows = bindings_to_rows(raw_similarity_rows)
+    signals = compute_similarity_method_signals(similarity_rows, text)
+    cross_encoder_top_articles = get_cached_cross_encoder_rerank(
+        signals.get("top_articles", []),
+        text,
+    )
+    return {
+        "topArticles": signals.get("top_articles", []),
+        "methodMentions": signals.get("method_mentions", []),
+        "approachMentionCounts": signals.get("approach_counts", []),
+        "crossEncoderTopArticles": cross_encoder_top_articles,
+    }
 
 
-def build_similarity_articles_methods_query(req: RecommendationRequest) -> str:
-    article_area_filter = ""
-    if req.area_iri:
-        article_area_filter = f"""
-        VALUES ?area {{ <{req.area_iri}> }}
-        ?article mla:ml_area ?area .
-        """
+def get_method_details(db: GraphDBClient, req: RecommendationDetailsRequest) -> dict[str, Any]:
+    raw_context = select_details_context(db, req)
+    context_rows = bindings_to_rows(raw_context)
+    context_row = context_rows[0] if context_rows else {}
 
-    return PREFIXES + f"""
-    SELECT DISTINCT
-      ?article
-      ?doi
-      ?articleLabel
-      ?method
-      ?methodLabel
-      ?approach
-      ?approachLabel
-    WHERE {{
-      ?article a mla:Article ;
-              mla:mentionsMethod ?method ;
-              schema:doi ?doi .
-      {article_area_filter}
+    if req.performance_prefs or req.task_iri:
+        raw_matches = select_details_matches(db, req)
+    else:
+        raw_matches = {"results": {"bindings": []}}
 
-      ?method skos:exactMatch ?approach .
-      OPTIONAL {{ ?article dct:title ?articleLabel }}
-      OPTIONAL {{ ?method rdfs:label ?methodLabel }}
-      {SUPPRESS_GENERIC_NEURAL_NETWORK_FILTER}
-      OPTIONAL {{ ?approach skos:prefLabel ?approachLabel }}
-    }}
-    """
+    performance: dict[str, str] = {}
+    tasks: dict[str, str] = {}
+    for row in bindings_to_rows(raw_matches):
+        if row.get("perf"):
+            performance[row["perf"]] = row.get("perfLabel") or row["perf"]
+        if row.get("task"):
+            tasks[row["task"]] = row.get("taskLabel") or row["task"]
+
+    return {
+        "approachIri": req.approach_iri,
+        "context": {
+            "description": context_row.get("description"),
+            "seeAlso": context_row.get("seeAlso"),
+        },
+        "matches": {
+            "performance": [{"iri": iri, "label": label} for iri, label in performance.items()],
+            "tasks": [{"iri": iri, "label": label} for iri, label in tasks.items()],
+        },
+    }
+
+
+def get_ranked_articles(db: GraphDBClient, req: RecommendationDetailsRequest) -> list[dict[str, Any]]:
+    raw_articles = select_details_articles(db, req)
+    articles = bindings_to_rows(raw_articles)
+    article_items = [
+        {"article": article.get("article"), "doi": article.get("doi"), "label": article.get("label")}
+        for article in articles
+        if article.get("doi")
+    ]
+    ranked_articles = rank_articles_by_problem_text(article_items, req.problem_text)
+    text = (req.problem_text or "").strip()
+    if not text:
+        return ranked_articles[:10]
+
+    try:
+        raw_similarity_rows = select_similarity_articles_methods(db, req)
+        similarity_rows = bindings_to_rows(raw_similarity_rows)
+        signals = compute_similarity_method_signals(similarity_rows, text)
+        cross_reranked_top50 = get_cached_cross_encoder_rerank(
+            signals.get("top_articles", []),
+            text,
+        )
+        cross_rank = {
+            str(row.get("doi") or ""): idx
+            for idx, row in enumerate(cross_reranked_top50)
+            if row.get("doi")
+        }
+
+        indexed = list(enumerate(ranked_articles))
+
+        def sort_key(item: tuple[int, dict[str, Any]]) -> tuple[int, int]:
+            original_idx, article = item
+            doi = str(article.get("doi") or "")
+            if doi in cross_rank:
+                return (0, int(cross_rank[doi]))
+            return (1, original_idx)
+
+        return [article for _, article in sorted(indexed, key=sort_key)][:10]
+    except Exception as exc:
+        logger.warning("Failed cross-encoder merge ranking: %s", exc)
+        return ranked_articles[:10]

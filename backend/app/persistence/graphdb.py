@@ -1,3 +1,5 @@
+# Low-level GraphDB HTTP client.
+
 import requests
 from typing import Any, Dict, Optional
 
@@ -39,4 +41,3 @@ class GraphDBClient:
         )
         r.raise_for_status()
         
-

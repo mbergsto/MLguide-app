@@ -1,5 +1,7 @@
-from app.settings import settings
-from app.graphdb import GraphDBClient
+# Shared FastAPI dependencies.
+
+from app.core.settings import settings
+from app.persistence.graphdb import GraphDBClient
 
 def get_graphdb() -> GraphDBClient:
     return GraphDBClient(

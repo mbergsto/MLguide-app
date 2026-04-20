@@ -1,3 +1,5 @@
+# Article ranking and similarity scoring logic.
+
 from __future__ import annotations
 
 from collections import Counter
@@ -11,8 +13,8 @@ import time
 import numpy as np
 from sentence_transformers import SentenceTransformer, CrossEncoder
 
-from app.postgres import get_postgres_connection
-from app.settings import settings
+from app.core.settings import settings
+from app.persistence import article_embeddings_pg_repository
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -31,54 +33,6 @@ def _get_cross_encoder_model() -> CrossEncoder:
 
 def _to_pgvector_literal(vector: np.ndarray) -> str:
     return "[" + ",".join(format(float(x), ".8g") for x in vector) + "]"
-
-
-def _fetch_distances(
-    table_name: str,
-    dois: list[str],
-    query_vector_literal: str,
-) -> dict[str, float]:
-    if not dois:
-        return {}
-
-    sql = f"""
-    SELECT doi, (embedding <=> %s::vector) AS distance
-    FROM {table_name}
-    WHERE doi = ANY(%s::text[])
-    """
-
-    with get_postgres_connection() as conn:
-        with conn.cursor() as cur:
-            cur.execute(sql, (query_vector_literal, dois))
-            rows = cur.fetchall() or []
-
-    return {
-        str(row["doi"]): float(row["distance"])
-        for row in rows
-        if row.get("doi") is not None and row.get("distance") is not None
-    }
-
-
-def _fetch_abstracts(dois: list[str]) -> dict[str, str]:
-    if not dois:
-        return {}
-
-    sql = """
-    SELECT doi, abstract_text
-    FROM article_abstracts
-    WHERE doi = ANY(%s::text[])
-    """
-
-    with get_postgres_connection() as conn:
-        with conn.cursor() as cur:
-            cur.execute(sql, (dois,))
-            rows = cur.fetchall() or []
-
-    return {
-        str(row["doi"]): str(row["abstract_text"])
-        for row in rows
-        if row.get("doi") is not None and row.get("abstract_text")
-    }
 
 
 def _score_doi(
@@ -120,8 +74,16 @@ def rank_articles_by_problem_text(
         query_vector = np.asarray(query_vector, dtype=np.float32).reshape(-1)
 
         query_vector_literal = _to_pgvector_literal(query_vector)
-        abstract_distances = _fetch_distances("abstract_embeddings", dois, query_vector_literal)
-        title_distances = _fetch_distances("title_embeddings", dois, query_vector_literal)
+        abstract_distances = article_embeddings_pg_repository.fetch_distances(
+            "abstract_embeddings",
+            dois,
+            query_vector_literal,
+        )
+        title_distances = article_embeddings_pg_repository.fetch_distances(
+            "title_embeddings",
+            dois,
+            query_vector_literal,
+        )
 
         indexed = list(enumerate(articles))
 
@@ -289,7 +251,7 @@ def rerank_articles_by_cross_encoder(
 
     try:
         dois = [str(a.get("doi") or "").strip() for a in articles if a.get("doi")]
-        abstracts_by_doi = _fetch_abstracts(dois)
+        abstracts_by_doi = article_embeddings_pg_repository.fetch_abstracts(dois)
 
         pairs: list[tuple[str, str]] = []
         for article in articles:
