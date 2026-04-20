@@ -1,3 +1,5 @@
+# Handle user login.
+
 from __future__ import annotations
 
 from domain.models import UserSession

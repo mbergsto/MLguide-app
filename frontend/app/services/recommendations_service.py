@@ -1,3 +1,5 @@
+# Fetch recommendation data from the backend.
+
 from __future__ import annotations
 
 from collections.abc import Callable

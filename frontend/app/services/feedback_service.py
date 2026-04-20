@@ -1,3 +1,5 @@
+# Send method feedback to the backend.
+
 from __future__ import annotations
 
 from domain.models import MethodFeedback, MethodFeedbackCreate

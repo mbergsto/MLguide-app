@@ -1,3 +1,5 @@
+# Shared errors used by service modules.
+
 from __future__ import annotations
 
 from integrations.api import ApiError

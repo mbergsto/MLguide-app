@@ -1,3 +1,5 @@
+# Send app activity events to the backend.
+
 from __future__ import annotations
 
 import logging

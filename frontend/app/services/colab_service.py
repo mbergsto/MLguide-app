@@ -1,3 +1,5 @@
+# Create Google Colab links for notebooks.
+
 from __future__ import annotations
 
 from integrations import github_notebook_client

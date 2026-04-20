@@ -1,3 +1,5 @@
+# Help with article search on method pages.
+
 from __future__ import annotations
 
 import json

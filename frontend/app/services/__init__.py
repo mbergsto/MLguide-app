@@ -1,1 +1,1 @@
-# Service-layer modules for API orchestration and external integrations.
+# Service modules used by the frontend app.

@@ -1,3 +1,5 @@
+# Load and save user searches.
+
 from __future__ import annotations
 
 from domain.models import SavedSearch, SavedSearchPayload
