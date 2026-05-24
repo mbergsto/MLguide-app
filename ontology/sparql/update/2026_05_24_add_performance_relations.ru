@@ -1,0 +1,143 @@
+PREFIX : <http://h-da.de/ml-ontology/>
+
+# Adds missing :performance relations to ML approaches.
+# Only certain, well-established characteristics are included.
+# Safe to run multiple times — FILTER NOT EXISTS prevents duplicate triples.
+
+INSERT {
+    ?approach :performance ?perf .
+}
+WHERE {
+    VALUES (?approach ?perf) {
+
+        # accurate
+        (:adaboost                       :accurate)
+        (:bagging                        :accurate)
+        (:convolutional_neural_network   :accurate)
+        (:deep_neural_network            :accurate)
+        (:diffusion_model                :accurate)
+        (:distributed_random_forest      :accurate)
+        (:extra_tree                     :accurate)
+        (:gated_recurrent_unit           :accurate)
+        (:gaussian_process               :accurate)
+        (:gaussian_process_regression    :accurate)
+        (:gradient_boosting              :accurate)
+        (:graph_attention_network        :accurate)
+        (:graph_convolutional_network    :accurate)
+        (:graph_neural_network           :accurate)
+        (:long_short_term_memory         :accurate)
+        (:multilayer_perceptron          :accurate)
+        (:n_beats                        :accurate)
+        (:recurrent_nn                   :accurate)
+        (:residual_neural_network        :accurate)
+        (:stacking_ensemble              :accurate)
+        (:support_vector_machine         :accurate)
+        (:support_vector_regression      :accurate)
+        (:temporal_convolutional_network :accurate)
+        (:temporal_fusion_transformer    :accurate)
+        (:transformer_encoder            :accurate)
+        (:u_net                          :accurate)
+        (:variational_autoencoder        :accurate)
+
+        # explainable
+        (:autoregressive_integrated_moving_average          :explainable)
+        (:bayesian_linear_regression                        :explainable)
+        (:elastic_net                                       :explainable)
+        (:exponential_smoothing                             :explainable)
+        (:generalized_linear_model                          :explainable)
+        (:hidden_markov_model                               :explainable)
+        (:holt_winters                                      :explainable)
+        (:kalman_filter                                     :explainable)
+        (:lasso_regression                                  :explainable)
+        (:linear_discriminant_analysis                      :explainable)
+        (:logistic_regression                               :explainable)
+        (:markov_model                                      :explainable)
+        (:multivariate_regression                           :explainable)
+        (:naive_bayes                                       :explainable)
+        (:poisson_regression                                :explainable)
+        (:polynomial_regression                             :explainable)
+        (:prophet                                           :explainable)
+        (:ridge_regression                                  :explainable)
+        (:seasonal_autoregressive_integrated_moving_average :explainable)
+        (:state_space_model                                 :explainable)
+        (:vector_autoregression                             :explainable)
+
+        # fast training
+        (:bayesian_linear_regression  :fast_training)
+        (:bernoulli_naive_bayes       :fast_training)
+        (:elastic_net                 :fast_training)
+        (:gaussian_naives_bayes       :fast_training)
+        (:k_means                     :fast_training)
+        (:lasso_regression            :fast_training)
+        (:linear_svm                  :fast_training)
+        (:multivariate_regression     :fast_training)
+        (:naive_bayes                 :fast_training)
+        (:passive_aggressive          :fast_training)
+        (:perceptron                  :fast_training)
+        (:poisson_regression          :fast_training)
+        (:polynomial_regression       :fast_training)
+        (:ridge_regression            :fast_training)
+        (:stochastic_gradient_descent :fast_training)
+
+        # large memory footprint
+        (:convolutional_neural_network   :large_memory_footprint)
+        (:deep_neural_network            :large_memory_footprint)
+        (:diffusion_model                :large_memory_footprint)
+        (:generative_adversarial_network :large_memory_footprint)
+        (:k_nearest_neighbor             :large_memory_footprint)
+        (:long_short_term_memory         :large_memory_footprint)
+        (:residual_neural_network        :large_memory_footprint)
+        (:temporal_fusion_transformer    :large_memory_footprint)
+        (:transformer_encoder            :large_memory_footprint)
+        (:u_net                          :large_memory_footprint)
+
+        # long training time
+        (:autoencoder                    :long_training_time)
+        (:convolutional_neural_network   :long_training_time)
+        (:deep_neural_network            :long_training_time)
+        (:deep_reinforcement_learning    :long_training_time)
+        (:diffusion_model                :long_training_time)
+        (:gated_recurrent_unit           :long_training_time)
+        (:gaussian_process               :long_training_time)
+        (:gaussian_process_regression    :long_training_time)
+        (:generative_adversarial_network :long_training_time)
+        (:gradient_boosting              :long_training_time)
+        (:graph_attention_network        :long_training_time)
+        (:graph_convolutional_network    :long_training_time)
+        (:graph_neural_network           :long_training_time)
+        (:long_short_term_memory         :long_training_time)
+        (:mean_shift_clustering          :long_training_time)
+        (:multilayer_perceptron          :long_training_time)
+        (:n_beats                        :long_training_time)
+        (:recurrent_nn                   :long_training_time)
+        (:residual_neural_network        :long_training_time)
+        (:self_organizing_map            :long_training_time)
+        (:spectral_clustering            :long_training_time)
+        (:stacking_ensemble              :long_training_time)
+        (:support_vector_machine         :long_training_time)
+        (:support_vector_regression      :long_training_time)
+        (:t_distributed_stochastic_neighbor_embedding :long_training_time)
+        (:temporal_convolutional_network :long_training_time)
+        (:temporal_fusion_transformer    :long_training_time)
+        (:transformer_encoder            :long_training_time)
+        (:u_net                          :long_training_time)
+        (:variational_autoencoder        :long_training_time)
+
+        # scalable
+        (:distributed_random_forest   :scalable)
+        (:graphsage                   :scalable)
+        (:isolation_forest            :scalable)
+        (:k_means                     :scalable)
+        (:linear_regression           :scalable)
+        (:linear_svc                  :scalable)
+        (:linear_svm                  :scalable)
+        (:logistic_regression         :scalable)
+        (:naive_bayes                 :scalable)
+        (:passive_aggressive          :scalable)
+        (:perceptron                  :scalable)
+        (:random_forest               :scalable)
+        (:stochastic_gradient_descent :scalable)
+    }
+
+    FILTER NOT EXISTS { ?approach :performance ?perf }
+}

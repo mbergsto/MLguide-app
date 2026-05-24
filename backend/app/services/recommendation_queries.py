@@ -64,7 +64,7 @@ def build_recommendation_query(req: RecommendationRequest, include_limit: bool =
       (COUNT(DISTINCT ?perfMatch) AS ?performanceMatches)
       (GROUP_CONCAT(DISTINCT COALESCE(?perfMatchLabel, STR(?perfMatch)); separator=" || ") AS ?performanceLabels)
       (COUNT(DISTINCT ?taskMatch) AS ?taskMatch)
-      (COUNT(DISTINCT ?datasetTaskMatch) AS ?datasetTypeMatch)
+      (IF(COUNT(DISTINCT ?datasetTaskMatch) > 0, 1, 0) AS ?datasetTypeMatch)
       (SAMPLE(?noteLabels) AS ?noteLabels)
     WHERE {{
       ?article a mla:Article ;

@@ -95,7 +95,6 @@ def main() -> None:
     analytics_service.track_app_open_once(cfg)
     render_sidebar_auth(cfg)
     render_sidebar_saved_searches(cfg)
-    ui.render_page_header()
 
     try:
         areas, _tasks, dataset_types, performance = load_meta_cached(cfg)
@@ -109,12 +108,15 @@ def main() -> None:
         selected_area_iri = None
     tasks = load_tasks_cached(cfg, selected_area_iri)
 
-    payload, submitted = ui.render_form(
-        areas=areas,
-        tasks=tasks,
-        dataset_types=dataset_types,
-        performance=performance,
-    )
+    _, main_col, _ = st.columns([1, 5, 1])
+    with main_col:
+        ui.render_page_header()
+        payload, submitted = ui.render_form(
+            areas=areas,
+            tasks=tasks,
+            dataset_types=dataset_types,
+            performance=performance,
+        )
     state.persist_form_state()
 
     req_payload = dict(payload)
@@ -147,15 +149,17 @@ def main() -> None:
     if not rows:
         return
 
-    debug_data = st.session_state.get("similarity_pre_ranking_debug")
-    if settings.show_similarity_debug_tables and isinstance(debug_data, dict):
-        ui.render_similarity_pre_ranking_debug(debug_data)
+    _, results_col, _ = st.columns([1, 5, 1])
+    with results_col:
+        debug_data = st.session_state.get("similarity_pre_ranking_debug")
+        if settings.show_similarity_debug_tables and isinstance(debug_data, dict):
+            ui.render_similarity_pre_ranking_debug(debug_data)
 
-    last_request_payload = st.session_state.get("last_request_payload")
-    if isinstance(last_request_payload, dict):
-        render_save_search_action(cfg, last_request_payload)
+        last_request_payload = st.session_state.get("last_request_payload")
+        if isinstance(last_request_payload, dict):
+            render_save_search_action(cfg, last_request_payload)
 
-    selected_iri = ui.render_recommendations(rows, last_request_payload)
+        selected_iri = ui.render_recommendations(rows, last_request_payload)
     if selected_iri:
         st.session_state["selected_approach_iri"] = selected_iri
         st.switch_page("pages/method_details.py", query_params={"approach_iri": selected_iri})

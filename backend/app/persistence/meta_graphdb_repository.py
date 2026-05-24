@@ -26,18 +26,17 @@ def select_tasks(db: GraphDBClient, area_iri: str | None = None) -> dict[str, An
         """
 
     query = PREFIXES + f"""
-    SELECT DISTINCT ?iri ?label ?familyIri ?familyLabel ?familyKey WHERE {{
+    SELECT ?iri ?label (SAMPLE(?familyIri) AS ?familyIri) (SAMPLE(?familyLabel) AS ?familyLabel) (SAMPLE(?familyKey) AS ?familyKey) WHERE {{
       ?iri a :ML_task ;
            skos:prefLabel ?label .
-      ?approach a :ML_approach ;
-                :used_for ?iri .
+      FILTER EXISTS {{ ?approach a :ML_approach ; :used_for ?iri . }}
       OPTIONAL {{
         ?iri :has_family ?familyIri .
         OPTIONAL {{ ?familyIri skos:prefLabel ?familyLabel . }}
         BIND(REPLACE(REPLACE(STR(?familyIri), "^.*/", ""), "_family$", "") AS ?familyKey)
       }}
       {area_filter}
-    }} ORDER BY LCASE(STR(?label))
+    }} GROUP BY ?iri ?label ORDER BY LCASE(STR(?label))
     """
     return db.select(query)
 

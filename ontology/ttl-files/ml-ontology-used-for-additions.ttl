@@ -1,0 +1,397 @@
+# PREFIXES
+
+@prefix : <http://h-da.de/ml-ontology/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+
+# used_for additions for ML approaches missing task links.
+
+
+# Graph approaches
+
+:graph_neural_network
+    :used_for :community_detection , :link_prediction , :vertex_classification , :graph_matching .
+
+:graph_attention_network
+    :used_for :community_detection , :link_prediction , :vertex_classification .
+
+:graph_convolutional_network
+    :used_for :community_detection , :link_prediction , :vertex_classification .
+
+:graphsage
+    :used_for :community_detection , :link_prediction , :vertex_classification .
+
+
+# Image approaches
+
+:u_net
+    :used_for :image_segmentation , :object_detection .
+
+:diffusion_model
+    :used_for :image_classification , :image_segmentation .
+
+:variational_autoencoder
+    :used_for :anomaly_detection , :image_classification .
+
+:residual_neural_network
+    :used_for :object_detection .
+
+:convolutional_neural_network
+    :used_for :image_segmentation , :object_detection , :video_classification .
+
+:generative_adversarial_network
+    :used_for :image_classification , :image_segmentation , :anomaly_detection .
+
+:normalizing_flow
+    :used_for :anomaly_detection , :image_classification .
+
+
+# Time series approaches
+
+:temporal_convolutional_network
+    :used_for :time_series_forecasting , :time_series_classification , :time_series_analysis .
+
+:n_beats
+    :used_for :time_series_forecasting .
+
+:deep_ar
+    :used_for :time_series_forecasting .
+
+:holt_winters
+    :used_for :time_series_forecasting , :time_series_analysis .
+
+:vector_autoregression
+    :used_for :time_series_forecasting , :time_series_analysis .
+
+:seasonal_autoregressive_integrated_moving_average
+    :used_for :time_series_forecasting , :time_series_analysis .
+
+:state_space_model
+    :used_for :time_series_analysis , :time_series_forecasting .
+
+:kalman_filter
+    :used_for :time_series_analysis , :time_series_forecasting , :anomaly_detection .
+
+:granger_causality
+    :used_for :time_series_analysis .
+
+:causal_impact
+    :used_for :time_series_analysis .
+
+:autoregressive_integrated_moving_average
+    :used_for :time_series_forecasting .
+
+:exponential_smoothing
+    :used_for :time_series_analysis , :time_series_forecasting .
+
+:prophet
+    :used_for :time_series_forecasting .
+
+:recurrent_nn
+    :used_for :time_series_forecasting , :time_series_classification .
+
+:long_short_term_memory
+    :used_for :time_series_forecasting , :time_series_classification .
+
+:gated_recurrent_unit
+    :used_for :time_series_analysis , :time_series_forecasting , :time_series_classification .
+
+:markov_model
+    :used_for :time_series_analysis .
+
+:conditional_markov_model
+    :used_for :time_series_analysis , :named_entity_recognition .
+
+
+# Text / NLP approaches
+
+:transformer_encoder
+    :used_for :text_classification , :sentence_similarity , :named_entity_recognition , :sentiment_analysis .
+
+:attention_mechanism
+    :used_for :text_classification , :named_entity_recognition , :sentence_similarity , :translation , :sentiment_analysis .
+
+:naive_bayes
+    :used_for :classification , :text_classification .
+
+:conditional_random_field
+    :used_for :named_entity_recognition .
+
+:hidden_markov_model
+    :used_for :named_entity_recognition , :time_series_classification .
+
+:maximum_entropy_markov_model
+    :used_for :named_entity_recognition , :text_classification .
+
+:word2vector
+    :used_for :sentence_similarity , :text_classification .
+
+:latent_dirichlet_allocation
+    :used_for :text_classification .
+
+:singular_value_decomposition
+    :used_for :text_analytics .
+
+:bernoulli_naive_bayes
+    :used_for :tabular_classification , :text_classification .
+
+:multinominal_naive_bayes
+    :used_for :tabular_classification , :text_classification .
+
+:support_vector_machine
+    :used_for :tabular_classification , :tabular_regression , :text_classification .
+
+:kernel_svm
+    :used_for :classification , :regression , :tabular_classification , :tabular_regression , :text_classification .
+
+:linear_svm
+    :used_for :classification , :tabular_classification , :text_classification .
+
+
+# Anomaly detection approaches
+
+:isolation_forest
+    :used_for :anomaly_detection .
+
+:local_outlier_factor
+    :used_for :anomaly_detection .
+
+:one_class_support_vector_machine
+    :used_for :anomaly_detection .
+
+:histogram_based_outlier_score
+    :used_for :anomaly_detection .
+
+:elliptic_envelope
+    :used_for :anomaly_detection .
+
+:minimum_covariance_determinant
+    :used_for :anomaly_detection .
+
+:hotelling_t2
+    :used_for :anomaly_detection .
+
+:squared_prediction_error
+    :used_for :anomaly_detection .
+
+:density_based_spatial_clustering_of_applications_with_noise
+    :used_for :tabular_clustering , :anomaly_detection .
+
+:gaussian_mixture_model
+    :used_for :tabular_clustering , :anomaly_detection .
+
+:hierachical_dbscan
+    :used_for :tabular_clustering , :anomaly_detection .
+
+:ordering_points_to_identify_the_clustering_structure
+    :used_for :tabular_clustering , :anomaly_detection .
+
+:variational_bayesian_gaussian_mixture_model
+    :used_for :tabular_clustering , :anomaly_detection .
+
+:kohonen_network
+    :used_for :clustering , :tabular_clustering , :feature_reduction , :anomaly_detection .
+
+:boltzman_machine
+    :used_for :classification , :anomaly_detection , :feature_reduction .
+
+:bayesian_neural_network
+    :used_for :classification , :regression , :anomaly_detection , :tabular_classification , :tabular_regression .
+
+
+# General classification / regression (existing, missing tabular variants)
+
+:adaboost
+    :used_for :tabular_classification , :tabular_regression .
+
+:artificial_neural_network
+    :used_for :tabular_classification , :tabular_regression , :image_classification , :time_series_forecasting .
+
+:bagging
+    :used_for :classification , :regression , :tabular_classification , :tabular_regression .
+
+:bayesian_linear_regression
+    :used_for :tabular_regression .
+
+:bayesian_method
+    :used_for :classification , :regression .
+
+:boosted_decision_tree
+    :used_for :classification , :regression , :tabular_classification , :tabular_regression .
+
+:catboost
+    :used_for :tabular_classification , :tabular_regression , :ranking .
+
+:decision_tree
+    :used_for :tabular_classification , :tabular_regression .
+
+:distributed_random_forest
+    :used_for :tabular_classification , :tabular_regression .
+
+:elastic_net
+    :used_for :regression , :tabular_regression .
+
+:extra_tree
+    :used_for :tabular_classification , :tabular_regression .
+
+:extra_trees
+    :used_for :classification , :regression , :tabular_classification , :tabular_regression .
+
+:feed_forward_neural_network
+    :used_for :classification , :regression , :tabular_classification , :tabular_regression .
+
+:gaussian_naives_bayes
+    :used_for :classification , :tabular_classification .
+
+:gaussian_process
+    :used_for :tabular_classification , :tabular_regression .
+
+:gaussian_process_regression
+    :used_for :regression , :tabular_regression .
+
+:generalized_linear_model
+    :used_for :regression , :tabular_classification , :tabular_regression .
+
+:gradient_boosting
+    :used_for :classification , :regression , :ranking , :tabular_classification , :tabular_regression .
+
+:gradient_boosting_tree
+    :used_for :tabular_classification , :tabular_regression .
+
+:kernel_ridge_regression
+    :used_for :tabular_regression .
+
+:k_nearest_neighbor
+    :used_for :tabular_classification , :tabular_regression .
+
+:lasso_regression
+    :used_for :tabular_classification , :tabular_regression , :feature_selection .
+
+:light_gradient_boosting_machine
+    :used_for :tabular_classification , :tabular_regression , :ranking .
+
+:linear_discriminant_analysis
+    :used_for :tabular_classification , :feature_reduction .
+
+:linear_regression
+    :used_for :tabular_regression .
+
+:linear_svc
+    :used_for :tabular_classification .
+
+:logistic_regression
+    :used_for :tabular_classification , :binary_classification .
+
+:multilayer_perceptron
+    :used_for :classification , :regression , :tabular_classification , :tabular_regression .
+
+:multivariate_regression
+    :used_for :tabular_regression .
+
+:orthogonal_matching_pursuit
+    :used_for :regression , :feature_selection .
+
+:partial_least_squares
+    :used_for :regression , :feature_reduction .
+
+:passive_aggressive
+    :used_for :tabular_classification .
+
+:perceptron
+    :used_for :classification , :tabular_classification .
+
+:poisson_regression
+    :used_for :tabular_regression .
+
+:polynomial_regression
+    :used_for :tabular_regression .
+
+:quadratic_discriminant_analysis
+    :used_for :tabular_classification .
+
+:random_forest
+    :used_for :tabular_classification , :tabular_regression , :feature_selection .
+
+:random_kitchen_sinks_sampler
+    :used_for :classification , :regression .
+
+:ridge_classifier
+    :used_for :tabular_classification .
+
+:ridge_regression
+    :used_for :tabular_classification , :tabular_regression .
+
+:robust_regression
+    :used_for :regression , :tabular_regression .
+
+:causal_forest
+    :used_for :classification , :regression .
+
+:deep_neural_network
+    :used_for :classification , :regression , :tabular_classification , :tabular_regression .
+
+:stacking_ensemble
+    :used_for :regression , :tabular_classification , :tabular_regression .
+
+:stochastic_gradient_descent
+    :used_for :tabular_classification , :tabular_regression .
+
+:support_vector_regression
+    :used_for :tabular_regression .
+
+:xgboost
+    :used_for :tabular_classification , :tabular_regression .
+
+
+# Clustering (missing tabular_clustering)
+
+:affinity_propagation
+    :used_for :tabular_clustering .
+
+:agglomerative_clustering
+    :used_for :tabular_clustering .
+
+:balanced_iterative_reducing_and_clustering_using_hierarchies
+    :used_for :tabular_clustering .
+
+:c_means
+    :used_for :tabular_clustering .
+
+:density_based_clustering
+    :used_for :tabular_clustering .
+
+:expectation_maximization_clustering
+    :used_for :tabular_clustering .
+
+:gaussian_mixture_model_clustering
+    :used_for :clustering , :tabular_clustering .
+
+:k_means
+    :used_for :tabular_clustering .
+
+:k_medoids
+    :used_for :clustering , :tabular_clustering .
+
+:k_modes
+    :used_for :tabular_clustering .
+
+:mean_shift_clustering
+    :used_for :tabular_clustering .
+
+:self_organizing_map
+    :used_for :tabular_clustering .
+
+:self_organizing_tree_algorithm
+    :used_for :tabular_clustering .
+
+:spectral_clustering
+    :used_for :tabular_clustering .
+
+:uniform_manifold_approximation_and_projection
+    :used_for :feature_reduction , :clustering , :tabular_clustering .
+
+
+# Dimensionality reduction
+
+:t_distributed_stochastic_neighbor_embedding
+    :used_for :feature_reduction .

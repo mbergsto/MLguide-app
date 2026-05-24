@@ -1,0 +1,148 @@
+# PREFIXES
+
+@prefix : <http://h-da.de/ml-ontology/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+
+# performance additions for ML approaches.
+# Only certain, well-established characteristics are included.
+
+
+# accurate
+
+:adaboost                       :performance :accurate .
+:bagging                        :performance :accurate .
+:convolutional_neural_network   :performance :accurate .
+:deep_neural_network            :performance :accurate .
+:diffusion_model                :performance :accurate .
+:distributed_random_forest      :performance :accurate .
+:extra_tree                     :performance :accurate .
+:gated_recurrent_unit           :performance :accurate .
+:gaussian_process               :performance :accurate .
+:gaussian_process_regression    :performance :accurate .
+:gradient_boosting              :performance :accurate .
+:graph_attention_network        :performance :accurate .
+:graph_convolutional_network    :performance :accurate .
+:graph_neural_network           :performance :accurate .
+:long_short_term_memory         :performance :accurate .
+:multilayer_perceptron          :performance :accurate .
+:n_beats                        :performance :accurate .
+:recurrent_nn                   :performance :accurate .
+:residual_neural_network        :performance :accurate .
+:stacking_ensemble              :performance :accurate .
+:support_vector_machine         :performance :accurate .
+:support_vector_regression      :performance :accurate .
+:temporal_convolutional_network :performance :accurate .
+:temporal_fusion_transformer    :performance :accurate .
+:transformer_encoder            :performance :accurate .
+:u_net                          :performance :accurate .
+:variational_autoencoder        :performance :accurate .
+
+
+# explainable
+
+:autoregressive_integrated_moving_average           :performance :explainable .
+:bayesian_linear_regression                         :performance :explainable .
+:elastic_net                                        :performance :explainable .
+:exponential_smoothing                              :performance :explainable .
+:generalized_linear_model                           :performance :explainable .
+:hidden_markov_model                                :performance :explainable .
+:holt_winters                                       :performance :explainable .
+:kalman_filter                                      :performance :explainable .
+:lasso_regression                                   :performance :explainable .
+:linear_discriminant_analysis                       :performance :explainable .
+:logistic_regression                                :performance :explainable .
+:markov_model                                       :performance :explainable .
+:multivariate_regression                            :performance :explainable .
+:naive_bayes                                        :performance :explainable .
+:poisson_regression                                 :performance :explainable .
+:polynomial_regression                              :performance :explainable .
+:prophet                                            :performance :explainable .
+:ridge_regression                                   :performance :explainable .
+:seasonal_autoregressive_integrated_moving_average  :performance :explainable .
+:state_space_model                                  :performance :explainable .
+:vector_autoregression                              :performance :explainable .
+
+
+# fast training
+
+:bayesian_linear_regression     :performance :fast_training .
+:bernoulli_naive_bayes          :performance :fast_training .
+:elastic_net                    :performance :fast_training .
+:gaussian_naives_bayes          :performance :fast_training .
+:k_means                        :performance :fast_training .
+:lasso_regression               :performance :fast_training .
+:linear_svm                     :performance :fast_training .
+:multivariate_regression        :performance :fast_training .
+:naive_bayes                    :performance :fast_training .
+:passive_aggressive             :performance :fast_training .
+:perceptron                     :performance :fast_training .
+:poisson_regression             :performance :fast_training .
+:polynomial_regression          :performance :fast_training .
+:ridge_regression               :performance :fast_training .
+:stochastic_gradient_descent    :performance :fast_training .
+
+
+# large memory footprint
+
+:convolutional_neural_network   :performance :large_memory_footprint .
+:deep_neural_network            :performance :large_memory_footprint .
+:diffusion_model                :performance :large_memory_footprint .
+:generative_adversarial_network :performance :large_memory_footprint .
+:k_nearest_neighbor             :performance :large_memory_footprint .
+:long_short_term_memory         :performance :large_memory_footprint .
+:residual_neural_network        :performance :large_memory_footprint .
+:temporal_fusion_transformer    :performance :large_memory_footprint .
+:transformer_encoder            :performance :large_memory_footprint .
+:u_net                          :performance :large_memory_footprint .
+
+
+# long training time
+
+:autoencoder                    :performance :long_training_time .
+:convolutional_neural_network   :performance :long_training_time .
+:deep_neural_network            :performance :long_training_time .
+:deep_reinforcement_learning    :performance :long_training_time .
+:diffusion_model                :performance :long_training_time .
+:gated_recurrent_unit           :performance :long_training_time .
+:gaussian_process               :performance :long_training_time .
+:gaussian_process_regression    :performance :long_training_time .
+:generative_adversarial_network :performance :long_training_time .
+:gradient_boosting              :performance :long_training_time .
+:graph_attention_network        :performance :long_training_time .
+:graph_convolutional_network    :performance :long_training_time .
+:graph_neural_network           :performance :long_training_time .
+:long_short_term_memory         :performance :long_training_time .
+:mean_shift_clustering          :performance :long_training_time .
+:multilayer_perceptron          :performance :long_training_time .
+:n_beats                        :performance :long_training_time .
+:recurrent_nn                   :performance :long_training_time .
+:residual_neural_network        :performance :long_training_time .
+:self_organizing_map            :performance :long_training_time .
+:spectral_clustering            :performance :long_training_time .
+:stacking_ensemble              :performance :long_training_time .
+:support_vector_machine         :performance :long_training_time .
+:support_vector_regression      :performance :long_training_time .
+:t_distributed_stochastic_neighbor_embedding :performance :long_training_time .
+:temporal_convolutional_network :performance :long_training_time .
+:temporal_fusion_transformer    :performance :long_training_time .
+:transformer_encoder            :performance :long_training_time .
+:u_net                          :performance :long_training_time .
+:variational_autoencoder        :performance :long_training_time .
+
+
+# scalable
+
+:distributed_random_forest      :performance :scalable .
+:graphsage                      :performance :scalable .
+:isolation_forest               :performance :scalable .
+:k_means                        :performance :scalable .
+:linear_regression              :performance :scalable .
+:linear_svc                     :performance :scalable .
+:linear_svm                     :performance :scalable .
+:logistic_regression            :performance :scalable .
+:naive_bayes                    :performance :scalable .
+:passive_aggressive             :performance :scalable .
+:perceptron                     :performance :scalable .
+:random_forest                  :performance :scalable .
+:stochastic_gradient_descent    :performance :scalable .

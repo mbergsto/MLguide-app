@@ -16,10 +16,9 @@ PERFORMANCE_LABEL_ALLOWLIST = {
     "accurate",
     "explainable",
     "fast training",
-    # Temporarily excluded:
-    # "large memory footprint",
-    # "long training time",
-    # "scalable",
+    "large memory footprint",
+    "long training time",
+    "scalable",
 }
 
 
@@ -34,7 +33,7 @@ def _open_how_to_dialog() -> None:
 
 
 def render_page_header() -> None:
-    title_col, how_to_col, about_col, feedback_col = st.columns([10, 1, 1, 2])
+    title_col, how_to_col, about_col, feedback_col = st.columns([8, 2, 2, 3])
     with title_col:
         st.title("MLguide 🤖")
         st.caption("All fields are optional, but each one can help improve the recommendations.")
@@ -164,7 +163,7 @@ def render_recommendations(
         col_defs.append(("**Task**", 1))
     if show_dataset:
         col_defs.append(("**Dataset**", 1))
-    col_defs.append(("**Article count**", 1))
+    col_defs.append(("**Article count**", 2))
     col_defs.append(("**Note**", 4))
 
     hcols = st.columns([width for _, width in col_defs])
