@@ -45,3 +45,6 @@ ml_type_model/
 
 # Deployment virtual environment
 .venv-deploy/
+
+# Feedback analysis data
+analysis/data/
