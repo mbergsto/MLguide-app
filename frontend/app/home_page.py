@@ -131,19 +131,20 @@ def main() -> None:
                 event_type="action",
                 event_name="get_recommendations",
             )
-        try:
-            with st.spinner("Fetching recommendations..."):
-                rows = recommendations_service.fetch_recommendations(cfg, req)
-                debug_data = None
-                if settings.show_similarity_debug_tables and (req.problem_text or "").strip():
-                    debug_data = recommendations_service.fetch_similarity_pre_ranking_debug(cfg, req)
+        with main_col:
+            try:
+                with st.spinner("Fetching recommendations..."):
+                    rows = recommendations_service.fetch_recommendations(cfg, req)
+                    debug_data = None
+                    if settings.show_similarity_debug_tables and (req.problem_text or "").strip():
+                        debug_data = recommendations_service.fetch_similarity_pre_ranking_debug(cfg, req)
 
-            st.session_state["last_rows"] = rows
-            st.session_state["last_request_payload"] = req.model_dump(exclude_none=True)
-            st.session_state["similarity_pre_ranking_debug"] = debug_data
-        except ServiceError as e:
-            ui.render_error(e)
-            st.stop()
+                st.session_state["last_rows"] = rows
+                st.session_state["last_request_payload"] = req.model_dump(exclude_none=True)
+                st.session_state["similarity_pre_ranking_debug"] = debug_data
+            except ServiceError as e:
+                ui.render_error(e)
+                st.stop()
 
     rows = st.session_state.get("last_rows", [])
     if not rows:
