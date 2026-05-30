@@ -27,6 +27,16 @@ def load_keywords(base_dir: Path) -> dict[str, list[str]]:
     }
 
 
+# Explicit paradigm names. If the title or abstract states one (or more) of
+# these directly, the article is classified from those names alone (\b
+# boundaries keep "supervised" from matching inside "unsupervised").
+PARADIGM_NAMES = {
+    "supervised": ["supervised learning", "supervised"],
+    "unsupervised": ["unsupervised learning", "unsupervised"],
+    "reinforcement": ["reinforcement learning", "reinforcement"],
+}
+
+
 def contains_keyword(text: str, keyword: str) -> bool:
     pattern = rf"\b{re.escape(keyword)}\b"
     return re.search(pattern, text) is not None
@@ -54,7 +64,17 @@ def run(config: PipelineConfig, paths: BatchPaths) -> StageSummary:
     output_rows: list[dict[str, str]] = []
     for row in rows:
         clean_abs = str(row.get("clean_abs", "") or "").lower()
-        labels = resolve_labels(clean_abs, keywords)
+        title = str(row.get("title", "") or "").lower()
+        text = f"{title} {clean_abs}"
+
+        # If a paradigm is named directly in the title or abstract, classify from
+        # those names — multiple named paradigms yield multiple labels. Otherwise
+        # fall back to keyword matching across the title and abstract.
+        name_labels = resolve_labels(text, PARADIGM_NAMES)
+        if name_labels != ["unknown"]:
+            labels = name_labels
+        else:
+            labels = resolve_labels(text, keywords)
 
         output_rows.append(
             {

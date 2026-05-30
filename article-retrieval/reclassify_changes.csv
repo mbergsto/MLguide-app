@@ -1,0 +1,415 @@
+doi,title,old_areas,new_areas,added,removed
+10.1115/1.4063561,Automated Evaluation and Rating of Product Repairability Using Artificial Intelligence-Based Approaches,supervised,supervised;unsupervised,unsupervised,
+10.1109/TPAMI.2021.3095381,ProtTrans: Toward Understanding the Language of Life Through Self-Supervised Learning,unsupervised,supervised,supervised,unsupervised
+10.1007/978-3-031-70341-6_6,Attention-Driven Dropout: A Simple Method to Improve Self-supervised Contrastive Sentence Embeddings,supervised,supervised;unsupervised,unsupervised,
+10.1115/1.4067157,Multi-Task Learning for Intention and Trajectory Prediction in Human-Robot Collaborative Disassembly Tasks,supervised,supervised;unsupervised,unsupervised,
+10.1007/978-981-96-2625-0_19,Review of Research on Battery Defect Detection and Recovery,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.procir.2024.10.135,Unsupervised Model Selection for Assembly Process Optimization,supervised,unsupervised,unsupervised,supervised
+10.1108/RPJ-02-2024-0068,An alloy-agnostic machine learning framework for process mapping in laser powder bed fusion,supervised,supervised;unsupervised,unsupervised,
+10.3390/pr11072096,Data-Driven Modeling Methods and Techniques for Pharmaceutical Processes,reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.1007/s40194-024-01836-z,Monitoring the gas metal arc additive manufacturing process using unsupervised machine learning,supervised,unsupervised,unsupervised,supervised
+10.3390/technologies13020075,Development of a Self-Updating System for the Prediction of Steel Mechanical Properties in a Steel Company by Machine Learning Procedures,supervised,reinforcement,reinforcement,supervised
+10.46793/adeletters.2024.3.2.2,DEPOSITION QUALITY OPTIMIZATION OF ADDITIVE FRICTION STIR DEPOSITED ALUMINIUM ALLOY USING UNSUPERVISED MACHINE LEARNING,supervised,unsupervised,unsupervised,supervised
+10.1063/5.0280256,Numerical control machine tool spindle dynamic characteristics analysis in high efficiency machining,supervised,unsupervised,unsupervised,supervised
+10.1016/j.engappai.2025.111598,Investigation of the dependence of fill factor and efficiency on gallium-doped silicon wafer characteristics using unsupervised learning,supervised,unsupervised,unsupervised,supervised
+10.1007/s00170-025-16070-0,Modeling of tensile strength and wear resistance in friction stir processed MMCs by metaheuristic optimization and supervised learning,supervised,reinforcement;supervised,reinforcement,
+10.1145/3404709.3404765,Unsupervised Defect Detection based on Boundary Equilibrium Generative Adversarial Network,supervised,supervised;unsupervised,unsupervised,
+10.1109/ICMLA.2018.00201,Anomaly Detection Using Deep Learning Based Image Completion,supervised,supervised;unsupervised,unsupervised,
+10.1109/CW.2019.00025,Detection defect in printed circuit boards using unsupervised feature extraction upon transfer learning,supervised,supervised;unsupervised,unsupervised,
+10.3390/cryst11091048,Automated optical inspection method for light-emitting diode defect detection using unsupervised generative adversarial neural network,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.procs.2024.01.042,Supervised and unsupervised techniques in textile quality inspections,supervised,supervised;unsupervised,unsupervised,
+10.1007/s00170-024-14648-8,Utilising unsupervised machine learning and IoT for cost-effective anomaly detection in multi-layer wire arc additive manufacturing,supervised,supervised;unsupervised,unsupervised,
+10.11834/jig.230518,Vision-based LCD/OLED defect detection methods：a critical summary,supervised,supervised;unsupervised,unsupervised,
+10.1088/2053-1591/ad8ca2,Classification of faults in friction stir processed composites using a machine learning and ensemble learning approach,supervised,reinforcement,reinforcement,supervised
+10.1080/17452759.2025.2515240,Detecting the extent of co-existing anomalies in additively manufactured metal matrix composites through explainable selection and fusion of multi-camera deep learning features,unsupervised,reinforcement,reinforcement,unsupervised
+10.32604/cmes.2025.066276,A Comprehensive Review on Bridging the Research Gap in AI-Driven Material Simulation for FRP Composites,supervised,reinforcement;supervised,reinforcement,
+10.1016/j.precisioneng.2025.04.010,Detecting microscale surface imperfections in powder bed fusion through light scattering and machine learning – validation of inspection principles,supervised,unsupervised,unsupervised,supervised
+10.11834/jig.240053,Survey of semiconductor wafer defect detection method based on machine vision,supervised,supervised;unsupervised,unsupervised,
+10.3390/pr13010121,Photodiode Signal Patterns: Unsupervised Learning for Laser Weld Defect Analysis,supervised,supervised;unsupervised,unsupervised,
+10.1088/2632-2153/ad2e18,Robust errant beam prognostics with conditional modeling for particle accelerators,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.prevetmed.2024.106291,Anomaly detection in the veterinary antibiotic prescription surveillance system (IS ABV),supervised,supervised;unsupervised,unsupervised,
+10.1109/IAI63275.2024.10730244,Skip-CBAM Based Unsupervised Anomaly Detection of Fused Magnesia Furnace,supervised,supervised;unsupervised,unsupervised,
+10.1109/ICCASIT62299.2024.10827935,Exploration of Machine Learning Techniques in AI-Driven Automation Process Optimization,reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.3390/ijtpp10030014,Semi-Supervised Deep Learning Framework for Predictive Maintenance in Offshore Wind Turbines †,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.oceaneng.2025.122365,Scour identification around offshore wind turbine monopile foundations using an unsupervised anomaly detection approach,supervised,unsupervised,unsupervised,supervised
+10.1109/ACCESS.2025.3537649,SensorDBSCAN: Semi-Supervised Active Learning Powered Method for Anomaly Detection and Diagnosis,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.segan.2025.101769,Data anomaly detection in photovoltaic power time-series via unsupervised deep learning with insufficient information,supervised,supervised;unsupervised,unsupervised,
+10.3390/computation13050125,Hybrid Machine Learning-Driven Automated Quality Prediction and Classification of Silicon Solar Modules in Production Lines,supervised,supervised;unsupervised,unsupervised,
+10.5593/sgem2018/2.1/S07.016,Application of machine learning for churn prediction based on transactional data (RFM analysis),supervised,supervised;unsupervised,unsupervised,
+10.2118/195875-MS,Improving Deepwater Facility Uptime Using Machine Learning Approach,unsupervised,supervised,supervised,unsupervised
+10.1007/978-3-030-30490-4_54,Unsupervised Anomaly Detection Using Optimal Transport for Predictive Maintenance,supervised,unsupervised,unsupervised,supervised
+10.2118/195875-ms,Improving deepwater facility uptime using machine learning approach,unsupervised,supervised,supervised,unsupervised
+10.1109/MERCon.2019.8818750,Generative Adversarial Networks (GAN) based Anomaly Detection in Industrial Software Systems,supervised,supervised;unsupervised,unsupervised,
+10.1109/SOCA.2019.00021,Unsupervised online anomaly detection on multivariate sensing time series data for smart manufacturing,supervised,unsupervised,unsupervised,supervised
+10.1109/ICSC65596.2025.11140396,Intelligent Anomaly Detection in Database Security: A Triple-Loop Learning Framework,reinforcement,reinforcement;supervised,supervised,
+10.1109/QPAIN66474.2025.11172108,Explainable AI (XAI) Transparency for Financial Fraud Detection,supervised,supervised;unsupervised,unsupervised,
+10.1109/HPEC43674.2020.9286139,Identifying Execution Anomalies for Data Intensive Workflows Using Lightweight ML Techniques,supervised,supervised;unsupervised,unsupervised,
+10.1109/ICMLA51294.2020.00109,Distance-Based Multivariate Anomaly Detection in Wire Arc Additive Manufacturing,supervised,unsupervised,unsupervised,supervised
+10.1115/GT2021-60116,Anomaly detection for large fleets of industrial equipment: Utilizing machine learning with applications to power plant monitoring,supervised,supervised;unsupervised,unsupervised,
+10.1007/978-3-030-86960-1_34,A Comparison of Anomaly Detection Methods for Industrial Screw Tightening,supervised,supervised;unsupervised,unsupervised,
+10.4043/31297-MS,Detecting Interesting and Anomalous Patterns In Multivariate Time-Series Data in an Offshore Platform Using Unsupervised Learning,supervised,supervised;unsupervised,unsupervised,
+10.1109/ISDFS55398.2022.9800811,Machine Learning-Based Security Solutions for Critical Cyber-Physical Systems,supervised,unsupervised,unsupervised,supervised
+10.1109/IJCNN55064.2022.9892880,A statistical framework for labeling unlabelled data: a case study on anomaly detection in pressurization systems for high-speed railway trains,supervised,unsupervised,unsupervised,supervised
+10.2118/211031-MS,Predicting ESP failures Using Artificial Intelligence for Improved Production Performance in One of the Offshore Fields in India,supervised,unsupervised,unsupervised,supervised
+10.1016/j.ymssp.2021.108105,An explainable artificial intelligence approach for unsupervised fault detection and diagnosis in rotating machinery,supervised,supervised;unsupervised,unsupervised,
+10.1115/1.4052762,Machine Learning for Diagnosis of Event Synchronization Faults in Discrete Manufacturing Systems,supervised,supervised;unsupervised,unsupervised,
+10.3390/computers11040054,Isolation Forests and Deep Autoencoders for Industrial Screw Tightening Anomaly Detection,supervised,supervised;unsupervised,unsupervised,
+10.3390/electronics11040602,Machine Learning for DDoS Attack Detection in Industry 4.0 CPPSs,supervised,supervised;unsupervised,unsupervised,
+10.2118/216430-MS,"Data-Driven Modeling of Oil Saturation from Dielectric Logs Using Ensemble Regression, Dimensionality Reduction and Anomaly Detection Machine Learning Algorithms",supervised,supervised;unsupervised,unsupervised,
+10.1109/ICICyTA60173.2023.10428838,Comparison of Isolation Forest and One Class SVM in Anomaly Detection of Gas Pipeline Operation,supervised,unsupervised,unsupervised,supervised
+10.1109/CIS-RAM55796.2023.10370014,Adaptive Modelling for Anomaly Detection and Defect Diagnosis in Semiconductor Smart Manufacturing: A Domain-specific AutoML,supervised,unsupervised,unsupervised,supervised
+10.1109/AIKIIE60097.2023.10390300,Data-Driven Approach for Predictive Maintenance of Metro System,supervised,supervised;unsupervised,unsupervised,
+10.1109/TITS.2023.3237159,Classification of Manifold Learning Based Flight Fingerprints of UAVs in Air Traffic,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.procir.2023.08.066,Tool condition monitoring in drilling processes using anomaly detection approaches based on control internal data,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.procs.2024.01.105,Anomaly Detection in Binary Time Series Data: An unsupervised Machine Learning Approach for Condition Monitoring,supervised,unsupervised,unsupervised,supervised
+10.1016/j.knosys.2024.112445,Semi-supervised noise-resilient anomaly detection with feature autoencoder,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.procs.2025.01.156,"Anomaly detection using different types of machine learning models in the context of ""smart maintenance technologies in the manufacturing industry""",supervised,unsupervised,unsupervised,supervised
+10.1049/esi2.12144,Wind energy system fault classification and detection using deep convolutional neural network and particle swarm optimization-extreme gradient boosting,supervised,supervised;unsupervised,unsupervised,
+10.3390/agriculture15131434,A Two-Stage Machine Learning Approach for Calving Detection in Rangeland Cattle,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.jmapro.2024.07.142,Semi-supervised learning for real-time anomaly detection in pulsed transfer wire arc additive manufacturing,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.measurement.2025.119261,Distillation anomaly and fault detection based on unsupervised dimensionality principal component analysis method,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.compositesa.2020.106131,Deep learning based semantic segmentation of µCT images for creating digital material twins of fibrous reinforcements,supervised,reinforcement;supervised,reinforcement,
+10.1038/s41598-025-13189-8,Autonomous defect estimation in aluminum plate and prognosis through stochastic process modeling,supervised,supervised;unsupervised,unsupervised,
+10.1007/s00170-019-03306-z,Supervised process monitoring and fault diagnosis based on machine learning methods,unsupervised,supervised,supervised,unsupervised
+10.1109/JIOT.2024.3516729,A Robotic AI Algorithm for Fusing Generative Large Models in Agriculture Internet of Things,reinforcement,reinforcement;supervised,supervised,
+10.3390/agriengineering7050142,Recent Developments and Future Prospects in the Integration of Machine Learning in Mechanised Systems for Autonomous Spraying: A Brief Review,supervised,supervised;unsupervised,unsupervised,
+10.1371/journal.pone.0238972,India nudges to contain COVID-19 pandemic: A reactive public policy analysis using machine-learning based topic modelling,reinforcement,unsupervised,unsupervised,reinforcement
+10.1108/IJOPM-08-2024-0685,Unlocking online product return behaviour: the influence of product attributes on customer interaction styles,supervised,unsupervised,unsupervised,supervised
+10.1016/j.procir.2023.03.125,Requirements extraction from engineering standards - systematic evaluation of extraction techniques,supervised,supervised;unsupervised,unsupervised,
+10.1109/CONIT55038.2022.9847990,Product Recommendation based on Customer Segmentation Engine,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.aei.2020.101209,Evolutionary digital twin: A new approach for intelligent industrial product development,reinforcement,reinforcement;supervised,supervised,
+10.1007/s11095-025-03855-x,Predicting Powder Blend Flowability from Individual Constituent Properties Using Machine Learning,supervised,supervised;unsupervised,unsupervised,
+10.1007/978-981-96-2329-7_5,Improving Sales Process Efficiency with Data Science—A Case Study,reinforcement,supervised,supervised,reinforcement
+10.1016/j.eswa.2024.123857,Autoencoder-enabled eye-tracking data analytics for objective assessment of user preference in humanoid robot appearance design,supervised,unsupervised,unsupervised,supervised
+10.1016/j.trgeo.2024.101363,Prediction of resilient modulus and critical dynamic stress of recycled aggregates: Experimental study and machine learning methods,supervised,unsupervised,unsupervised,supervised
+10.1007/s10479-023-05336-z,Incorporating topic membership in review rating prediction from unstructured data: a gradient boosting approach,supervised,supervised;unsupervised,unsupervised,
+10.1109/CCDC62350.2024.10587398,"Hybrid Machine Learning-Based Methodologies for Fault Diagnosis, Prognosis and Health Management",supervised,supervised;unsupervised,unsupervised,
+10.1109/OJIES.2024.3455264,Unsupervised and Semisupervised Machine Learning Frameworks for Multiclass Tool Wear Recognition,supervised,supervised;unsupervised,unsupervised,
+10.1080/15732479.2024.2359488,"Using crack width for shear, stiffness, and stirrup strain history predictions for reinforced concrete beams",supervised,reinforcement,reinforcement,supervised
+10.1088/2631-8695/acb317,Condition evaluation of in-service concrete electric poles based on improved multi-granularity cascading forest,supervised,reinforcement,reinforcement,supervised
+10.1007/978-3-031-32511-3_64,"Predicting Shear, Stiffness and Stirrup Strain Histories in Reinforced Concrete Beams Using Machine Learning",supervised,reinforcement,reinforcement,supervised
+10.1016/j.mtcomm.2022.103797,Numerical and random forest modelling of the impact response of hierarchical auxetic structures,supervised,reinforcement,reinforcement,supervised
+10.3390/su14021035,Unsupervised Machine Learning for Missing Clamp Detection from an In-Service Train Using Differential Eddy Current Sensor,supervised,supervised;unsupervised,unsupervised,
+10.1007/978-3-031-08333-4_8,Anomaly Detection Using Edge Computing AI on Low Powered Devices,supervised,unsupervised,unsupervised,supervised
+10.1186/s43065-021-00021-6,Machine learning model and strategy for fast and accurate detection of leaks in water supply network,supervised,supervised;unsupervised,unsupervised,
+10.3390/computers10030034,Supervised distributed multi-instance and unsupervised single-instance autoencoder machine learning for damage diagnostics with high-dimensional data—a hybrid approach and comparison study,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.istruc.2025.110050,Machine learning-based full-life-cycle seismic response assessment for in-service bridge piers: Comprehensive analysis of interpretability and seismic fragility,supervised,reinforcement,reinforcement,supervised
+10.1016/j.compgeo.2025.107389,Application of physics-informed neural networks for nonlinear analysis of buried steel pipelines to support pipe reinforcement against ground movement,supervised,reinforcement,reinforcement,supervised
+10.1109/DEMPED.2017.8062371,Characterization of the operating periods of a power transformer by clustering the dissolved gas data,supervised,unsupervised,unsupervised,supervised
+10.1109/CINE.2016.35,Performance Analysis of Ensemble Supervised Machine Learning Algorithms for Missing Value Imputation,reinforcement,supervised,supervised,reinforcement
+10.3390/foods14193424,Machine Learning for Quality Control in the Food Industry: A Review,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.aquaculture.2025.742904,Market dynamics and E-commerce satisfaction in China's aquatic food sector: Machine learning and data insights,reinforcement,supervised,supervised,reinforcement
+10.1109/InCIT63192.2024.10810568,Yield Prediction for Lac Cultivation in Tropical Region using Moving Average LSTM Reinforcement Algorithms,supervised,reinforcement,reinforcement,supervised
+10.20508/ijsmartgrid.v6i3.250.g242,Prediction of Oil Consumption and Oil Access of Countries in The European Union Region with Machine Learning,supervised,supervised;unsupervised,unsupervised,
+10.1007/978-3-030-84148-5_11,Use of Unsupervised Machine Learning for Agricultural Supply Chain Data Labeling,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.jenvman.2022.114918,Machine learning based prediction for China's municipal solid waste under the shared socioeconomic pathways,reinforcement,supervised,supervised,reinforcement
+10.5194/isprs-archives-XLVIII-1-W2-2023-1411-2023,UNSUPERVISED WINTER WHEAT MAPPING BASED ON MULTI-SPECTRAL AND SYNTHETIC APERTURE RADAR OBSERVATIONS,supervised,supervised;unsupervised,unsupervised,
+10.3390/su162210084,Enhancing Sustainable Automated Fruit Sorting: Hyperspectral Analysis and Machine Learning Algorithms,supervised,supervised;unsupervised,unsupervised,
+10.3390/agriculture15010082,Fast Dynamic Time Warping and Hierarchical Clustering with Multispectral and Synthetic Aperture Radar Temporal Analysis for Unsupervised Winter Food Crop Mapping,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.heliyon.2025.e42295,Policies and sustainable energy transition in the global environment: Challenges for Latin America,reinforcement,unsupervised,unsupervised,reinforcement
+10.3390/jcs9090461,Evaluation of Tensile Properties of 3D-Printed PA12 Composites with Short Carbon Fiber Reinforcement: Experimental and Machine Learning-Based Predictive Modelling,supervised,reinforcement,reinforcement,supervised
+10.3390/math13152436,Comparative Analysis of Explainable AI Methods for Manufacturing Defect Prediction: A Mathematical Perspective,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.aca.2025.344191,Unsupervised classification of iron ores based on elemental and isotopic signatures from atomic and molecular emissions of laser-induced plasma,supervised,unsupervised,unsupervised,supervised
+10.1108/TQM-11-2023-0361,Integrated quality 4.0 framework for quality improvement based on Six Sigma and machine learning techniques towards zero-defect manufacturing,supervised,supervised;unsupervised,unsupervised,
+10.3390/chemengineering9030045,Quality Management in Chemical Processes Through Fuzzy Analysis: A Fuzzy C-Means and Predictive Models Approach,supervised,supervised;unsupervised,unsupervised,
+10.5220/0012302600003660,Machine Learning in Industrial Quality Control of Glass Bottle Prints,supervised,supervised;unsupervised,unsupervised,
+10.1109/IDCIoT59759.2024.10468044,Anomaly Detection for Real-World Industry Manufactured Products Using Computer Vision,supervised,unsupervised,unsupervised,supervised
+10.1007/978-3-031-57496-2_8,Unsupervised Machine Learning for Blind Rivets Quality Inspection,supervised,unsupervised,unsupervised,supervised
+10.18420/inf2024_147,Machine Learning in Glass Bottle Printing Quality Control: A Collaboration with a Medium-Sized Industrial Partner,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.talanta.2015.09.029,Chromatographic impurity fingerprinting of genuine and counterfeit Cialis® as a means to compare the discriminating ability of PDA and MS detection,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.promfg.2020.10.102,Real time monitoring in L-PBF using a machine learning approach,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.conengprac.2019.104189,Dimensionality reduction for visualizing industrial chemical process data,supervised,supervised;unsupervised,unsupervised,
+10.1109/JAS.2020.1003387,A novel automatic classification system based on hybrid unsupervised and supervised machine learning for electrospun nanofibers,supervised,supervised;unsupervised,unsupervised,
+10.1115/1.4052761,Semi-Supervised Learning for Anomaly Classification Using Partially Labeled Subsets,supervised,supervised;unsupervised,unsupervised,
+10.1007/978-3-031-44070-0_26,Scalable Concept Extraction in Industry 4.0,supervised,reinforcement,reinforcement,supervised
+10.1016/j.ijmecsci.2025.110861,A monitoring framework for predicting laser directed energy deposition property,supervised,supervised;unsupervised,unsupervised,
+10.1007/978-3-319-41962-6_43,Multimedia interfaces for people visually impaired,supervised,unsupervised,unsupervised,supervised
+10.11949/0438-1157.20221216,Group2vec: group vector representation and its property prediction applications based on unsupervised machine learning,supervised,unsupervised,unsupervised,supervised
+10.1109/ICICACS57338.2023.10099829,Application of Interactive Design in Museum Navigation based on BP Neural Network,supervised,supervised;unsupervised,unsupervised,
+10.1115/1.4053814,Design of Phononic Bandgap Metamaterials Based on Gaussian Mixture Beta Variational Autoencoder and Iterative Model Updating,supervised,supervised;unsupervised,unsupervised,
+10.1017/S0890060421000329,Margin-based approach for outlier detection of industrial design data using a modified general regression neural network,supervised,unsupervised,unsupervised,supervised
+10.1109/SSCI47803.2020.9308370,Deterministic Numeric Simulation and Surrogate Models with White and Black Machine Learning Methods: A Case Study on Direct Mappings,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.procir.2020.02.157,Applying Supervised and Reinforcement Learning to Design Product Portfolios in Accordance with Corporate Goals,reinforcement,reinforcement;supervised,supervised,
+10.1109/TNNLS.2019.2921841,GANE: A Generative Adversarial Network Embedding,supervised,supervised;unsupervised,unsupervised,
+10.1088/1757-899X/563/4/042024,Unsupervised learning of visual odometry with depth warp constraints,supervised,supervised;unsupervised,unsupervised,
+10.1145/3122787,Underminer: A framework for automatically identifying nonconverging behaviors in black-box system models,supervised,supervised;unsupervised,unsupervised,
+10.1109/ICSTCEE54422.2021.9708591,"A hybrid approach estimates the real-time health state of a bearing by accelerated degradation tests, Machine learning",supervised,supervised;unsupervised,unsupervised,
+10.1115/IMECE2021-71524,DAMAGE QUANTIFICATION OF HIGH-RATE IMPACTS USING HYBRID DEEP LEARNING MODELS,supervised,supervised;unsupervised,unsupervised,
+10.1109/JSEN.2021.3133622,A Novel Bayesian Deep Dual Network With Unsupervised Domain Adaptation for Transfer Fault Prognosis Across Different Machines,supervised,unsupervised,unsupervised,supervised
+10.1016/j.compind.2022.103716,An unsupervised approach for health index building and for similarity-based remaining useful life estimation,supervised,supervised;unsupervised,unsupervised,
+10.3390/s22155744,Long Short-Term Memory Neural Network with Transfer Learning and Ensemble Learning for Remaining Useful Life Prediction,supervised,unsupervised,unsupervised,supervised
+10.1038/s41598-021-03835-2,Cross-condition and cross-platform remaining useful life estimation via adversarial-based domain adaptation,supervised,supervised;unsupervised,unsupervised,
+10.1049/icp.2024.3576,MULTISOURCE DUAL UNSUPERVISED DOMAIN ADAPTATION METHOD FOR REMAINING LIFE PREDICTION UNDER MULTIPLE OPERATING CONDITIONS,supervised,unsupervised,unsupervised,supervised
+10.1016/j.dsp.2023.104368,Multiscale capsule networks with attention mechanisms based on domain-invariant properties for cross-domain lifetime prediction,supervised,unsupervised,unsupervised,supervised
+10.1115/1.4062731,Unsupervised Domain Deep Transfer Learning Approach for Rolling Bearing Remaining Useful Life Estimation,supervised,unsupervised,unsupervised,supervised
+10.1002/widm.1539,"Predictive machine learning in optimizing the performance of electric vehicle batteries: Techniques, challenges, and solutions",supervised,supervised;unsupervised,unsupervised,
+10.1007/s42107-025-01511-8,Emerging trends in machine learning applications for structural health monitoring of bridges,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.rineng.2025.105137,A hybrid machine learning algorithm approach to predictive maintenance tasks: A comparison with machine learning algorithms,reinforcement,reinforcement;supervised,supervised,
+10.1007/s00521-024-10605-4,An explainable approach for prediction of remaining useful life in turbofan condition monitoring,supervised,supervised;unsupervised,unsupervised,
+10.1109/ICPHM.2019.8819374,High-accuracy unsupervised fault detection of industrial robots using current signal analysis,supervised,unsupervised,unsupervised,supervised
+10.1115/1.4066999,Offline Reinforcement Learning for Adaptive Control in Manufacturing Processes: A Press Hardening Case Study,reinforcement,reinforcement;supervised,supervised,
+10.1109/ICEARS64219.2025.10940573,Industrial IoT Smart Manufacturing Systems based on Cloud Computing Energy Efficiency Analysis using Machine Learning Algorithms,supervised,reinforcement,reinforcement,supervised
+10.1109/GINOTECH63460.2025.11076852,Improving the Industrial Internet of Things Predictive Maintenance with Machine Learning to Cut Down on Downtime and Maximize Efficiency,supervised,supervised;unsupervised,unsupervised,
+10.1109/JSEN.2025.3615962,A-SSGC: Adaptive Graph Construction Capturing Physicochemical Commonalities for Industrial Fault Diagnosis,supervised,supervised;unsupervised,unsupervised,
+10.1007/s42452-025-07385-4,A state-of-the-art review of soft computing-based monitoring and control in the machining of hard alloys,supervised,supervised;unsupervised,unsupervised,
+10.1115/IOWTC2018-1058,Operational data to maintenance optimization: Closing the loop in offshore wind O&M,supervised,supervised;unsupervised,unsupervised,
+10.3390/agronomy9040203,Towards predictive modeling of sorghum biomass yields using fraction of absorbed photosynthetically active radiation derived from sentinel-2 satellite imagery and supervised machine learning techniques,reinforcement,supervised,supervised,reinforcement
+10.3390/rs12010096,Land cover classification of nine perennial crops using sentinel-1 and -2 data,supervised,supervised;unsupervised,unsupervised,
+10.1109/ACCESS.2021.3054563,Bibliometric Study on the Use of Machine Learning as Resolution Technique for Facility Layout Problems,reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.1016/j.landusepol.2021.105328,Farmer typology and implications for policy design – An unsupervised machine learning approach,reinforcement,unsupervised,unsupervised,reinforcement
+10.4043/31892-MS,Classification of Wireline Formation Testing Responses Using Unsupervised Machine Learning Methods,supervised,unsupervised,unsupervised,supervised
+10.4043/32917-MS,Decision Tree Regression Method Applied in Well Clustering: A Supervised Approach,supervised,supervised;unsupervised,unsupervised,
+10.3390/app13084808,Generalised Performance Estimation in Novel Hybrid MPC Architectures: Modeling the CONWIP Flow-Shop System,reinforcement,supervised,supervised,reinforcement
+10.3390/app13137415,Analysis of Preprocessing Techniques for Missing Data in the Prediction of Sunflower Yield in Response to the Effects of Climate Change,supervised,unsupervised,unsupervised,supervised
+10.12082/dqxxkx.2024.240057,A Review of Convolutional Neural Networks Related Methods for Building Extraction from Remote Sensing Images,reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.3390/informatics12010022,Predictive Machine Learning Approaches for Supply and Manufacturing Processes Planning in Mass-Customization Products,reinforcement,reinforcement;supervised,supervised,
+10.1117/12.3050401,Toward a robust approach to multivariate time series anomaly detection,supervised,unsupervised,unsupervised,supervised
+10.1021/acsami.5c02891,Multimodal Machine Learning Analysis of GaSe Molecular Beam Epitaxy Growth Conditions,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.media.2025.103638,SegQC: a segmentation network-based framework for multi-metric segmentation quality control and segmentation error detection in volumetric medical images,supervised,supervised;unsupervised,unsupervised,
+10.3390/s25165120,Weld Defect Detection in Laser Beam Welding Using Multispectral Emission Sensor Features and Machine Learning,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.engappai.2025.110960,"A survey on machine learning methods for food safety risk assessment: Approaches, challenges, and future outlook",supervised,supervised;unsupervised,unsupervised,
+10.1007/s10973-025-14527-8,Artificial intelligence: a ray of hope for solar still desalination reinforcement—a review,supervised,reinforcement,reinforcement,supervised
+10.1016/j.compchemeng.2025.109392,Application of unsupervised machine learning methods to actor–critic structures in reinforcement learning for training and online implementation,reinforcement,reinforcement;unsupervised,unsupervised,
+10.1016/j.jprocont.2014.11.005,Supervised Distance Preserving Projections: Applications in the quantitative analysis of diesel fuels and light cycle oils from NIR spectra,supervised,supervised;unsupervised,unsupervised,
+10.1109/SPC.2016.7920705,Cluster based regression model on dengue incidence using dual climate variables,supervised,unsupervised,unsupervised,supervised
+10.1117/12.2264000,Deep learning for evaluating difficult-to-detect incomplete repairs of high fluence laser optics at the national ignition facility,supervised,unsupervised,unsupervised,supervised
+10.3139/O999.02052018,Anomaly detection in injection molding process data based on unsupervised learning,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.arcontrol.2020.09.004,Bridging systems theory and data science: A unifying review of dynamic latent variable analytics and process monitoring,supervised,supervised;unsupervised,unsupervised,
+10.1177/0142331219898937,Sparse representation preserving embedding based on extreme learning machine for process monitoring,supervised,unsupervised,unsupervised,supervised
+10.1117/12.2581468,Unsupervised density-based machine learning for abnormal leveling signatures detection,supervised,unsupervised,unsupervised,supervised
+10.1016/j.knosys.2021.107469,A methodology based on Trace-based clustering for patient phenotyping,supervised,unsupervised,unsupervised,supervised
+10.1115/DETC2022-88313,ANOMALY DETECTION OF LASER POWDER BED FUSION MELT POOL IMAGES USING COMBINED UNSUPERVISED AND SUPERVISED LEARNING METHODS,supervised,supervised;unsupervised,unsupervised,
+10.3390/jcp2020012,Unsupervised Machine Learning Techniques for Detecting PLC Process Control Anomalies,supervised,unsupervised,unsupervised,supervised
+10.1016/j.conengprac.2022.105304,An interpretable unsupervised Bayesian network model for fault detection and diagnosis,supervised,supervised;unsupervised,unsupervised,
+10.12073/j.cw.20220517001,Welding anomaly detection based on supervised learning and unsupervised learning,supervised,supervised;unsupervised,unsupervised,
+10.1109/ASAP57973.2023.00033,Real-Time Zero-Day Intrusion Detection System for Automotive Controller Area Network on FPGAs,supervised,supervised;unsupervised,unsupervised,
+10.1088/2053-1583/acc080,Novel techniques for characterising graphene nanoplatelets using Raman spectroscopy and machine learning,supervised,unsupervised,unsupervised,supervised
+10.1002/solr.202201114,Process Insights into Perovskite Thin-Film Photovoltaics from Machine Learning with In Situ Luminescence Data,supervised,unsupervised,unsupervised,supervised
+10.1177/09544054221136510,A probabilistic framework for product health monitoring in multistage manufacturing using Unsupervised Artificial Neural Networks and Gaussian Processes,supervised,supervised;unsupervised,unsupervised,
+10.1007/s40194-023-01519-1,A machine learning approach for efficient and robust resistance spot welding monitoring,supervised,unsupervised,unsupervised,supervised
+10.1080/08982112.2023.2220773,A new multivariate control chart based on the isolation forest algorithm,supervised,unsupervised,unsupervised,supervised
+10.1007/978-3-031-68323-7_3,Learning Paradigms and Modelling Methodologies for Digital Twins in Process Industry,supervised,supervised;unsupervised,unsupervised,
+10.1021/acs.iecr.4c00343,Enhancing Autoencoder-Based Machine Learning through the Use of Process Control Gain and Relative Gain Arrays as Cost Functions,supervised,unsupervised,unsupervised,supervised
+10.1109/ICPC2T63847.2025.10958721,Machine Learning Approaches for Process Automation: A Case Study Using Q-Learning and Supervised Learning,reinforcement,supervised,supervised,reinforcement
+10.1109/COASE.2019.8843232,A new spectral clustering based on particle swarm optimization for unsupervised fault diagnosis of bearings,supervised,unsupervised,unsupervised,supervised
+10.1016/j.matpr.2019.10.051,Optimal prediction of process parameters by GWO-KNN in stirring-squeeze casting of AA2219 reinforced metal matrix composites,supervised,reinforcement,reinforcement,supervised
+10.1016/j.procir.2020.09.090,Preliminary machine learning analysis and high-speed thermographic visualization of the laser polishing process,supervised,unsupervised,unsupervised,supervised
+10.1177/0954405420960892,The application of machine learning to sensor signals for machine tool and process health assessment,supervised,supervised;unsupervised,unsupervised,
+10.1016/B978-0-323-85159-6.50283-9,Application of machine learning and big data for smart energy management in manufacturing,supervised,supervised;unsupervised,unsupervised,
+10.1109/ACCESS.2022.3209705,Data Augmented Hardware Trojan Detection Using Label Spreading Algorithm Based Transductive Learning for Edge Computing-Assisted IoT Devices,supervised,supervised;unsupervised,unsupervised,
+10.1115/DETC2022-89073,REINFORCEMENT LEARNING AS AN ALTERNATIVE FOR PARAMETER PREDICTION IN DESIGN FOR SHEET BULK METAL FORMING,reinforcement,reinforcement;supervised,supervised,
+10.1109/iSAI-NLP56921.2022.9960281,Fault Prediction Model for Motor and Generative Adversarial Networks for Acceleration Signal Generation,supervised,unsupervised,unsupervised,supervised
+10.1109/JSSC.2022.3172231,SOUL: An Energy-Efficient Unsupervised Online Learning Seizure Detection Classifier,supervised,unsupervised,unsupervised,supervised
+10.3390/polym15143094,Single and Multiple Gate Design Optimization Algorithm for Improving the Effectiveness of Fiber Reinforcement in the Thermoplastic Injection Molding Process,supervised,reinforcement,reinforcement,supervised
+10.3390/ceramics8030091,Fabrication of Novel Hybrid Al-SiC-ZrO2 Composites via Powder Metallurgy Route and Intelligent Modeling for Their Microhardness,supervised,reinforcement,reinforcement,supervised
+10.3390/jcs8100416,Prediction of Mechanical Properties of 3D Printed Particle-Reinforced Resin Composites,supervised,reinforcement,reinforcement,supervised
+10.7492/dkeqzs21,AI-Driven Telecom System Optimization and 5G Network Management: Transforming Manufacturing and Enhancing Connectivity for Medical Devices and Financial Services,reinforcement,reinforcement;supervised,supervised,
+10.3390/asi7020018,Unsupervised Learning Approach for Anomaly Detection in Industrial Control Systems,supervised,supervised;unsupervised,unsupervised,
+10.1063/5.0196585,Optimizing Wear and Mechanical Characteristics of Jute Fiber Composites Reinforced with Silicon Carbide and Prediction using Neural Network Technique,supervised,reinforcement,reinforcement,supervised
+10.1109/TCYB.2024.3413054,Learning-Based Genetic Algorithm to Schedule an Extended Flexible Job Shop,supervised,unsupervised,unsupervised,supervised
+10.1016/j.chemosphere.2023.139346,Characteristics estimation of natural fibre reinforced plastic composites using deep multi-layer perceptron (MLP) technique,supervised,reinforcement,reinforcement,supervised
+10.3390/s25165128,A Review of Artificial Intelligence Techniques in Fault Diagnosis of Electric Machines,supervised,supervised;unsupervised,unsupervised,
+10.1109/ITIS64716.2024.10845492,Seismometer Fault Detection Based on Unsupervised Machine Learning Using Time Series Features,supervised,unsupervised,unsupervised,supervised
+10.3390/electronics14142913,Non-Intrusive Low-Cost IoT-Based Hardware System for Sustainable Predictive Maintenance of Industrial Pump Systems,supervised,unsupervised,unsupervised,supervised
+10.1016/j.mex.2025.103181,A two-step machine learning approach for predictive maintenance and anomaly detection in environmental sensor systems,supervised,supervised;unsupervised,unsupervised,
+10.4018/979-8-3373-3241-3.ch020,Machine learning and federated learning in industrial cybersecurity,reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.1088/2631-8695/ada669,Predictive modeling of transverse cracking in continuously reinforced concrete pavement: a machine learning approach,supervised,reinforcement,reinforcement,supervised
+10.1007/s42979-025-03695-x,Intelligent IoT-Driven Advanced Predictive Maintenance System for Industrial Applications,reinforcement,reinforcement;supervised,supervised,
+10.52305/EQAW2533,Real-world applications of artificial intelligence and machine learning in power systems: A code approach,supervised,supervised;unsupervised,unsupervised,
+10.2514/6.2025-0710,Predictive Maintenance of Aircraft Braking Systems: A Machine Learning Approach to Clustering Brake Wear Patterns,supervised,supervised;unsupervised,unsupervised,
+10.1002/9781394270804.ch10,Implementation of Machine Learning for Power Electronics Application Using PYTHON,reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.1109/ES64449.2025.11136394,Intelligent Bearing System Health Monitoring for Smart Manufacturing Conveyors,supervised,supervised;unsupervised,unsupervised,
+10.1109/ICCAD64771.2025.11099203,Novelty Detection in Rotating Machinery: Assessment of Unsupervised Machine Learning Models for Medium-Sized Industrial Bearings,supervised,supervised;unsupervised,unsupervised,
+10.1109/ICDSIS65355.2025.11071233,Predictive Maintenance and Efficiency Optimization in Wind Energy Systems using Hybrid Deep Neural Networks,supervised,supervised;unsupervised,unsupervised,
+10.1109/ICFTS62006.2025.11031767,Optimizing Supply Chain Management with Machine Learning Algorithms,reinforcement,reinforcement;supervised,supervised,
+10.1109/USBEREIT65494.2025.11054138,Hybrid Fault Detection in Three-Phase Induction Motors,supervised,supervised;unsupervised,unsupervised,
+10.1109/INCIP64058.2025.11020528,Predictive Analysis Development Using Machine Learning for Industrial Equipments,supervised,unsupervised,unsupervised,supervised
+10.1109/TCE.2025.3563895,Adversarial Mixup-Based Contrast Learning for Data-Driven Predictive Maintenance in Long-Tailed Recognition,reinforcement,supervised,supervised,reinforcement
+10.1109/ICCCIT62592.2025.10927971,AI-Driven Solutions for Predictive Maintenance in Smart Transportation Systems,supervised,supervised;unsupervised,unsupervised,
+10.1109/ICAET63349.2025.10932317,Transforming Manufacturing Maintenance with Big Data: Predictive Modeling and Deep Learning Techniques,supervised,supervised;unsupervised,unsupervised,
+10.1007/978-981-96-3272-5_5,Different Computational Techniques for Identification of Faults in SPV,supervised,supervised;unsupervised,unsupervised,
+10.1201/9781003500391-3,"Machine Learning, Deep Learning, and Internet of Things–Based Smart Grids and Power Systems",reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.3808/jeil.202400142,Machine Learning Framework for the Methyl Chloride Production Process,supervised,supervised;unsupervised,unsupervised,
+10.3390/electronics13245034,Hybrid Edge–Cloud Models for Bearing Failure Detection in a Fleet of Machines,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.ifacol.2024.09.119,Machine Learning-Driven Maintenance Order Generation in Assembly Lines,reinforcement,supervised,supervised,reinforcement
+10.1007/s00170-024-14305-0,A narrative review of AI-driven predictive maintenance in medical 3D printing,supervised,supervised;unsupervised,unsupervised,
+10.3390/nano14131135,Innovative AI-Enhanced Ice Detection System Using Graphene-Based Sensors for Enhanced Aviation Safety and Efficiency,supervised,supervised;unsupervised,unsupervised,
+10.1007/s42979-024-02844-y,Self-Adaptive Incremental PCA-Based DBSCAN of Acoustic Features for Anomalous Sound Detection,supervised,unsupervised,unsupervised,supervised
+10.1051/bioconf/20249700027,Designing a Deep Autoencoder Neural Network for Detecting Sound Anomalies in Smart Factories Using Unsupervised Learning,supervised,unsupervised,unsupervised,supervised
+10.1007/s42979-024-02635-5,Recognizing Bearings’ Degradation Stage Using Multimodal Autoencoder to Learn Features from Different Time Series,supervised,supervised;unsupervised,unsupervised,
+10.1109/INTERCON63140.2024.10833458,Integration of Deep Learning Models and Explanatory Models to Detect Anomalous Periods in Vital Signs of Mining Truck Engines,supervised,unsupervised,unsupervised,supervised
+10.1109/LATINCOM62985.2024.10770652,Performance Analysis of Learning-based Intent Drift Detection Algorithms in Next Generation Networks,supervised,unsupervised,unsupervised,supervised
+10.1109/ICPECTS62210.2024.10779994,Fault Detection in Transmission Line by Using IoT,supervised,supervised;unsupervised,unsupervised,
+10.1142/9789811286711_0003,Growing RBM on the Fly for Unsupervised Representation toward Classification and Regression,supervised,unsupervised,unsupervised,supervised
+10.1201/9781003480860-5,AI Models for Predictive Maintenance,supervised,supervised;unsupervised,unsupervised,
+10.1007/978-981-97-5489-2_8,Tram Air Conditioning Fault Prediction Using Machine Learning,supervised,supervised;unsupervised,unsupervised,
+10.1007/978-3-031-60027-2_7,Unveiling the Potential of Machine Learning in Activity Recognition for Industry 4.0,supervised,supervised;unsupervised,unsupervised,
+10.1201/9781003426974-8,Review of AI techniques for LPWAN sensors: Enhancing efficiency and intelligence,reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.1088/1361-6501/ace640,An explainable unsupervised learning framework for scalable machine fault detection in Industry 4.0,supervised,unsupervised,unsupervised,supervised
+10.1109/ICSCC59169.2023.10335030,A Robust Data-Driven Predictive Maintenance Framework for Industrial Machinery using Explainable Machine Learning Techniques,supervised,unsupervised,unsupervised,supervised
+10.1007/978-981-19-1610-6_31,Industrial Pumps Anomaly Detection and Semi-supervised Anomalies Labeling Through a Cascaded Clustering Approach,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.eswa.2022.118412,A new comprehensive monitoring and diagnostic approach for early detection of mechanical degradation in helicopter transmission systems,supervised,unsupervised,unsupervised,supervised
+10.1021/acsomega.1c05881,Machine Learning Approach for Predictive Maintenance of the Electrical Submersible Pumps (ESPs),supervised,unsupervised,unsupervised,supervised
+10.1109/DASC/PiCom/CBDCom/Cy55231.2022.9927978,Time series forecasting for predictive maintenance of refrigeration systems,supervised,unsupervised,unsupervised,supervised
+10.4018/IJERTCS.302112,Unsupervised Learning and online Anomaly detection: An on-Condition Log-Based Maintenance System,supervised,unsupervised,unsupervised,supervised
+10.13229/j.cnki.jdxbgxb20200751,State recognition in bearing temperature of high-speed train based on machine learning algorithms,supervised,unsupervised,unsupervised,supervised
+10.1016/j.petrol.2021.108845,A data-driven pipeline pressure procedure for remote monitoring of centrifugal pumps,supervised,supervised;unsupervised,unsupervised,
+10.3390/engproc2021005007,Using Learned Health Indicators and Deep Sequence Models to Predict Industrial Machine Health †,supervised,unsupervised,unsupervised,supervised
+10.3390/s21093298,Relevance of drift components and unit‐to‐unit variability in the predictive maintenance of low‐cost electrochemical sensor systems in air quality monitoring,supervised,unsupervised,unsupervised,supervised
+10.1109/ROSE52750.2021.9611768,Automating Predictive Maintenance Using State-Based Transfer Learning and Ensemble Methods,supervised,unsupervised,unsupervised,supervised
+10.1080/09720529.2021.1951434,Unsupervised machine learning framework for early machine failure detection in an industry,supervised,unsupervised,unsupervised,supervised
+10.1080/14680629.2020.1753098,A machine learning methodology to predict alerts and maintenance interventions in roads,supervised,supervised;unsupervised,unsupervised,
+10.1007/978-3-030-62472-9_10,Labelling the State of Railway Turnouts Based on Repair Records,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.procir.2021.01.113,Unsupervised Learning Based Diagnosis Model for Anomaly Detection of Motor Bearing with Current Data,supervised,supervised;unsupervised,unsupervised,
+10.3103/S8756699020060023,Comparative Analysis of Algorithms of Machine Learning for Predicting Pre-Failure and Failure States of Aircraft Engines,supervised,unsupervised,unsupervised,supervised
+10.1016/j.asoc.2020.106278,Online RBM: Growing Restricted Boltzmann Machine on the fly for unsupervised representation,supervised,unsupervised,unsupervised,supervised
+10.1007/978-3-030-66770-2_4,Valve Health Identification Using Sensors and Machine Learning Methods,supervised,supervised;unsupervised,unsupervised,
+10.1007/978-3-030-66770-2_11,Unsupervised Machine Learning Methods to Estimate a Health Indicator for Condition Monitoring Using Acoustic and Vibration Signals: A Comparison Based on a Toy Data Set from a Coffee Vending Machine,supervised,unsupervised,unsupervised,supervised
+10.1016/j.martra.2020.100003,Improving ship yard ballast pumps’ operations: A PCA approach to predictive maintenance,supervised,unsupervised,unsupervised,supervised
+10.1109/ICMLA.2019.00172,Evaluating unsupervised anomaly detection models to detect faults in heavy haul railway operations,supervised,supervised;unsupervised,unsupervised,
+10.3390/aerospace6110117,Recent advances in anomaly detection methods applied to aviation,supervised,unsupervised,unsupervised,supervised
+10.1115/GT201875372,A machine learning based approach of performance estimation for high-pressure compressor airfoils,supervised,supervised;unsupervised,unsupervised,
+10.1063/1.5031519,Advanced methods in NDE using machine learning approaches,supervised,supervised;unsupervised,unsupervised,
+10.14419/ijet.v7i2.28.12952,Using machine learning algorithms on data residing in SAP ERP application to predict equipment failures,supervised,unsupervised,unsupervised,supervised
+10.1016/j.ast.2025.110682,Nonlinear dynamics of functionally graded GPLs reinforced blades with multilayer cracks: Verification of the results via a machine learning algorithm,supervised,reinforcement,reinforcement,supervised
+10.3390/en18174718,Artificial Intelligence Applications for Energy Storage: A Comprehensive Review,reinforcement,reinforcement;supervised,supervised,
+10.1016/j.compeleceng.2025.110604,"Elevating rotating machinery fault analysis: A multifaceted strategy with FFT, PCA, ANN, and K-means",supervised,supervised;unsupervised,unsupervised,
+10.1016/j.ijepes.2025.110866,Long-term comparative analysis of machine learning models: A deep dive into applications of artificial intelligence for enhancing photovoltaic performance prediction,reinforcement,supervised,supervised,reinforcement
+10.1145/2018673.2018678,Towards relation discovery for diagnostics,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.applthermaleng.2017.11.078,Modelling of a post-combustion CO2 capture process using deep belief network,supervised,supervised;unsupervised,unsupervised,
+10.1145/3360901.3364414,Interactive supervision with t-SNE,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.oregeorev.2019.103015,Lithological mapping in the Central African Copper Belt using Random Forests and clustering: Strategies for optimised results,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.ifacol.2020.12.316,Surrogate modelling and optimization for complex liquefied natural gas refrigeration cycles,supervised,supervised;unsupervised,unsupervised,
+10.1109/TASE.2019.2935314,A Stacked Autoencoder with Sparse Bayesian Regression for End-Point Prediction Problems in Steelmaking Process,supervised,unsupervised,unsupervised,supervised
+10.1115/GT2021-59277,CASCADE with SINUSOIDAL LEADING EDGES: IDENTIFICATION and QUANTIFICATION of DEFLECTION with UNSUPERVISED MACHINE LEARNING,supervised,unsupervised,unsupervised,supervised
+10.1109/ITC50571.2021.00013,Smart Sampling for Efficient System Level Test: A Robust Machine Learning Approach,supervised,supervised;unsupervised,unsupervised,
+10.1109/ITC-Asia53059.2021.9808718,Use Machine Learning Based Smart Sampling to Improve System Level Testing Efficiency,supervised,supervised;unsupervised,unsupervised,
+10.3390/en14227778,Machine-learning-based carbon footprint management in the frozen vegetable processing industry,supervised,unsupervised,unsupervised,supervised
+10.1109/TNSM.2021.3120804,Network Abnormal Traffic Detection Model Based on Semi-Supervised Deep Reinforcement Learning,reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.2523/IPTC-22153-MS,Horizontal Two-Phase Flow Regime Identification with Machine Learning Classification Models,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.resourpol.2021.102522,Optimization of haulage-truck system performance for ore production in open-pit mines using big data and machine learning-based methods,supervised,unsupervised,unsupervised,supervised
+10.1016/j.petrol.2022.110479,A new method of well clustering and association rule mining,supervised,supervised;unsupervised,unsupervised,
+10.1021/acs.analchem.2c03913,Unsupervised Pharmaceutical Polymorph Identification and Multicomponent Particle Mapping of ToF-SIMS Data by Non-Negative Matrix Factorization,supervised,supervised;unsupervised,unsupervised,
+10.3390/en16062820,Automated Quantification of Wind Turbine Blade Leading Edge Erosion from Field Images,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.jclepro.2023.138109,Artificial intelligence for control and optimization of boilers’ performance and emissions: A review,reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.1109/ICAAEEI63658.2024.10899186,Machine Learning-Driven Optimization of MTPA in IPMSM Drives for Electric Vehicles,reinforcement,reinforcement;supervised,supervised,
+10.1109/SUSTAINED63638.2024.11074192,Analysis of Algorithms of Machine Learning Applied to the Assignment of Resources in the Grid of Access for 5G Networks with Segmentation,reinforcement,supervised,supervised,reinforcement
+10.1007/978-981-99-8498-5_7,Unsupervised Learning of Time-Series Classification Using Machine Learning Through Fertigation System,supervised,unsupervised,unsupervised,supervised
+10.15530/urtec-2024-4025206,Machine Learning-based Sweet Spot Prediction Method for Canada Tight Sandstone Gas Reservoir,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.eswa.2023.122083,Shape characterization and depth recognition of metal cracks based on laser infrared thermography and machine learning,supervised,unsupervised,unsupervised,supervised
+10.1142/S2737416524400052,Investigating Enzyme Biochemistry by Deep Learning: A Computational Tool for a New Era,supervised,supervised;unsupervised,unsupervised,
+10.1142/9789819808199_0012,Investigating Enzyme Biochemistry by Deep Learning: A Computational Tool for a New Era,supervised,supervised;unsupervised,unsupervised,
+10.1007/978-981-96-5226-6_2,Application of Data Science to Surface Operations at a Sour Gas Field,supervised,unsupervised,unsupervised,supervised
+10.1002/adma.202508717,Machine Learning for Design and Full Chain Research of High-Entropy Na-Ion Cathodes,supervised,unsupervised,unsupervised,supervised
+10.1002/9781394270804,Artificial Intelligence for Power Electronics,reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.2118/228806-MS,"Predicting Oil, Gas and Water Production Using Artificial Neural Network in MATLAB: A Data-Driven Approach",supervised,supervised;unsupervised,unsupervised,
+10.1063/5.0255495,Enhancing reservoir characterization: A novel machine learning approach for automated detection and reconstruction of outliers-affected well log curves,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.cej.2025.159897,Machine learning-based prediction and optimization of plasma-catalytic dry reforming of methane in a dielectric barrier discharge reactor,reinforcement,reinforcement;supervised,supervised,
+10.1016/j.mtcomm.2025.112251,"Design optimization of high-performance, cost-efficient concrete enhanced with nano-CNTs: A hybrid approach using machine learning and NSGA-II",supervised,reinforcement,reinforcement,supervised
+10.14456/easr.2025.25,Optimization of aluminum matrix composite production in a friction stir process with MgO nanoparticle reinforcement using ANN-GRA modeling,supervised,reinforcement,reinforcement,supervised
+10.1016/j.mtcomm.2025.112553,"Artificial intelligence technology in materials selection, device engineering and parameter optimisation for triboelectric nanogenerator",reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.1016/j.istruc.2025.109036,Machine learning formulation for predicting concrete carbonation depth: A sustainability analysis and optimal mixture design,supervised,reinforcement,reinforcement,supervised
+10.48308/esrj.2025.232122.1181,"Determination of petrophysical rock types and permeability using machine learning methods in a heterogeneous reservoir, southwest of the Iran",unsupervised,supervised;unsupervised,supervised,
+10.1016/j.geoen.2025.213991,Data-driven and unsupervised machine learning for comprehensive quality evaluation and intelligent optimization of multi-stage design in horizontal wells within shale reservoir,supervised,unsupervised,unsupervised,supervised
+10.1016/j.knosys.2025.114296,Comparative evaluation of machine learning models for predicting clad bead geometry in gas metal arc welding,supervised,reinforcement;supervised,reinforcement,
+10.1007/978-3-031-38274-1_46,Differentiating Additive and Traditional Manufacturing Processes Through Unsupervised Learning and Image Processing,supervised,unsupervised,unsupervised,supervised
+10.1007/978-981-99-6550-2_47,Fault Diagnosis of Electric Drives Using Ensemble Machine Learning Techniques,supervised,unsupervised,unsupervised,supervised
+10.1109/ISI58743.2023.10297207,Towards Low-Barrier Cybersecurity Research and Education for Industrial Control Systems,supervised,unsupervised,unsupervised,supervised
+10.1016/j.procs.2023.12.114,Enabling an On-demand Access to Community Sentiments using LSTM RNNs Web Service Architecture,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.procir.2023.09.146,Unsupervised anomaly detection in unbalanced time series data from screw driving processes using k-means clustering,supervised,supervised;unsupervised,unsupervised,
+10.1007/978-3-031-22657-1_17,Automatic Process Mapping for Ti64 Single Tracks in Laser Powder Bed Fusion,supervised,unsupervised,unsupervised,supervised
+10.1115/IMECE2023-114248,A COMPARATIVE CLASSIFICATION STUDY ON THE USE OF ACOUSTIC EMISSION SIGNALS FOR SURFACE ROUGHNESS CONDITION MONITORING IN END MILLING OF STAINLESS STEEL,supervised,supervised;unsupervised,unsupervised,
+10.1007/s10845-021-01879-9,An LSTM-autoencoder based online side channel monitoring approach for cyber-physical attack detection in additive manufacturing,supervised,supervised;unsupervised,unsupervised,
+10.1007/s00170-023-10928-x,Unsupervised clustering approach for recognizing residual stress and distortion patterns for different parts for directed energy deposition additive manufacturing,supervised,unsupervised,unsupervised,supervised
+10.1177/00405175221145571,An image processing and machine learning solution to automate Egyptian cotton lint grading,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.ifacol.2023.10.1542,Identifying Novel Defects during AI-driven Visual Quality Inspection,reinforcement,reinforcement;supervised,supervised,
+10.1115/1.4057052,Understanding the Effects of Process Conditions on Thermal-Defect Relationship: A Transfer Machine Learning Approach,supervised,unsupervised,unsupervised,supervised
+10.1016/j.ymssp.2023.110410,The accuracy losing phenomenon in abrasive tool condition monitoring and a noval WMMC-JDA based data-driven method considered tool stochastic surface morphology,supervised,unsupervised,unsupervised,supervised
+10.1007/s40005-023-00625-y,Development of prediction model with machine learning in continuous twin screw granulation,supervised,supervised;unsupervised,unsupervised,
+10.20965/ijat.2023.p0449,Anomalous Change Detection in Drilling Process Using Variational Autoencoder with Temperature Near Drill Edge,supervised,supervised;unsupervised,unsupervised,
+10.3390/ma16186242,Defect Classification for Additive Manufacturing with Machine Learning,supervised,unsupervised,unsupervised,supervised
+10.3390/buildings13092399,Analysis of Thin Carbon Reinforced Concrete Structures through Microtomography and Machine Learning,supervised,reinforcement,reinforcement,supervised
+10.1016/j.asoc.2023.110735,Assessing innovation capabilities of manufacturing companies by combination of unsupervised and supervised machine learning approaches,supervised,supervised;unsupervised,unsupervised,
+10.1109/TNSM.2023.3268676,Energy-Efficient and QoS-Aware Data Routing in Node Fault Prediction Based IoT Networks,reinforcement,unsupervised,unsupervised,reinforcement
+10.1109/ICRASET63057.2024.10894989,Sustainable Machine Learning for Real-Time DDoS Attack Detection and Mitigation in Industry 4.0 CPS,supervised,supervised;unsupervised,unsupervised,
+10.1088/1742-6596/2692/1/012023,A vibration-based Machine Learning type Structural Health Monitoring methodology for populations of composite aerostructures under uncertainty,supervised,supervised;unsupervised,unsupervised,
+10.1109/ICAIIC60209.2024.10463344,Reinforcement Learning for Time Series Data with Partially Labeled Anomalies,reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.1007/978-3-031-60840-7_8,AI Anomaly Detection for Smart Manufacturing,supervised,unsupervised,unsupervised,supervised
+10.1201/9781003473633-1,"Artificial Intelligence: Genesis, Development, and Future",supervised,reinforcement,reinforcement,supervised
+10.1007/978-3-031-74485-3_47,Data-Driven Decision-Making in Shop Floor Quality Management – A Systematic Literature Review,supervised,supervised;unsupervised,unsupervised,
+10.1017/pds.2023.62,APPLICATION OF UNSUPERVISED LEARNING AND IMAGE PROCESSING INTO CLASSIFICATION OF DESIGNS TO BE FABRICATED WITH ADDITIVE OR TRADITIONAL MANUFACTURING,supervised,unsupervised,unsupervised,supervised
+10.1016/j.procir.2023.03.066,Contextual classification of chatter based on unsupervised machine learning,supervised,unsupervised,unsupervised,supervised
+10.1109/DeSE58274.2023.10100015,Identification of authentic and counterfeit Viagra tablets using near-infrared spectroscopic methods and machine learning algorithms,supervised,unsupervised,unsupervised,supervised
+10.1007/978-3-031-30047-9_33,ROCKAD: Transferring ROCKET to Whole Time Series Anomaly Detection,supervised,supervised;unsupervised,unsupervised,
+10.1080/00325899.2023.2191236,Rheological characterisation of water atomised tool steel powders developed for laser powder bed fusion by supervised and unsupervised machine learning,supervised,supervised;unsupervised,unsupervised,
+10.3390/sym15010086,Machine Learning Techniques for Multi-Fault Analysis and Detection on a Rotating Test Rig Using Vibration Signal,supervised,supervised;unsupervised,unsupervised,
+10.1038/s44172-022-00037-0,Nature-inspired architected materials using unsupervised deep learning,supervised,supervised;unsupervised,unsupervised,
+10.3390/forecast4040043,Supervised and Unsupervised Machine Learning Algorithms for Forecasting the Fracture Location in Dissimilar Friction-Stir-Welded Joints,supervised,supervised;unsupervised,unsupervised,
+10.1007/s10845-021-01792-1,Quality monitoring in multistage manufacturing systems by using machine learning techniques,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.cct.2022.106963,Machine learning for detecting centre-level irregularities in randomized controlled trials: A pilot study,supervised,unsupervised,unsupervised,supervised
+10.1109/TSM.2021.3137982,Data Visualization of Anomaly Detection in Semiconductor Processing Tools,supervised,unsupervised,unsupervised,supervised
+10.3850/978-981-18-5183-4_R16-02-524-cd,The application of the K-means algorithm for the unsupervised analysis of surface topographies,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.ymssp.2021.108225,Semi-supervised graph convolutional network to predict position- and speed-dependent tool tip dynamics with limited labeled data,supervised,supervised;unsupervised,unsupervised,
+10.1109/ACCESS.2022.3208957,Enhancing Cluster Analysis With Explainable AI and Multidimensional Cluster Prototypes,supervised,supervised;unsupervised,unsupervised,
+10.1109/ICCE-Taiwan55306.2022.9869015,A Synthetic Approach to Validate the Usability of Anomaly Detection Model,supervised,unsupervised,unsupervised,supervised
+10.1007/978-3-031-08337-2_7,Allocating Orders to Printing Machines for Defect Minimization: A Comparative Machine Learning Approach,reinforcement,supervised,supervised,reinforcement
+10.1007/978-3-030-82099-2_6,A Deep Fuzzy Semi-supervised Approach to Clustering and Fault Diagnosis of Partially Labeled Semiconductor Manufacturing Data,supervised,supervised;unsupervised,unsupervised,
+10.1002/msd2.12021,Machine-learning-based interatomic potentials for advanced manufacturing,supervised,supervised;unsupervised,unsupervised,
+10.1021/acsomega.1c04521,Analysis and Prediction of Hydrothermally Synthesized ZnO-Based Dye-Sensitized Solar Cell Properties Using Statistical and Machine-Learning Techniques,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.cherd.2021.08.013,"Machine learning on sustainable energy: A review and outlook on renewable energy systems, catalysis, smart grid and energy storage",reinforcement,reinforcement;unsupervised,unsupervised,
+10.1007/s11030-021-10217-3,Artificial intelligence to deep learning: machine intelligence approach for drug discovery,reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.1016/j.apenergy.2021.116808,"A three-step machine learning framework for energy profiling, activity state prediction and production estimation in smart process manufacturing",supervised,supervised;unsupervised,unsupervised,
+10.1115/DETC2021-70557,Stochastically-trained physics-informed neural networks: Application to thermal analysis in metal laser powder bed fusion,supervised,supervised;unsupervised,unsupervised,
+10.1109/CVPR46437.2021.01153,UV-Net: Learning from Boundary Representations,supervised,supervised;unsupervised,unsupervised,
+10.1115/MSEC2021-63465,A semi-supervised multiclass anomaly detection approach for partially labeled in-process measurement data,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.asoc.2020.106787,Inspection by exception: A new machine learning-based approach for multistage manufacturing,supervised,supervised;unsupervised,unsupervised,
+10.11834/jig.200244,Advances and challenges in medical 3D computer vision,supervised,supervised;unsupervised,unsupervised,
+10.3390/s20143919,A novel method for objective selection of information sources using multi-kernel SVM and local scaling,supervised,unsupervised,unsupervised,supervised
+10.1016/j.matdes.2020.108705,Classification of mechanism of reinforcement in the fiber-matrix interface: Application of Machine Learning on nanoindentation data,supervised,reinforcement,reinforcement,supervised
+10.1021/acs.iecr.9b04737,Deep Learning for Classification of Profit-Based Operating Regions in Industrial Processes,supervised,supervised;unsupervised,unsupervised,
+10.46855/energy-proceedings-7372,Machine learning framework for energy management in smart manufacturing,supervised,supervised;unsupervised,unsupervised,
+10.1115/MSEC2020-8360,Fault diagnosis of timed event systems: An exploration of machine learning methods,supervised,supervised;unsupervised,unsupervised,
+10.1109/ACCESS.2020.3001239,An unsupervised detection approach for hardware trojans,supervised,supervised;unsupervised,unsupervised,
+10.33313/380/214,Synthetic images of longitudinal cracks in stainless steel slabs via wasserstein generative adversarial networks used toward unsupervised classification,supervised,unsupervised,unsupervised,supervised
+10.1109/RUSAUTOCON.2019.8867762,Laser Engraver Control System based on Reinforcement Adversarial Learning,supervised,reinforcement,reinforcement,supervised
+10.1007/s10661-019-7572-3,Assessment of hotspots using sparse autoencoder in industrial zones,supervised,supervised;unsupervised,unsupervised,
+10.1109/WCICA.2018.8630692,Anomaly Detection in Manufacturing Systems Using Structured Neural Networks,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.autcon.2017.12.029,6D DBSCAN-based segmentation of building point clouds for planar object classification,supervised,unsupervised,unsupervised,supervised
+10.4271/2017-01-1625,Machine Health Prediction Enhancement Using Machine Learning,supervised,supervised;unsupervised,unsupervised,
+10.1109/ASAP.2016.7760768,Supervised and unsupervised machine learning for side-channel based Trojan detection,supervised,supervised;unsupervised,unsupervised,
+10.1115/IMECE2024-146180,A REINFORCEMENT LEARNING APPROACH FOR PRODUCTION SCHEDULING IN INDUSTRY 4.0 CONSIDERING LIMITED DATA,supervised,reinforcement;supervised,reinforcement,
+10.1201/9781032694375-4,Advancing Manufacturing Excellence ML and AI-Driven Threat Detection Strategies,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.autcon.2023.105164,Reinforcement bond performance in 3D concrete printing: Explainable ensemble learning augmented by deep generative adversarial networks,supervised,reinforcement,reinforcement,supervised
+10.1088/2631-8695/ad0fc3,A machine learning approach for investigation of the natural frequency of a nitinol-reinforced composite beam,supervised,reinforcement,reinforcement,supervised
+10.1016/j.rineng.2024.101841,Hybrid intelligence for enhanced fault detection and diagnosis for industrial gas turbine engine,supervised,supervised;unsupervised,unsupervised,
+10.14445/23488352/IJCE-V11I3P107,Development of A Machine Learning-Based Model for Predicting Compressive Strength of Ordinary Portland Cement,reinforcement,supervised,supervised,reinforcement
+10.3233/JIFS-232712,Reliability analysis of intelligent manufacturing systems based on improved FMEA combined with machine learning,supervised,unsupervised,unsupervised,supervised
+10.1016/j.heliyon.2024.e32656,Unsupervised quality monitoring of metal additive manufacturing using Bayesian adaptive resonance,supervised,supervised;unsupervised,unsupervised,
+10.1201/9781003500865-4,Machine learning for big data and neural networks,reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.1088/2632-2153/ad64a6,Coincident learning for unsupervised anomaly detection of scientific instruments,supervised,supervised;unsupervised,unsupervised,
+10.5935/jetia.v10i50.1262,USING MACHINE LEARNING TO EVALUATE INDUSTRY 4.0 MATURITY: A COMPREHENSIVE ANALYSIS HIGHLIGHTING LEAN'S IMPACT ON DIGITAL TRANSFORMATION,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.procs.2025.01.066,Context-Aware Machine Learning for Smart Manufacturing,reinforcement,reinforcement;supervised,supervised,
+10.1177/20552076251326226,Machine learning for clustering and classification of early knee osteoarthritis using single-leg standing kinematics,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.procs.2025.01.083,Literature survey on combining machine learning and metaheuristics for decision-making,reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.5220/0013437800003944,Anomaly Detection on Univariate Time Series Data Using Exponentially Weighted Moving Average (AnEWMA),supervised,supervised;unsupervised,unsupervised,
+10.1007/978-3-031-86302-8_17,Financial Data-Driven Classification of Manufacturing Companies: A Case Study of the Malaysian Industry,reinforcement,unsupervised,unsupervised,reinforcement
+10.1613/jair.1.17403,Generative Curricula for Multi-Agent Path Finding via Unsupervised and Reinforcement Learning,reinforcement,reinforcement;unsupervised,unsupervised,
+10.31181/dmame8220251496,How does digitalization enhance sustainable economic development? The case of Azerbaijan and Hungary,reinforcement,supervised,supervised,reinforcement
+10.1002/app.58043,"Machine Learning Insights Into the Mechanical Behavior of Fused Filament Fabricated Polylactic Acid Composites Reinforced With Carbon Fiber, Graphene, and Multi-Walled Carbon Nano Tubes",supervised,reinforcement,reinforcement,supervised
+10.1016/j.compind.2024.104198,A novel FuseDecode Autoencoder for industrial visual inspection: Incremental anomaly detection improvement with gradual transition from unsupervised to mixed-supervision learning with reduced human effort,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.ress.2024.110638,Multi-label domain adversarial reinforcement learning for unsupervised compound fault recognition,reinforcement,reinforcement;unsupervised,unsupervised,
+10.3390/computers14030093,Machine Learning and Deep Learning Paradigms: From Techniques to Practical Applications and Research Frontiers,reinforcement,reinforcement;supervised;unsupervised,supervised;unsupervised,
+10.1515/npprj-2024-0060,Unlocking potential: The role of chemometric modeling in pulp and paper manufacturing,supervised,supervised;unsupervised,unsupervised,
+10.1016/j.cie.2025.111023,Anomaly detection in manufacturing systems with temporal networks and unsupervised machine learning,supervised,unsupervised,unsupervised,supervised
+10.1007/s42464-025-00302-9,Epoxidised Philippine natural rubber for tough and versatile 3D printable resins: a mixture design and neural network approach,supervised,reinforcement,reinforcement,supervised
+10.1016/j.ifacol.2025.09.473,Hybrid Machine Learning Chain for Manufacturing Time Estimation Across Multiple Product Families,supervised,supervised;unsupervised,unsupervised,
+10.22075/macs.2024.33776.1638,A Comparative Study of Machine Learning Techniques for Predicting Mechanical Properties of Fused Deposition Modelling (FDM)-Based 3D-Printed Wood/PLA Biocomposite,supervised,reinforcement,reinforcement,supervised
+10.1007/s00170-025-16374-1,Predicting printing height in direct ink writing of wood-clay composites using explainable machine learning,supervised,reinforcement,reinforcement,supervised
+10.1007/s12008-025-02274-x,From fabrication to prediction: unraveling the tensile strength of Al/SiN composites through machine learning,supervised,reinforcement,reinforcement,supervised
+10.1093/jcde/qwaf100,Optimizing Markov decision process state design for deep reinforcement learning manufacturing scheduling using Bayesian optimization,reinforcement,reinforcement;supervised,supervised,
+10.3390/cryst15100844,Experimental Investigation and Machine Learning Modeling of Electrical Discharge Machining Characteristics of AZ31/B4C/GNPs Hybrid Composites,supervised,reinforcement,reinforcement,supervised
+10.3390/machines13100949,Machine Learning-Assisted Synergistic Optimization of 3D Printing Parameters for Enhanced Mechanical Properties of PLA/Boron Nitride Nanocomposites,supervised,reinforcement,reinforcement,supervised
+10.1016/j.matchar.2025.115645,Accelerated quantification of reinforcement degradation in additively manufactured Ni-WC metal matrix composites via SEM and vision transformers,supervised,reinforcement,reinforcement,supervised
+10.1016/j.eij.2025.100806,DebtGuard: A Predictive Model For Managing Technical Debt In Agile Development,supervised,unsupervised,unsupervised,supervised
+10.1007/s10845-024-02507-y,Frequency informed convolutional autoencoder for in situ anomaly detection in wire arc additive manufacturing,supervised,unsupervised,unsupervised,supervised
+10.1016/j.euromechsol.2025.105927,Classification of wear mechanisms in hot forming of aluminium alloy by machine and deep learning approaches,supervised,supervised;unsupervised,unsupervised,
