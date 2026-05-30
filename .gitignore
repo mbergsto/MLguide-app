@@ -48,3 +48,7 @@ ml_type_model/
 
 # Feedback Data
 analysis/data/
+
+# Feedback analysis notebooks (kept locally, not tracked)
+analysis/feedback_A2.ipynb
+analysis/feedback_A3.ipynb
